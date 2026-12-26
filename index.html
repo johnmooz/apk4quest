@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applications pour casque Quest</title>
+<meta name="description" content="Les applications APK de Jonathan à télécharger et à installer sur un casque Meta Quest.">
+<link rel="icon" type="image/png" href="stand-de-tir.png">
+<style>
+:root{--fond:#1b1730;--carte:#272142;--trait:#3f3763;--texte:#f3eefb;--doux:#bfb4d8;--sable:#f2b566;--encre:#2a1a05}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
+.page{max-width:1080px;margin:0 auto;padding:36px 20px 56px}
+h1{font-size:clamp(2rem,6.5vw,3.4rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:1.55rem;line-height:1.2;margin:56px 0 16px}
+h3{font-size:1.4rem;line-height:1.2;margin:0}
+p{margin:0}
+a{color:var(--sable)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--sable);outline-offset:3px;border-radius:6px}
+.intro{color:var(--doux);max-width:60ch}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:32px}
+.app{background:var(--carte);border:1px solid var(--trait);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.vue{aspect-ratio:16/9;width:100%;display:block;object-fit:cover}
+.vue.vide{display:grid;place-items:center;background:var(--trait);color:var(--sable);font-size:4rem;font-weight:800}
+.corps{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.info{color:var(--doux);font-size:.93rem}
+.actions{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.bouton{background:var(--sable);color:var(--encre);font-weight:700;text-decoration:none;padding:12px 20px;border-radius:12px}
+.bouton:hover{background:#ffcb87}
+ol{margin:0;padding-left:1.4em;max-width:68ch}
+li{margin-bottom:10px;padding-left:.3em}
+li::marker{color:var(--sable);font-weight:700}
+details{border-top:1px solid var(--trait);max-width:68ch}
+details:last-of-type{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;padding:14px 0;font-weight:600}
+details p{padding:0 0 16px;color:var(--doux)}
+footer{margin-top:48px;color:var(--doux)}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+<h1>Applications pour casque Quest</h1>
+<p class="intro">Télécharge le fichier APK, puis installe-le sur ton casque depuis un ordinateur. Tout est gratuit, pour Quest 2, Quest Pro, Quest 3 et Quest 3S.</p>
+</header>
+<main>
+<section class="apps" id="apps" aria-label="Applications"></section>
+<noscript><p><a href="https://github.com/johnmooz/lille-ville-ouverte/raw/main/Lille_Ville_Ouverte_Quest.apk">Lille Ville Ouverte (APK)</a> et <a href="https://github.com/johnmooz/StandDeTirVR/releases/download/derniere-version/StandDeTirVR.apk">Stand de tir VR (APK)</a></p></noscript>
+
+<h2>Installer une application</h2>
+<ol>
+<li>Une seule fois : crée une « organisation » avec ton compte Meta sur <a href="https://developers.meta.com/horizon">developers.meta.com/horizon</a>. Un simple nom suffit.</li>
+<li>Une seule fois : sur ton téléphone, dans l’application Meta Horizon, active le <b>mode développeur</b> du casque, puis redémarre le casque.</li>
+<li>Sur ton ordinateur, installe <b>Meta Quest Developer Hub</b> ou <b>SideQuest</b>.</li>
+<li>Branche le casque en USB et accepte « Autoriser le débogage USB » dans le casque.</li>
+<li>Fais glisser le fichier APK dans la fenêtre du logiciel.</li>
+<li>Dans le casque, ouvre la bibliothèque, choisis <b>Sources inconnues</b>, puis lance l’application.</li>
+</ol>
+
+<h2>En cas de problème</h2>
+<details><summary>Le casque n’apparaît pas dans le logiciel</summary><p>Mets le casque sur ta tête : la demande d’autorisation s’affiche dedans. Vérifie aussi que le câble transmet les données, car certains câbles ne font que la charge.</p></details>
+<details><summary>L’installation d’une nouvelle version échoue</summary><p>Désinstalle l’ancienne version dans le casque, puis recommence. Les sauvegardes et les records de cette application seront perdus.</p></details>
+<details><summary>Je ne trouve pas l’application dans le casque</summary><p>Elle n’est pas avec les applications du magasin. Dans la bibliothèque, change le filtre en haut à droite pour « Sources inconnues ».</p></details>
+</main>
+<footer><a href="https://johnmooz.github.io/news/">Voir tous les autres jeux sur le portail</a></footer>
+</div>
+<script>
+/* Applications présentées avec image et description.
+   Pour un fichier APK déposé dans ce dépôt, mets simplement son nom dans « apk ».
+   Un APK du dépôt absent de cette liste s'affiche quand même, sans image. */
+const APPS = [
+  {
+    nom: "Lille Ville Ouverte",
+    texte: "Balade-toi librement dans Lille en 3D, à pied, en voiture ou en hélicoptère. L’application contient tout le jeu et marche sans internet.",
+    info: "Version 10, 42 Mo",
+    image: "lille.webp",
+    apk: "https://github.com/johnmooz/lille-ville-ouverte/raw/main/Lille_Ville_Ouverte_Quest.apk",
+    astuce: "Le jeu s’ouvre dans le navigateur du casque : choisis « Jouer en réalité virtuelle »."
+  },
+  {
+    nom: "Stand de tir VR",
+    texte: "Un revolver en main, casse 16 bouteilles posées de 5 à 45 mètres dans un décor de Far West. Seul, ou en duel à distance avec un code.",
+    info: "Version 1.0, 1,1 Mo",
+    image: "stand-de-tir.webp",
+    apk: "https://github.com/johnmooz/StandDeTirVR/releases/download/derniere-version/StandDeTirVR.apk",
+    astuce: "Le duel demande une connexion internet sur les deux casques."
+  }
+];
+const DEPOT = "johnmooz/apk4quest";
+
+const zone = document.getElementById("apps");
+function el(balise, classe, texte) {
+  const e = document.createElement(balise);
+  if (classe) e.className = classe;
+  if (texte) e.textContent = texte;
+  return e;
+}
+function carte(a) {
+  const c = el("article", "app"), corps = el("div", "corps");
+  if (a.image) {
+    const i = el("img", "vue");
+    i.src = a.image; i.alt = "";
+    c.append(i);
+  } else {
+    const v = el("div", "vue vide", a.nom.charAt(0).toUpperCase());
+    v.setAttribute("aria-hidden", "true");
+    c.append(v);
+  }
+  corps.append(el("h3", "", a.nom));
+  if (a.texte) corps.append(el("p", "", a.texte));
+  if (a.astuce) corps.append(el("p", "info", a.astuce));
+  const act = el("div", "actions"), b = el("a", "bouton", "Télécharger l’APK");
+  b.href = a.apk;
+  b.setAttribute("aria-label", "Télécharger l’APK de " + a.nom);
+  act.append(b);
+  if (a.info) act.append(el("span", "info", a.info));
+  corps.append(act); c.append(corps); zone.append(c);
+}
+APPS.forEach(carte);
+
+/* Ajoute les APK déposés dans le dépôt qui ne sont pas dans la liste */
+fetch("https://api.github.com/repos/" + DEPOT + "/git/trees/main?recursive=1")
+  .then(r => r.ok ? r.json() : { tree: [] })
+  .then(d => {
+    const connus = new Set(APPS.map(a => a.apk));
+    d.tree.filter(f => /\.apk$/i.test(f.path) && !connus.has(f.path)).forEach(f => carte({
+      nom: f.path.split("/").pop().replace(/\.apk$/i, "").replace(/[_-]+/g, " "),
+      info: (f.size / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " Mo",
+      apk: f.path.split("/").map(encodeURIComponent).join("/")
+    }));
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
