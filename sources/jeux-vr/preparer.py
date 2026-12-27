@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lit le portail (dépôt news), garde les jeux VR et prépare pour chacun une copie qui marche sans internet.
+"""Lit le portail (dépôt news), garde les jeux VR et prépare le contenu de l'application : le menu et une copie de chaque jeu qui marche sans internet.
 Usage : preparer.py DOSSIER_NEWS DOSSIER_OUTILS DOSSIER_SORTIE
 DOSSIER_OUTILS contient node_modules (voir package.json)."""
 import sys,re,os,json,html,shutil,subprocess,unicodedata,colorsys
@@ -8,9 +8,8 @@ nm=outils+'/node_modules/'
 lire=lambda p:open(p,encoding='utf8',errors='replace').read()
 def ecrire(p,t):
     os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'wb' if isinstance(t,bytes) else 'w',**({} if isinstance(t,bytes) else {'encoding':'utf8'})).write(t)
-# ports et noms de paquets gardés d'une fois sur l'autre : sans eux une mise à jour ne remplacerait pas l'ancienne application
+# noms de paquets gardés d'une fois sur l'autre : sans eux une icône mise à jour ne remplacerait pas l'ancienne
 fic=ici+'/jeux.json';anciens={j['page']:j for j in json.load(open(fic))} if os.path.exists(fic) else {}
-port=max([8600]+[j['port'] for j in anciens.values()])
 jeux=[]
 for m in re.finditer(r'<a data-cat="([^"]*)"([^>]*)href="([^"]+)"(.*?)</a>',lire(news+'/index.html'),re.S):
     page=m[3].split('?')[0]
@@ -23,10 +22,10 @@ for m in re.finditer(r'<a data-cat="([^"]*)"([^>]*)href="([^"]+)"(.*?)</a>',lire
     if any(open(f'{news}/{x["page"]}','rb').read()==open(f'{news}/{page}','rb').read() for x in jeux):print('doublon',page);continue
     a=anciens.get(page)
     slug=re.sub('[^a-z0-9]','',page[:-5].lower())
-    if a:j['port'],j['paquet'],j['version']=a['port'],a['paquet'],a['version']
+    if a:j['paquet'],j['version']=a['paquet'],a['version']
     else:
-        port+=1;j['port'],j['paquet'],j['version']=port,'fr.jonathan.jeux.'+('j' if slug[0].isdigit() else '')+slug,1
-    j['apk']=re.sub(r'[^A-Za-z0-9]+','_',page[:-5]).strip('_')+'_Quest.apk'
+        j['paquet'],j['version']='fr.jonathan.jeux.'+('j' if slug[0].isdigit() else '')+slug,3
+    j['apk']=re.sub(r'[^A-Za-z0-9]+','_',page[:-5]).strip('_')+'_Raccourci.apk'
     jeux.append(j)
 jeux.sort(key=lambda j:unicodedata.normalize('NFD',j['nom'].lower()).encode('ascii','ignore'))
 json.dump(jeux,open(fic,'w'),ensure_ascii=False,indent=1)
@@ -45,9 +44,10 @@ def police(fam,ital,poids):
         ur=f"unicode-range:{'U+1D100-1D1FF,U+2669-266F' if sub=='music' else 'U+0-24FF,U+2C00-FFFF' if fam!='Noto Music' else 'U+0-24FF'};"
         css+=f"@font-face{{font-family:'{fam}';font-style:{st};font-weight:{poids};font-display:swap;{ur}src:url(/lib/polices/{n}) format('woff2')}}\n";fics.append((d+'/files/'+n,n))
     return css,fics
-absents=set()
+absents=set();D=sortie+'/jeu'
+if os.path.exists(sortie):sys.exit('Le dossier de sortie existe déjà : '+sortie)
 def copie(j):
-    D=f"{sortie}/{j['paquet'].split('.')[-1]}/jeu";shutil.rmtree(os.path.dirname(D),ignore_errors=True)
+    ident=j['paquet'].split('.')[-1]
     t=lire(f"{news}/{j['page']}");libs=set();css=[]
     def feuille(m):
         u=html.unescape(m[0]);c='';
@@ -60,7 +60,7 @@ def copie(j):
                 if k in vus:continue
                 vus.add(k);x,f=police(nom,*k);c+=x
                 for src,n in f:os.makedirs(D+'/lib/polices',exist_ok=True);shutil.copy(src,f'{D}/lib/polices/{n}')
-        css.append(c);n=f'/lib/polices-{len(css)}.css';ecrire(D+n,c);return n
+        css.append(c);n=f'/lib/polices-{ident}-{len(css)}.css';ecrire(D+n,c);return n
     t=re.sub(r'https://fonts\.googleapis\.com/css2\?[^"\'\s)]+',feuille,t)
     t=re.sub(r'<link[^>]*rel=["\']?preconnect[^>]*>','',t)
     t=t.replace('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','/lib/npm/three@0.128.0/build/three.min.js').replace('https://cdn.jsdelivr.net/npm/','/lib/npm/').replace('https://unpkg.com/','/lib/npm/')
@@ -88,13 +88,20 @@ def copie(j):
                 if n[:1].isupper() or '/' in n:
                     if os.path.isfile(d+sous+n+'.js'):ajoute('three@0.128.0','examples/js/'+sous+n+'.js')
     if any('XRControllerModelFactory' in l for l in libs):
-        P='@webxr-input-profiles/assets/dist/profiles/';Q=D+'/lib/npm/@webxr-input-profiles/assets@1.0/dist/profiles/';os.makedirs(Q)
-        shutil.copy(nm+P+'profilesList.json',Q)
-        for p in ('oculus-touch-v3','meta-quest-touch-plus','meta-quest-touch-pro'):shutil.copytree(nm+P+p,Q+p)
+        P='@webxr-input-profiles/assets/dist/profiles/';Q=D+'/lib/npm/@webxr-input-profiles/assets@1.0/dist/profiles/'
+        if not os.path.isdir(Q):
+            os.makedirs(Q);shutil.copy(nm+P+'profilesList.json',Q)
+            for p in ('oculus-touch-v3','meta-quest-touch-plus','meta-quest-touch-pro'):shutil.copytree(nm+P+p,Q+p)
     for f in ('scores.js','quitter-vr.js'):
         if f in t:ecrire(D+'/'+f,lire(news+'/'+f))
-    ecrire(D+'/index.html',t)
+    ecrire(D+'/'+j['page'],t)
     j2=[x for x in re.findall(r'https://(?:cdn|unpkg|cdnjs|fonts)[^\'"`\s)]+',t)]
     if j2:print(j['page'],'reste',j2[:3])
 for j in jeux:copie(j)
+R=ici+'/../../';subprocess.run([sys.executable,ici+'/page.py'],check=True)
+shutil.copytree(R+'menu',D+'/menu');os.makedirs(D+'/jeux/images');shutil.copy(R+'jeux/liste.js',D+'/jeux/')
+for j in jeux:
+    i=j['paquet'].split('.')[-1]+'.webp'
+    if os.path.exists(R+'jeux/images/'+i):shutil.copy(R+'jeux/images/'+i,D+'/jeux/images/')
+    else:print('image absente',i)
 print(len(jeux),'jeux');print('fichiers absents',sorted(absents))

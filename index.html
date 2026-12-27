@@ -39,7 +39,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sable);outline-off
 .jeux h3{font-size:1.12rem}
 .jeux .corps{padding:14px 16px 16px;gap:8px}
 .jeux .corps p{color:var(--doux);font-size:.93rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.jeux .bouton{padding:9px 15px;font-size:.95rem}
+.jeux .bouton{padding:9px 15px;font-size:.95rem;background:none;border:1px solid var(--trait);color:var(--texte)}
+.jeux .bouton:hover{background:none;border-color:var(--sable)}
 ol{margin:0;padding-left:1.4em;max-width:68ch}
 li{margin-bottom:10px;padding-left:.3em}
 li::marker{color:var(--sable);font-weight:700}
@@ -59,15 +60,15 @@ footer{margin-top:48px;color:var(--doux)}
 <main>
 <section class="apps" id="apps" aria-label="Applications"></section>
 
-<h2 id="titre-jeux">Les jeux VR du portail</h2>
-<p class="intro">Chaque jeu a sa propre application. Elle ouvre le jeu dans le navigateur du casque : appuie ensuite sur le bouton VR. Avec internet, tu retrouves tes records et le multijoueur. Sans internet, l’application lance la copie du jeu qu’elle contient.</p>
+<h2 id="titre-jeux">Les 90 jeux de l’application « Jeux VR »</h2>
+<p class="intro">Tu veux l’icône d’un jeu dans la bibliothèque du casque ? Dans l’application, appuie sur « Ajouter l’icône » sous le jeu. Si le casque refuse, installe son raccourci d’ici, comme un APK normal. Le raccourci a besoin de l’application « Jeux VR ».</p>
 <div class="outils">
 <input type="search" id="cherche" placeholder="Chercher un jeu" aria-label="Chercher un jeu" autocomplete="off">
 <select id="genre" aria-label="Type de jeu"><option value="">Tous les jeux</option></select>
 </div>
 <p class="info" id="compte" aria-live="polite"></p>
 <section class="apps jeux" id="jeux" aria-labelledby="titre-jeux"></section>
-<noscript><p><a href="https://github.com/johnmooz/apk4quest/tree/main/jeux">Tous les jeux VR (APK)</a>, <a href="ResourceWar_Quest.apk">Resource War (APK)</a>, <a href="Kermesse_VR_Quest.apk">Kermesse VR (APK)</a>, <a href="https://github.com/johnmooz/lille-ville-ouverte/raw/main/Lille_Ville_Ouverte_Quest.apk">Lille Ville Ouverte (APK)</a> et <a href="https://github.com/johnmooz/StandDeTirVR/releases/download/derniere-version/StandDeTirVR.apk">Stand de tir VR (APK)</a></p></noscript>
+<noscript><p><a href="Jeux_VR_Quest.apk">Jeux VR (APK)</a>, <a href="ResourceWar_Quest.apk">Resource War (APK)</a>, <a href="Kermesse_VR_Quest.apk">Kermesse VR (APK)</a>, <a href="https://github.com/johnmooz/lille-ville-ouverte/raw/main/Lille_Ville_Ouverte_Quest.apk">Lille Ville Ouverte (APK)</a> et <a href="https://github.com/johnmooz/StandDeTirVR/releases/download/derniere-version/StandDeTirVR.apk">Stand de tir VR (APK)</a></p></noscript>
 
 <h2>Installer une application</h2>
 <ol>
@@ -75,7 +76,7 @@ footer{margin-top:48px;color:var(--doux)}
 <li>Une seule fois : sur ton téléphone, dans l’application Meta Horizon, active le <b>mode développeur</b> du casque, puis redémarre le casque.</li>
 <li>Sur ton ordinateur, installe <b>Meta Quest Developer Hub</b> ou <b>SideQuest</b>.</li>
 <li>Branche le casque en USB et accepte « Autoriser le débogage USB » dans le casque.</li>
-<li>Fais glisser le fichier APK dans la fenêtre du logiciel. Tu peux en installer plusieurs l’un après l’autre.</li>
+<li>Fais glisser le fichier APK dans la fenêtre du logiciel.</li>
 <li>Dans le casque, ouvre la bibliothèque, choisis <b>Sources inconnues</b>, puis lance l’application.</li>
 </ol>
 
@@ -84,8 +85,9 @@ footer{margin-top:48px;color:var(--doux)}
 <details><summary>L’installation d’une nouvelle version échoue</summary><p>Désinstalle l’ancienne version dans le casque, puis recommence. Les sauvegardes et les records de cette application seront perdus.</p></details>
 <details><summary>Je ne trouve pas l’application dans le casque</summary><p>Elle n’est pas avec les applications du magasin. Dans la bibliothèque, change le filtre en haut à droite pour « Sources inconnues ».</p></details>
 <details><summary>Le jeu s’ouvre, mais je reste devant une page à plat</summary><p>C’est normal : la réalité virtuelle démarre quand tu appuies sur le bouton VR du jeu. Dans certains jeux, ce bouton apparaît après le choix des joueurs ou au lancement de la partie.</p></details>
-<details><summary>Quitter un jeu pendant la partie</summary><p>Maintiens le bouton <b>B</b> ou <b>Y</b> d’une manette pendant une seconde : un menu propose de continuer, de sortir de la VR ou de quitter le jeu. Ce menu existe dans tous les jeux VR du portail.</p></details>
-<details><summary>Mes records n’apparaissent pas</summary><p>Tu joues sûrement avec la copie sans internet. Vérifie le Wi-Fi, rouvre l’application, puis choisis « Jouer en ligne ».</p></details>
+<details><summary>Quitter un jeu pendant la partie</summary><p>Maintiens le bouton <b>B</b> ou <b>Y</b> d’une manette pendant une seconde : un menu propose de continuer, de changer de jeu, de sortir de la VR ou de quitter. Ce menu existe dans tous les jeux VR du portail.</p></details>
+<details><summary>J’avais installé les jeux un par un</summary><p>Tu peux désinstaller ces anciennes applications. Si tu gardes un jeu dans ta bibliothèque, ajoute son icône depuis « Jeux VR » : elle remplace l’ancienne application.</p></details>
+<details><summary>Mes records n’apparaissent pas</summary><p>Tu joues sûrement avec la copie sans internet. Vérifie le Wi-Fi, rouvre l’application, puis relance le jeu.</p></details>
 </main>
 <footer><a href="https://johnmooz.github.io/news/">Voir tous les autres jeux sur le portail</a></footer>
 </div>
@@ -95,6 +97,14 @@ footer{margin-top:48px;color:var(--doux)}
    Pour un fichier APK déposé dans ce dépôt, mets simplement son nom dans « apk ».
    Un APK du dépôt absent de cette liste s'affiche quand même, sans image. */
 const APPS = [
+  {
+    nom: "Jeux VR",
+    texte: "Les 90 jeux VR du portail dans une seule application, avec un menu : recherche, types de jeux, favoris, derniers joués. Maintiens B ou Y pendant une partie pour changer de jeu ou quitter.",
+    info: "Version 1, 11 Mo, 90 jeux",
+    image: "jeux-vr.webp",
+    apk: "Jeux_VR_Quest.apk",
+    astuce: "Avec internet, tu retrouves tes records et le multijoueur. Sans internet, l’application lance les copies des jeux qu’elle contient."
+  },
   {
     nom: "Resource War",
     texte: "Jeu de stratégie en temps réel : construis ta base, récolte, lève une armée. 24 missions, 10 cartes contre l’ordinateur, éditeur de cartes et parties en réseau avec un code. Le jeu s’affiche sur un grand écran devant toi.",
@@ -151,9 +161,9 @@ function carte(a, zone) {
   corps.append(el("h3", "", a.nom));
   if (a.texte) corps.append(el("p", "", a.texte));
   if (a.astuce) corps.append(el("p", "info", a.astuce));
-  const act = el("div", "actions"), b = el("a", "bouton", "Télécharger l’APK");
+  const act = el("div", "actions"), b = el("a", "bouton", a.bouton || "Télécharger l’APK");
   b.href = a.apk;
-  b.setAttribute("aria-label", "Télécharger l’APK de " + a.nom);
+  b.setAttribute("aria-label", (a.bouton ? "Télécharger le raccourci de " : "Télécharger l’APK de ") + a.nom);
   act.append(b);
   if (a.info) act.append(el("span", "info", a.info));
   corps.append(act); c.append(corps); zone.append(c);
@@ -165,7 +175,7 @@ APPS.forEach(a => carte(a, zone));
 const GENRES = { adresse: "Adresse", aventure: "Aventure", cartes: "Cartes", des: "Dés", educatif: "Éducatif", reflexion: "Réflexion", retro: "Rétro", societe: "Société", tir: "Tir", reseau: "En réseau", manette: "À la manette" };
 const simple = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, " ").toLowerCase();
 const cherche = document.getElementById("cherche"), genre = document.getElementById("genre"), compte = document.getElementById("compte");
-const cartes = JEUX.map(j => ({ j, mots: simple(j.nom + " " + j.texte), c: carte({ ...j, info: j.mo.toLocaleString("fr-FR") + " Mo" }, document.getElementById("jeux")) }));
+const cartes = JEUX.map(j => ({ j, mots: simple(j.nom + " " + j.texte), c: carte({ ...j, bouton: "Raccourci (APK)" }, document.getElementById("jeux")) }));
 for (const g in GENRES) if (JEUX.some(j => j.cat.includes(g))) genre.append(new Option(GENRES[g], g));
 function filtrer() {
   const q = simple(cherche.value).split(/\s+/).filter(Boolean);

@@ -15,10 +15,9 @@
    "dice-five"
   ],
   "couleur": "indigo-400",
-  "port": 8601,
   "paquet": "fr.jonathan.jeux.j5000",
-  "version": 2,
-  "apk": "5000_Quest.apk"
+  "version": 3,
+  "apk": "5000_Raccourci.apk"
  },
  {
   "page": "abalone.html",
@@ -35,10 +34,9 @@
    "circle-nodes"
   ],
   "couleur": "slate-400",
-  "port": 8602,
   "paquet": "fr.jonathan.jeux.abalone",
-  "version": 2,
-  "apk": "abalone_Quest.apk"
+  "version": 3,
+  "apk": "abalone_Raccourci.apk"
  },
  {
   "page": "accrobranche.html",
@@ -53,10 +51,9 @@
    "tree"
   ],
   "couleur": "green-400",
-  "port": 8603,
   "paquet": "fr.jonathan.jeux.accrobranche",
-  "version": 2,
-  "apk": "accrobranche_Quest.apk"
+  "version": 3,
+  "apk": "accrobranche_Raccourci.apk"
  },
  {
   "page": "hockey.html",
@@ -74,10 +71,9 @@
    "hockey-puck"
   ],
   "couleur": "cyan-400",
-  "port": 8604,
   "paquet": "fr.jonathan.jeux.hockey",
-  "version": 2,
-  "apk": "hockey_Quest.apk"
+  "version": 3,
+  "apk": "hockey_Raccourci.apk"
  },
  {
   "page": "akropolis.html",
@@ -94,10 +90,9 @@
    "building-columns"
   ],
   "couleur": "amber-400",
-  "port": 8605,
   "paquet": "fr.jonathan.jeux.akropolis",
-  "version": 2,
-  "apk": "akropolis_Quest.apk"
+  "version": 3,
+  "apk": "akropolis_Raccourci.apk"
  },
  {
   "page": "athletisme.html",
@@ -115,10 +110,9 @@
    "medal"
   ],
   "couleur": "yellow-400",
-  "port": 8606,
   "paquet": "fr.jonathan.jeux.athletisme",
-  "version": 2,
-  "apk": "athletisme_Quest.apk"
+  "version": 3,
+  "apk": "athletisme_Raccourci.apk"
  },
  {
   "page": "athletisme-hd.html",
@@ -137,10 +131,9 @@
    "medal"
   ],
   "couleur": "amber-400",
-  "port": 8607,
   "paquet": "fr.jonathan.jeux.athletismehd",
-  "version": 2,
-  "apk": "athletisme_hd_Quest.apk"
+  "version": 3,
+  "apk": "athletisme_hd_Raccourci.apk"
  },
  {
   "page": "aurum.html",
@@ -157,10 +150,9 @@
    "coins"
   ],
   "couleur": "yellow-400",
-  "port": 8608,
   "paquet": "fr.jonathan.jeux.aurum",
-  "version": 2,
-  "apk": "aurum_Quest.apk"
+  "version": 3,
+  "apk": "aurum_Raccourci.apk"
  },
  {
   "page": "belotte-coinchee.html",
@@ -178,10 +170,9 @@
    "spade"
   ],
   "couleur": "amber-400",
-  "port": 8609,
   "paquet": "fr.jonathan.jeux.belottecoinchee",
-  "version": 2,
-  "apk": "belotte_coinchee_Quest.apk"
+  "version": 3,
+  "apk": "belotte_coinchee_Raccourci.apk"
  },
  {
   "page": "bombergirl.html",
@@ -199,10 +190,9 @@
    "bomb"
   ],
   "couleur": "pink-400",
-  "port": 8610,
   "paquet": "fr.jonathan.jeux.bombergirl",
-  "version": 2,
-  "apk": "bombergirl_Quest.apk"
+  "version": 3,
+  "apk": "bombergirl_Raccourci.apk"
  },
  {
   "page": "bidulon.html",
@@ -218,10 +208,9 @@
    "robot"
   ],
   "couleur": "amber-400",
-  "port": 8611,
   "paquet": "fr.jonathan.jeux.bidulon",
-  "version": 2,
-  "apk": "bidulon_Quest.apk"
+  "version": 3,
+  "apk": "bidulon_Raccourci.apk"
  },
  {
   "page": "peche.html",
@@ -240,10 +229,9 @@
    "fish-fins"
   ],
   "couleur": "cyan-400",
-  "port": 8612,
   "paquet": "fr.jonathan.jeux.peche",
-  "version": 2,
-  "apk": "peche_Quest.apk"
+  "version": 3,
+  "apk": "peche_Raccourci.apk"
  },
  {
   "page": "circuit-de-voiture.html",
@@ -261,10 +249,9 @@
    "flag-checkered"
   ],
   "couleur": "red-400",
-  "port": 8613,
   "paquet": "fr.jonathan.jeux.circuitdevoiture",
-  "version": 2,
-  "apk": "circuit_de_voiture_Quest.apk"
+  "version": 3,
+  "apk": "circuit_de_voiture_Raccourci.apk"
  },
  {
   "page": "dentiste.html",
@@ -279,10 +266,9 @@
    "tooth"
   ],
   "couleur": "cyan-400",
-  "port": 8614,
   "paquet": "fr.jonathan.jeux.dentiste",
-  "version": 2,
-  "apk": "dentiste_Quest.apk"
+  "version": 3,
+  "apk": "dentiste_Raccourci.apk"
  },
  {
   "page": "doubleflip.html",
@@ -300,10 +286,9 @@
    "circle-dot"
   ],
   "couleur": "fuchsia-400",
-  "port": 8615,
   "paquet": "fr.jonathan.jeux.doubleflip",
-  "version": 2,
-  "apk": "doubleflip_Quest.apk"
+  "version": 3,
+  "apk": "doubleflip_Raccourci.apk"
  },
  {
   "page": "echecs.html",
@@ -320,10 +305,9 @@
    "chess-knight"
   ],
   "couleur": "amber-400",
-  "port": 8616,
   "paquet": "fr.jonathan.jeux.echecs",
-  "version": 2,
-  "apk": "echecs_Quest.apk"
+  "version": 3,
+  "apk": "echecs_Raccourci.apk"
  },
  {
   "page": "escalade.html",
@@ -339,10 +323,9 @@
    "mountain"
   ],
   "couleur": "orange-400",
-  "port": 8617,
   "paquet": "fr.jonathan.jeux.escalade",
-  "version": 2,
-  "apk": "escalade_Quest.apk"
+  "version": 3,
+  "apk": "escalade_Raccourci.apk"
  },
  {
   "page": "esquive-les-profs.html",
@@ -360,10 +343,9 @@
    "person-running"
   ],
   "couleur": "yellow-400",
-  "port": 8618,
   "paquet": "fr.jonathan.jeux.esquivelesprofs",
-  "version": 2,
-  "apk": "esquive_les_profs_Quest.apk"
+  "version": 3,
+  "apk": "esquive_les_profs_Raccourci.apk"
  },
  {
   "page": "faraway.html",
@@ -380,10 +362,9 @@
    "mountain-sun"
   ],
   "couleur": "cyan-400",
-  "port": 8619,
   "paquet": "fr.jonathan.jeux.faraway",
-  "version": 2,
-  "apk": "faraway_Quest.apk"
+  "version": 3,
+  "apk": "faraway_Raccourci.apk"
  },
  {
   "page": "flip-7.html",
@@ -400,10 +381,9 @@
    "layer-group"
   ],
   "couleur": "teal-400",
-  "port": 8620,
   "paquet": "fr.jonathan.jeux.flip7",
-  "version": 2,
-  "apk": "flip_7_Quest.apk"
+  "version": 3,
+  "apk": "flip_7_Raccourci.apk"
  },
  {
   "page": "flipper-capture-quest.html",
@@ -418,10 +398,9 @@
    "circle-dot"
   ],
   "couleur": "cyan-400",
-  "port": 8621,
   "paquet": "fr.jonathan.jeux.flippercapturequest",
-  "version": 2,
-  "apk": "flipper_capture_quest_Quest.apk"
+  "version": 3,
+  "apk": "flipper_capture_quest_Raccourci.apk"
  },
  {
   "page": "flipper-kraken.html",
@@ -436,10 +415,9 @@
    "water"
   ],
   "couleur": "pink-400",
-  "port": 8622,
   "paquet": "fr.jonathan.jeux.flipperkraken",
-  "version": 2,
-  "apk": "flipper_kraken_Quest.apk"
+  "version": 3,
+  "apk": "flipper_kraken_Raccourci.apk"
  },
  {
   "page": "flipper-medieval.html",
@@ -454,10 +432,9 @@
    "chess-rook"
   ],
   "couleur": "amber-400",
-  "port": 8623,
   "paquet": "fr.jonathan.jeux.flippermedieval",
-  "version": 2,
-  "apk": "flipper_medieval_Quest.apk"
+  "version": 3,
+  "apk": "flipper_medieval_Raccourci.apk"
  },
  {
   "page": "fps.html",
@@ -473,10 +450,9 @@
    "crosshairs"
   ],
   "couleur": "red-400",
-  "port": 8624,
   "paquet": "fr.jonathan.jeux.fps",
-  "version": 2,
-  "apk": "fps_Quest.apk"
+  "version": 3,
+  "apk": "fps_Raccourci.apk"
  },
  {
   "page": "fronde-furax.html",
@@ -497,10 +473,9 @@
    "feather-pointed"
   ],
   "couleur": "orange-400",
-  "port": 8625,
   "paquet": "fr.jonathan.jeux.frondefurax",
-  "version": 2,
-  "apk": "fronde_furax_Quest.apk"
+  "version": 3,
+  "apk": "fronde_furax_Raccourci.apk"
  },
  {
   "page": "train.html",
@@ -520,10 +495,9 @@
    "train"
   ],
   "couleur": "emerald-400",
-  "port": 8626,
   "paquet": "fr.jonathan.jeux.train",
-  "version": 2,
-  "apk": "train_Quest.apk"
+  "version": 3,
+  "apk": "train_Raccourci.apk"
  },
  {
   "page": "grand-huit.html",
@@ -538,10 +512,9 @@
    "wave-square"
   ],
   "couleur": "red-400",
-  "port": 8627,
   "paquet": "fr.jonathan.jeux.grandhuit",
-  "version": 2,
-  "apk": "grand_huit_Quest.apk"
+  "version": 3,
+  "apk": "grand_huit_Raccourci.apk"
  },
  {
   "page": "invasion-realite-augmentee.html",
@@ -556,10 +529,9 @@
    "vr-cardboard"
   ],
   "couleur": "lime-400",
-  "port": 8628,
   "paquet": "fr.jonathan.jeux.invasionrealiteaugmentee",
-  "version": 2,
-  "apk": "invasion_realite_augmentee_Quest.apk"
+  "version": 3,
+  "apk": "invasion_realite_augmentee_Raccourci.apk"
  },
  {
   "page": "invasion-vr.html",
@@ -574,10 +546,9 @@
    "dragon"
   ],
   "couleur": "green-400",
-  "port": 8629,
   "paquet": "fr.jonathan.jeux.invasionvr",
-  "version": 2,
-  "apk": "invasion_vr_Quest.apk"
+  "version": 3,
+  "apk": "invasion_vr_Raccourci.apk"
  },
  {
   "page": "ipso.html",
@@ -594,10 +565,9 @@
    "clone"
   ],
   "couleur": "amber-400",
-  "port": 8630,
   "paquet": "fr.jonathan.jeux.ipso",
-  "version": 2,
-  "apk": "ipso_Quest.apk"
+  "version": 3,
+  "apk": "ipso_Raccourci.apk"
  },
  {
   "page": "jackpot.html",
@@ -612,10 +582,9 @@
    "sack-dollar"
   ],
   "couleur": "amber-400",
-  "port": 8631,
   "paquet": "fr.jonathan.jeux.jackpot",
-  "version": 2,
-  "apk": "jackpot_Quest.apk"
+  "version": 3,
+  "apk": "jackpot_Raccourci.apk"
  },
  {
   "page": "baby-foot.html",
@@ -632,10 +601,9 @@
    "futbol"
   ],
   "couleur": "sky-400",
-  "port": 8632,
   "paquet": "fr.jonathan.jeux.babyfoot",
-  "version": 2,
-  "apk": "baby_foot_Quest.apk"
+  "version": 3,
+  "apk": "baby_foot_Raccourci.apk"
  },
  {
   "page": "billard.html",
@@ -652,10 +620,9 @@
    "circle-dot"
   ],
   "couleur": "emerald-400",
-  "port": 8633,
   "paquet": "fr.jonathan.jeux.billard",
-  "version": 2,
-  "apk": "billard_Quest.apk"
+  "version": 3,
+  "apk": "billard_Raccourci.apk"
  },
  {
   "page": "bowling.html",
@@ -673,10 +640,9 @@
    "bowling-ball"
   ],
   "couleur": "orange-400",
-  "port": 8634,
   "paquet": "fr.jonathan.jeux.bowling",
-  "version": 2,
-  "apk": "bowling_Quest.apk"
+  "version": 3,
+  "apk": "bowling_Raccourci.apk"
  },
  {
   "page": "boxe.html",
@@ -695,10 +661,9 @@
    "hand-fist"
   ],
   "couleur": "red-400",
-  "port": 8635,
   "paquet": "fr.jonathan.jeux.boxe",
-  "version": 2,
-  "apk": "boxe_Quest.apk"
+  "version": 3,
+  "apk": "boxe_Raccourci.apk"
  },
  {
   "page": "flechettes.html",
@@ -716,10 +681,9 @@
    "bullseye"
   ],
   "couleur": "red-400",
-  "port": 8636,
   "paquet": "fr.jonathan.jeux.flechettes",
-  "version": 2,
-  "apk": "flechettes_Quest.apk"
+  "version": 3,
+  "apk": "flechettes_Raccourci.apk"
  },
  {
   "page": "petanque.html",
@@ -737,10 +701,9 @@
    "baseball"
   ],
   "couleur": "slate-400",
-  "port": 8637,
   "paquet": "fr.jonathan.jeux.petanque",
-  "version": 2,
-  "apk": "petanque_Quest.apk"
+  "version": 3,
+  "apk": "petanque_Raccourci.apk"
  },
  {
   "page": "tir.html",
@@ -755,10 +718,9 @@
    "bullseye"
   ],
   "couleur": "red-400",
-  "port": 8638,
   "paquet": "fr.jonathan.jeux.tir",
-  "version": 2,
-  "apk": "tir_Quest.apk"
+  "version": 3,
+  "apk": "tir_Raccourci.apk"
  },
  {
   "page": "jeu-des-differences.html",
@@ -774,10 +736,9 @@
    "magnifying-glass"
   ],
   "couleur": "emerald-400",
-  "port": 8639,
   "paquet": "fr.jonathan.jeux.jeudesdifferences",
-  "version": 2,
-  "apk": "jeu_des_differences_Quest.apk"
+  "version": 3,
+  "apk": "jeu_des_differences_Raccourci.apk"
  },
  {
   "page": "tour-du-yeti.html",
@@ -796,10 +757,9 @@
    "snowflake"
   ],
   "couleur": "cyan-400",
-  "port": 8682,
   "paquet": "fr.jonathan.jeux.tourduyeti",
-  "version": 2,
-  "apk": "tour_du_yeti_Quest.apk"
+  "version": 3,
+  "apk": "tour_du_yeti_Raccourci.apk"
  },
  {
   "page": "schrodinger.html",
@@ -816,10 +776,9 @@
    "cat"
   ],
   "couleur": "purple-400",
-  "port": 8640,
   "paquet": "fr.jonathan.jeux.schrodinger",
-  "version": 2,
-  "apk": "schrodinger_Quest.apk"
+  "version": 3,
+  "apk": "schrodinger_Raccourci.apk"
  },
  {
   "page": "les-neuf-cloches.html",
@@ -838,10 +797,9 @@
    "bell"
   ],
   "couleur": "amber-400",
-  "port": 8641,
   "paquet": "fr.jonathan.jeux.lesneufcloches",
-  "version": 2,
-  "apk": "les_neuf_cloches_Quest.apk"
+  "version": 3,
+  "apk": "les_neuf_cloches_Raccourci.apk"
  },
  {
   "page": "les-neuf-labyrinthes.html",
@@ -858,10 +816,9 @@
    "gem"
   ],
   "couleur": "purple-400",
-  "port": 8642,
   "paquet": "fr.jonathan.jeux.lesneuflabyrinthes",
-  "version": 2,
-  "apk": "les_neuf_labyrinthes_Quest.apk"
+  "version": 3,
+  "apk": "les_neuf_labyrinthes_Raccourci.apk"
  },
  {
   "page": "les-neuf-phares.html",
@@ -879,10 +836,9 @@
    "tower-observation"
   ],
   "couleur": "amber-400",
-  "port": 8643,
   "paquet": "fr.jonathan.jeux.lesneufphares",
-  "version": 2,
-  "apk": "les_neuf_phares_Quest.apk"
+  "version": 3,
+  "apk": "les_neuf_phares_Raccourci.apk"
  },
  {
   "page": "les-neuf-princesses.html",
@@ -901,10 +857,9 @@
    "crown"
   ],
   "couleur": "pink-400",
-  "port": 8644,
   "paquet": "fr.jonathan.jeux.lesneufprincesses",
-  "version": 2,
-  "apk": "les_neuf_princesses_Quest.apk"
+  "version": 3,
+  "apk": "les_neuf_princesses_Raccourci.apk"
  },
  {
   "page": "quinze-tempetes.html",
@@ -923,10 +878,9 @@
    "tornado"
   ],
   "couleur": "violet-400",
-  "port": 8645,
   "paquet": "fr.jonathan.jeux.quinzetempetes",
-  "version": 2,
-  "apk": "quinze_tempetes_Quest.apk"
+  "version": 3,
+  "apk": "quinze_tempetes_Raccourci.apk"
  },
  {
   "page": "livraison-express.html",
@@ -942,10 +896,9 @@
    "bell-concierge"
   ],
   "couleur": "lime-400",
-  "port": 8646,
   "paquet": "fr.jonathan.jeux.livraisonexpress",
-  "version": 2,
-  "apk": "livraison_express_Quest.apk"
+  "version": 3,
+  "apk": "livraison_express_Raccourci.apk"
  },
  {
   "page": "loup-garou.html",
@@ -962,10 +915,9 @@
    "moon"
   ],
   "couleur": "red-400",
-  "port": 8647,
   "paquet": "fr.jonathan.jeux.loupgarou",
-  "version": 2,
-  "apk": "loup_garou_Quest.apk"
+  "version": 3,
+  "apk": "loup_garou_Raccourci.apk"
  },
  {
   "page": "marche-sur-une-corde.html",
@@ -981,10 +933,9 @@
    "person-walking"
   ],
   "couleur": "sky-400",
-  "port": 8648,
   "paquet": "fr.jonathan.jeux.marchesurunecorde",
-  "version": 2,
-  "apk": "marche_sur_une_corde_Quest.apk"
+  "version": 3,
+  "apk": "marche_sur_une_corde_Raccourci.apk"
  },
  {
   "page": "mexican-train.html",
@@ -1003,10 +954,9 @@
    "train"
   ],
   "couleur": "pink-400",
-  "port": 8649,
   "paquet": "fr.jonathan.jeux.mexicantrain",
-  "version": 2,
-  "apk": "mexican_train_Quest.apk"
+  "version": 3,
+  "apk": "mexican_train_Raccourci.apk"
  },
  {
   "page": "mini-golf.html",
@@ -1023,10 +973,9 @@
    "golf-ball-tee"
   ],
   "couleur": "lime-400",
-  "port": 8650,
   "paquet": "fr.jonathan.jeux.minigolf",
-  "version": 2,
-  "apk": "mini_golf_Quest.apk"
+  "version": 3,
+  "apk": "mini_golf_Raccourci.apk"
  },
  {
   "page": "modelisme-rc.html",
@@ -1045,10 +994,9 @@
    "plane-departure"
   ],
   "couleur": "orange-400",
-  "port": 8651,
   "paquet": "fr.jonathan.jeux.modelismerc",
-  "version": 2,
-  "apk": "modelisme_rc_Quest.apk"
+  "version": 3,
+  "apk": "modelisme_rc_Raccourci.apk"
  },
  {
   "page": "motus.html",
@@ -1065,10 +1013,9 @@
    "spell-check"
   ],
   "couleur": "orange-400",
-  "port": 8652,
   "paquet": "fr.jonathan.jeux.motus",
-  "version": 2,
-  "apk": "motus_Quest.apk"
+  "version": 3,
+  "apk": "motus_Raccourci.apk"
  },
  {
   "page": "musique-en-rythme.html",
@@ -1083,10 +1030,9 @@
    "drum"
   ],
   "couleur": "pink-400",
-  "port": 8653,
   "paquet": "fr.jonathan.jeux.musiqueenrythme",
-  "version": 2,
-  "apk": "musique_en_rythme_Quest.apk"
+  "version": 3,
+  "apk": "musique_en_rythme_Raccourci.apk"
  },
  {
   "page": "neon-limbo.html",
@@ -1103,10 +1049,9 @@
    "bars-staggered"
   ],
   "couleur": "fuchsia-400",
-  "port": 8654,
   "paquet": "fr.jonathan.jeux.neonlimbo",
-  "version": 2,
-  "apk": "neon_limbo_Quest.apk"
+  "version": 3,
+  "apk": "neon_limbo_Raccourci.apk"
  },
  {
   "page": "non-merci.html",
@@ -1123,10 +1068,9 @@
    "hand"
   ],
   "couleur": "red-400",
-  "port": 8655,
   "paquet": "fr.jonathan.jeux.nonmerci",
-  "version": 2,
-  "apk": "non_merci_Quest.apk"
+  "version": 3,
+  "apk": "non_merci_Raccourci.apk"
  },
  {
   "page": "ocarina.html",
@@ -1142,10 +1086,9 @@
    "music"
   ],
   "couleur": "sky-400",
-  "port": 8656,
   "paquet": "fr.jonathan.jeux.ocarina",
-  "version": 2,
-  "apk": "ocarina_Quest.apk"
+  "version": 3,
+  "apk": "ocarina_Raccourci.apk"
  },
  {
   "page": "ou-est-filou.html",
@@ -1162,10 +1105,9 @@
    "magnifying-glass"
   ],
   "couleur": "amber-400",
-  "port": 8657,
   "paquet": "fr.jonathan.jeux.ouestfilou",
-  "version": 2,
-  "apk": "ou_est_filou_Quest.apk"
+  "version": 3,
+  "apk": "ou_est_filou_Raccourci.apk"
  },
  {
   "page": "palet.html",
@@ -1183,10 +1125,9 @@
    "hockey-puck"
   ],
   "couleur": "sky-400",
-  "port": 8658,
   "paquet": "fr.jonathan.jeux.palet",
-  "version": 2,
-  "apk": "palet_Quest.apk"
+  "version": 3,
+  "apk": "palet_Raccourci.apk"
  },
  {
   "page": "pili-pili.html",
@@ -1204,10 +1145,9 @@
    "pepper-hot"
   ],
   "couleur": "red-400",
-  "port": 8659,
   "paquet": "fr.jonathan.jeux.pilipili",
-  "version": 2,
-  "apk": "pili_pili_Quest.apk"
+  "version": 3,
+  "apk": "pili_pili_Raccourci.apk"
  },
  {
   "page": "pizza.html",
@@ -1224,10 +1164,9 @@
    "pizza-slice"
   ],
   "couleur": "red-400",
-  "port": 8660,
   "paquet": "fr.jonathan.jeux.pizza",
-  "version": 2,
-  "apk": "pizza_Quest.apk"
+  "version": 3,
+  "apk": "pizza_Raccourci.apk"
  },
  {
   "page": "pok-n-roll.html",
@@ -1246,10 +1185,9 @@
    "dice-five"
   ],
   "couleur": "pink-400",
-  "port": 8661,
   "paquet": "fr.jonathan.jeux.poknroll",
-  "version": 2,
-  "apk": "pok_n_roll_Quest.apk"
+  "version": 3,
+  "apk": "pok_n_roll_Raccourci.apk"
  },
  {
   "page": "poker.html",
@@ -1266,10 +1204,9 @@
    "diamond"
   ],
   "couleur": "emerald-400",
-  "port": 8662,
   "paquet": "fr.jonathan.jeux.poker",
-  "version": 2,
-  "apk": "poker_Quest.apk"
+  "version": 3,
+  "apk": "poker_Raccourci.apk"
  },
  {
   "page": "qwantum.html",
@@ -1286,10 +1223,9 @@
    "dice-three"
   ],
   "couleur": "indigo-400",
-  "port": 8663,
   "paquet": "fr.jonathan.jeux.qwantum",
-  "version": 2,
-  "apk": "qwantum_Quest.apk"
+  "version": 3,
+  "apk": "qwantum_Raccourci.apk"
  },
  {
   "page": "plan-restaurant.html",
@@ -1307,10 +1243,9 @@
    "utensils"
   ],
   "couleur": "rose-400",
-  "port": 8664,
   "paquet": "fr.jonathan.jeux.planrestaurant",
-  "version": 2,
-  "apk": "plan_restaurant_Quest.apk"
+  "version": 3,
+  "apk": "plan_restaurant_Raccourci.apk"
  },
  {
   "page": "RoboTueur.html",
@@ -1329,10 +1264,9 @@
    "robot"
   ],
   "couleur": "orange-400",
-  "port": 8665,
   "paquet": "fr.jonathan.jeux.robotueur",
-  "version": 2,
-  "apk": "RoboTueur_Quest.apk"
+  "version": 3,
+  "apk": "RoboTueur_Raccourci.apk"
  },
  {
   "page": "saut-de-haie.html",
@@ -1350,10 +1284,9 @@
    "person-running"
   ],
   "couleur": "red-400",
-  "port": 8666,
   "paquet": "fr.jonathan.jeux.sautdehaie",
-  "version": 2,
-  "apk": "saut_de_haie_Quest.apk"
+  "version": 3,
+  "apk": "saut_de_haie_Raccourci.apk"
  },
  {
   "page": "luge.html",
@@ -1372,10 +1305,9 @@
    "person-skiing"
   ],
   "couleur": "sky-400",
-  "port": 8667,
   "paquet": "fr.jonathan.jeux.luge",
-  "version": 2,
-  "apk": "luge_Quest.apk"
+  "version": 3,
+  "apk": "luge_Raccourci.apk"
  },
  {
   "page": "simulateurConduite.html",
@@ -1393,10 +1325,9 @@
    "road"
   ],
   "couleur": "blue-400",
-  "port": 8668,
   "paquet": "fr.jonathan.jeux.simulateurconduite",
-  "version": 2,
-  "apk": "simulateurConduite_Quest.apk"
+  "version": 3,
+  "apk": "simulateurConduite_Raccourci.apk"
  },
  {
   "page": "skull.html",
@@ -1413,10 +1344,9 @@
    "skull"
   ],
   "couleur": "rose-400",
-  "port": 8669,
   "paquet": "fr.jonathan.jeux.skull",
-  "version": 2,
-  "apk": "skull_Quest.apk"
+  "version": 3,
+  "apk": "skull_Raccourci.apk"
  },
  {
   "page": "skyjo.html",
@@ -1433,10 +1363,9 @@
    "layer-group"
   ],
   "couleur": "sky-400",
-  "port": 8670,
   "paquet": "fr.jonathan.jeux.skyjo",
-  "version": 2,
-  "apk": "skyjo_Quest.apk"
+  "version": 3,
+  "apk": "skyjo_Raccourci.apk"
  },
  {
   "page": "snake.html",
@@ -1454,10 +1383,9 @@
    "staff-snake"
   ],
   "couleur": "emerald-400",
-  "port": 8672,
   "paquet": "fr.jonathan.jeux.snake",
-  "version": 2,
-  "apk": "snake_Quest.apk"
+  "version": 3,
+  "apk": "snake_Raccourci.apk"
  },
  {
   "page": "sniper.html",
@@ -1475,10 +1403,9 @@
    "crosshairs"
   ],
   "couleur": "orange-400",
-  "port": 8671,
   "paquet": "fr.jonathan.jeux.sniper",
-  "version": 2,
-  "apk": "sniper_Quest.apk"
+  "version": 3,
+  "apk": "sniper_Raccourci.apk"
  },
  {
   "page": "stop.html",
@@ -1494,10 +1421,9 @@
    "hand"
   ],
   "couleur": "red-400",
-  "port": 8674,
   "paquet": "fr.jonathan.jeux.stop",
-  "version": 2,
-  "apk": "stop_Quest.apk"
+  "version": 3,
+  "apk": "stop_Raccourci.apk"
  },
  {
   "page": "studio-musique.html",
@@ -1513,10 +1439,9 @@
    "music"
   ],
   "couleur": "rose-400",
-  "port": 8675,
   "paquet": "fr.jonathan.jeux.studiomusique",
-  "version": 2,
-  "apk": "studio_musique_Quest.apk"
+  "version": 3,
+  "apk": "studio_musique_Raccourci.apk"
  },
  {
   "page": "super-bonus-arcade.html",
@@ -1531,10 +1456,9 @@
    "gamepad"
   ],
   "couleur": "yellow-400",
-  "port": 8676,
   "paquet": "fr.jonathan.jeux.superbonusarcade",
-  "version": 2,
-  "apk": "super_bonus_arcade_Quest.apk"
+  "version": 3,
+  "apk": "super_bonus_arcade_Raccourci.apk"
  },
  {
   "page": "super-foot-kick.html",
@@ -1549,10 +1473,9 @@
    "futbol"
   ],
   "couleur": "green-400",
-  "port": 8677,
   "paquet": "fr.jonathan.jeux.superfootkick",
-  "version": 2,
-  "apk": "super_foot_kick_Quest.apk"
+  "version": 3,
+  "apk": "super_foot_kick_Raccourci.apk"
  },
  {
   "page": "sus-au-chateau.html",
@@ -1571,10 +1494,9 @@
    "fort-awesome"
   ],
   "couleur": "red-400",
-  "port": 8678,
   "paquet": "fr.jonathan.jeux.susauchateau",
-  "version": 2,
-  "apk": "sus_au_chateau_Quest.apk"
+  "version": 3,
+  "apk": "sus_au_chateau_Raccourci.apk"
  },
  {
   "page": "t-tris.html",
@@ -1593,10 +1515,9 @@
    "cubes"
   ],
   "couleur": "cyan-400",
-  "port": 8679,
   "paquet": "fr.jonathan.jeux.ttris",
-  "version": 2,
-  "apk": "t_tris_Quest.apk"
+  "version": 3,
+  "apk": "t_tris_Raccourci.apk"
  },
  {
   "page": "tarot.html",
@@ -1613,10 +1534,9 @@
    "hat-wizard"
   ],
   "couleur": "indigo-400",
-  "port": 8680,
   "paquet": "fr.jonathan.jeux.tarot",
-  "version": 2,
-  "apk": "tarot_Quest.apk"
+  "version": 3,
+  "apk": "tarot_Raccourci.apk"
  },
  {
   "page": "tir-a-l-arc.html",
@@ -1634,10 +1554,9 @@
    "bullseye"
   ],
   "couleur": "red-400",
-  "port": 8681,
   "paquet": "fr.jonathan.jeux.tiralarc",
-  "version": 2,
-  "apk": "tir_a_l_arc_Quest.apk"
+  "version": 3,
+  "apk": "tir_a_l_arc_Raccourci.apk"
  },
  {
   "page": "tours-de-magie.html",
@@ -1652,10 +1571,9 @@
    "hat-wizard"
   ],
   "couleur": "fuchsia-400",
-  "port": 8683,
   "paquet": "fr.jonathan.jeux.toursdemagie",
-  "version": 2,
-  "apk": "tours_de_magie_Quest.apk"
+  "version": 3,
+  "apk": "tours_de_magie_Raccourci.apk"
  },
  {
   "page": "toutatis.html",
@@ -1670,10 +1588,9 @@
    "bolt"
   ],
   "couleur": "amber-400",
-  "port": 8684,
   "paquet": "fr.jonathan.jeux.toutatis",
-  "version": 2,
-  "apk": "toutatis_Quest.apk"
+  "version": 3,
+  "apk": "toutatis_Raccourci.apk"
  },
  {
   "page": "tower-defense-hd.html",
@@ -1693,10 +1610,9 @@
    "chess-rook"
   ],
   "couleur": "orange-400",
-  "port": 8685,
   "paquet": "fr.jonathan.jeux.towerdefensehd",
-  "version": 2,
-  "apk": "tower_defense_hd_Quest.apk"
+  "version": 3,
+  "apk": "tower_defense_hd_Raccourci.apk"
  },
  {
   "page": "train-fantome.html",
@@ -1712,10 +1628,9 @@
    "ghost"
   ],
   "couleur": "purple-400",
-  "port": 8686,
   "paquet": "fr.jonathan.jeux.trainfantome",
-  "version": 2,
-  "apk": "train_fantome_Quest.apk"
+  "version": 3,
+  "apk": "train_fantome_Raccourci.apk"
  },
  {
   "page": "traversee-autoroute.html",
@@ -1730,10 +1645,9 @@
    "road"
   ],
   "couleur": "lime-400",
-  "port": 8687,
   "paquet": "fr.jonathan.jeux.traverseeautoroute",
-  "version": 2,
-  "apk": "traversee_autoroute_Quest.apk"
+  "version": 3,
+  "apk": "traversee_autoroute_Raccourci.apk"
  },
  {
   "page": "trio.html",
@@ -1751,10 +1665,9 @@
    "3"
   ],
   "couleur": "cyan-400",
-  "port": 8688,
   "paquet": "fr.jonathan.jeux.trio",
-  "version": 2,
-  "apk": "trio_Quest.apk"
+  "version": 3,
+  "apk": "trio_Raccourci.apk"
  },
  {
   "page": "tunnel.html",
@@ -1774,10 +1687,9 @@
    "archway"
   ],
   "couleur": "orange-400",
-  "port": 8689,
   "paquet": "fr.jonathan.jeux.tunnel",
-  "version": 2,
-  "apk": "tunnel_Quest.apk"
+  "version": 3,
+  "apk": "tunnel_Raccourci.apk"
  },
  {
   "page": "YetiSport.html",
@@ -1795,10 +1707,9 @@
    "baseball-bat-ball"
   ],
   "couleur": "sky-400",
-  "port": 8690,
   "paquet": "fr.jonathan.jeux.yetisport",
-  "version": 2,
-  "apk": "YetiSport_Quest.apk"
+  "version": 3,
+  "apk": "YetiSport_Raccourci.apk"
  },
  {
   "page": "YetiSport-HD.html",
@@ -1817,9 +1728,8 @@
    "baseball-bat-ball"
   ],
   "couleur": "sky-400",
-  "port": 8691,
   "paquet": "fr.jonathan.jeux.yetisporthd",
-  "version": 2,
-  "apk": "YetiSport_HD_Quest.apk"
+  "version": 3,
+  "apk": "YetiSport_HD_Raccourci.apk"
  }
 ]
