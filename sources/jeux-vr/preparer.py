@@ -91,7 +91,8 @@ def copie(j):
         P='@webxr-input-profiles/assets/dist/profiles/';Q=D+'/lib/npm/@webxr-input-profiles/assets@1.0/dist/profiles/';os.makedirs(Q)
         shutil.copy(nm+P+'profilesList.json',Q)
         for p in ('oculus-touch-v3','meta-quest-touch-plus','meta-quest-touch-pro'):shutil.copytree(nm+P+p,Q+p)
-    if 'scores.js' in t:ecrire(D+'/scores.js',lire(news+'/scores.js'))
+    for f in ('scores.js','quitter-vr.js'):
+        if f in t:ecrire(D+'/'+f,lire(news+'/'+f))
     ecrire(D+'/index.html',t)
     j2=[x for x in re.findall(r'https://(?:cdn|unpkg|cdnjs|fonts)[^\'"`\s)]+',t)]
     if j2:print(j['page'],'reste',j2[:3])

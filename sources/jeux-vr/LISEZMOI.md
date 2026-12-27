@@ -13,3 +13,5 @@ Une modification d'un jeu dans `news` se voit donc sans refaire l'APK. Il faut l
 `jeux.json` garde le nom de paquet, le port et la version de chaque jeu : augmenter `version` avant de refaire un APK. La clé de signature n'est pas dans ce dépôt ; il faut la même pour qu'une mise à jour s'installe par-dessus l'ancienne application.
 
 Icônes : Font Awesome Free (CC BY 4.0).
+
+Menu « Quitter » en VR (B ou Y maintenu une seconde) : `quitter-vr.js` dans le dépôt `news`, chargé juste après `<head>` par chaque jeu VR. Pour un nouveau jeu, ajouter `<script src="quitter-vr.js"></script>` au même endroit.

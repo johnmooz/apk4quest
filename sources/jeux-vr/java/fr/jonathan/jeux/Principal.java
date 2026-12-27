@@ -89,7 +89,7 @@ public class Principal extends Activity {
         LinearLayout l = new LinearLayout(this);
         l.setOrientation(LinearLayout.VERTICAL); l.setPadding(70, 50, 70, 50);
         l.addView(texte(nom, 38, SABLE));
-        l.addView(texte("Le jeu s'ouvre dans le navigateur du casque. Appuie ensuite sur le bouton VR du jeu.", 20, 0xfff3eefb));
+        l.addView(texte("Le jeu s'ouvre dans le navigateur du casque. Appuie ensuite sur le bouton VR du jeu. Pour quitter pendant la partie : maintiens B ou Y une seconde.", 20, 0xfff3eefb));
         l.addView(etat = texte("", 17, DOUX));
         bouton(l, "Jouer en ligne (records et multijoueur)", SABLE, 0xff2a1a05, new View.OnClickListener() { public void onClick(View v) { enLigne(); } });
         bouton(l, "Jouer sans internet", 0xff3f3763, Color.WHITE, new View.OnClickListener() { public void onClick(View v) { local(); } });
