@@ -4,34 +4,38 @@ static var cache := {}
 static var tex := {}
 # nom : [texture, répétition par mètre, rugosité, métal, relief]
 const D := {
-	"uni": ["", 1.0, .62, 0.0, 0.0], "mat": ["", 1.0, .95, 0.0, 0.0], "laque": ["", 1.0, .18, 0.0, 0.0], "plastique": ["", 1.0, .35, 0.0, 0.0],
-	"chrome": ["", 1.0, .16, .72, 0.0], "acier": ["", 1.0, .34, .6, 0.0], "fonte": ["uni", 3.0, .55, .45, .6], "or": ["", 1.0, .26, .65, 0.0],
-	"herbe": ["herbe", .55, .95, 0.0, .8], "sable": ["sable", .4, .97, 0.0, .8], "gravier": ["gravier", 1.1, .95, 0.0, 1.0], "neige": ["neige", .3, .75, 0.0, .8],
-	"bois": ["bois", 1.4, .7, 0.0, .8], "fil": ["fil", 1.6, .55, 0.0, .5], "vernis": ["fil", 1.6, .16, 0.0, .15], "parquet": ["parquet", 1.0, .14, 0.0, .12], "pierre": ["pierre", .55, .9, 0.0, 1.0],
-	"brique": ["brique", .75, .9, 0.0, 1.0], "feutre": ["feutre", 3.0, 1.0, 0.0, .5], "feuille": ["feuille", .8, .9, 0.0, .9], "lune": ["lune", .16, 1.0, 0.0, 1.2], "damier": ["damier", .5, .3, 0.0, .2],
-	"ecorce": ["ecorce", 1.0, .95, 0.0, 1.0], "tissu": ["feutre", 2.0, .95, 0.0, .8], "crepi": ["uni", .6, .95, 0.0, 1.0], "caoutchouc": ["uni", 6.0, .85, 0.0, .9], "moquette": ["feutre", 1.0, 1.0, 0.0, 1.0]}
-static func texture(n: String, mip := true) -> Texture2D:
+	"uni": ["", 1.0, .62, 0.0, 0.0], "mat": ["", 1.0, .95, 0.0, 0.0], "laque": ["", 1.0, .18, 0.0, 0.0], "vitre": ["", 1.0, .04, .55, 0.0], "plastique": ["", 1.0, .35, 0.0, 0.0],
+	"chrome": ["", 1.0, .10, .92, 0.0], "acier": ["", 1.0, .32, .85, 0.0], "fonte": ["uni", 3.0, .5, .6, .7], "or": ["", 1.0, .24, .9, 0.0],
+	"herbe": ["herbe", .5, .95, 0.0, .9], "pre": ["pre", .4, .95, 0.0, .9], "sable": ["sable", .45, .97, 0.0, 1.0], "greve": ["greve", .4, .97, 0.0, 1.0], "gravier": ["gravier", .7, .95, 0.0, 1.0], "neige": ["neige", .3, .6, 0.0, 1.8],
+	"bois": ["bois", 1.1, .62, 0.0, .9], "fil": ["fil", 1.2, .5, 0.0, .6], "vernis": ["fil", 1.2, .16, 0.0, .15], "parquet": ["parquet", .42, .22, 0.0, .35], "planches": ["planches", .5, .75, 0.0, 1.0], "planche2": ["planche2", .5, .8, 0.0, 1.0],
+	"pierre": ["pierre", .5, .9, 0.0, 1.0], "moellon": ["moellon", .4, .9, 0.0, 1.0], "gres": ["gres", .35, .92, 0.0, 1.0], "pave": ["pave", .42, .7, 0.0, 1.0], "tuile": ["tuile", .4, .85, 0.0, 1.0], "ardoise": ["ardoise", .3, .6, 0.0, 1.0],
+	"brique": ["brique", .42, .9, 0.0, 1.0], "feutre": ["feutre", 3.0, 1.0, 0.0, .7], "lune": ["lune", .12, 1.0, 0.0, .7], "damier": ["damier", .5, .25, 0.0, .4],
+	"ecorce": ["ecorce", .8, .95, 0.0, 1.0], "palme": ["palme", .6, .95, 0.0, 1.0], "tissu": ["tissu", 3.0, .95, 0.0, .8], "crepi": ["uni", .45, .95, 0.0, 1.0], "caoutchouc": ["caoutchouc", 4.0, .8, 0.0, .8], "moquette": ["moquette", 1.0, 1.0, 0.0, 1.0], "lattes": ["lattes", .42, .26, 0.0, .25],
+	"peau": ["uni", 7.0, .52, 0.0, .12], "oeil": ["", 1.0, .06, 0.0, 0.0], "cheveux": ["", 1.0, .55, 0.0, 0.0], "maille": ["tissu", 5.0, .92, 0.0, .55], "cuir": ["", 1.0, .5, 0.0, 0.0],
+	"b_foot": ["t_foot", 1.0, .38, 0.0, 1.0], "b_basket": ["t_basket", 1.0, .75, 0.0, 1.0], "b_marbre": ["t_marbre", 1.0, .06, 0.0, 0.0], "b_fruits": ["t_fruits", 1.0, .30, 0.0, 1.0], "b_panneau": ["t_panneau", 1.0, .9, 0.0, 0.0],
+	"b_plateau0": ["t_plateau0", 1.0, .12, 0.0, 0.0], "b_plateau1": ["t_plateau1", 1.0, .12, 0.0, 0.0], "b_plateau2": ["t_plateau2", 1.0, .12, 0.0, 0.0], "b_plateau3": ["t_plateau3", 1.0, .12, 0.0, 0.0]}
+# teinte de sommet qui redonne la couleur de la photo d'origine
+const VRAI := {"herbe": Color(0.58, 0.65, 0.30), "pre": Color(0.86, 0.79, 0.56), "sable": Color(0.84, 0.78, 0.71), "greve": Color(0.76, 0.67, 0.54), "gravier": Color(0.90, 0.88, 0.82), "neige": Color(0.94, 1.00, 1.00), "bois": Color(0.90, 0.71, 0.49), "fil": Color(0.81, 0.61, 0.47), "planches": Color(0.47, 0.40, 0.34), "parquet": Color(0.86, 0.66, 0.45), "pierre": Color(0.90, 0.84, 0.76), "moellon": Color(0.90, 0.81, 0.69), "gres": Color(0.90, 0.81, 0.69), "brique": Color(0.90, 0.62, 0.46), "tuile": Color(0.88, 0.48, 0.27), "ardoise": Color(0.67, 0.65, 0.62), "uni": Color(0.90, 0.86, 0.84), "feutre": Color(0.11, 0.55, 0.63), "tissu": Color(0.64, 0.75, 0.90), "ecorce": Color(0.72, 0.61, 0.48), "palme": Color(0.52, 0.45, 0.40), "lune": Color(0.73, 0.69, 0.63), "moquette": Color(0.90, 0.75, 0.57), "damier": Color(0.72, 0.66, 0.64), "pave": Color(0.87, 0.83, 0.77), "caoutchouc": Color(0.68, 0.36, 0.31), "planche2": Color(0.57, 0.45, 0.35), "lattes": Color(0.75, 0.56, 0.39)}
+static func texture(n: String) -> Texture2D:
 	if tex.has(n): return tex[n]
-	var t: Texture2D = load("res://tex/" + n + ".jpg")
-	if mip and t:
-		var i := t.get_image()
-		if i.is_compressed():
-			i.decompress()
-		i.generate_mipmaps(); t = ImageTexture.create_from_image(i)
+	var t: Texture2D = load("res://tex/" + n + (".png" if n.begins_with("f_") else ".jpg"))
 	tex[n] = t; return t
 static func relief(k: String) -> bool:
 	return D.has(k) and D[k][0] != "" and D[k][4] > 0
 static func de(k: String) -> Material:
 	if cache.has(k): return cache[k]
+	if k.begins_with("f_"):
+		var fe := ShaderMaterial.new(); fe.shader = load("res://src/feuille.gdshader"); fe.set_shader_parameter("image", texture(k)); cache[k] = fe; return fe
 	var m := StandardMaterial3D.new(); m.vertex_color_use_as_albedo = true; m.vertex_color_is_srgb = true
 	if k.begins_with("lum"): # lumineux : lum, lum2…
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		if k.begins_with("lum_"): m.albedo_texture = texture(k.substr(4))
 	elif k == "verre":
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.roughness = .05; m.metallic = .1; m.metallic_specular = .9
 	elif k == "voile":
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	elif k == "toile":
-		m.roughness = .95; m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		m.roughness = .95; m.albedo_texture = texture("tissu"); m.uv1_scale = Vector3.ONE * 2.0; m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	elif k == "grille":
 		m.albedo_texture = texture("grille"); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.uv1_scale = Vector3.ONE * .25
 	else:

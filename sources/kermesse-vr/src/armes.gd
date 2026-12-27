@@ -2,12 +2,11 @@ class_name Armes
 ## Modèles tenus en main, avant vers -Z, poignée à l'origine
 const N := Color(.13, .13, .15); const G := Color(.42, .43, .46); const B := Color(.46, .28, .17)
 static func sniper(c: Color, t := 1) -> Mesh:
-	var f := Forme.new(); var lg: float = [.52, .64, .78][t]; f.bloc(Vector3(0, .035, -.10), Vector3(.045, .055, .36), c, "plastique", .008); f.bloc(Vector3(0, .02, .19), Vector3(.04, .075, .24), c, "plastique", .012, Forme.rot(-.06)); f.bloc(Vector3(0, .012, .315), Vector3(.042, .115, .025), N, "caoutchouc", .008)
-	f.bloc(Vector3(0, -.045, .025), Vector3(.034, .11, .045), N, "caoutchouc", .01, Forme.rot(.32)); f.bloc(Vector3(0, .02, -.36), Vector3(.04, .04, .26), c.darkened(.15), "plastique", .01); f.cyl(Vector3(0, .045, -.28 - lg * .5), .0125, .010, lg, N, "acier", Forme.rot(-PI / 2), 12); f.cyl(Vector3(0, .045, -.28 - lg - .04), .019, .019, .09, N, "acier", Forme.rot(PI / 2), 12)
-	f.bloc(Vector3(0, -.03, -.13), Vector3(.03, .08, .07), N, "acier", .005); f.anneau(Vector3(0, -.012, -.035), .022, .003, N, "acier", Forme.rot(0, 0, PI / 2), 16, 5); f.baton(Vector3(.02, .05, -.02), Vector3(.075, .035, .0), .006, G, "chrome", 8); f.sphere(Vector3(.078, .034, .001), .011, N, "laque", 10)
+	var f := Forme.new(); var e: float = [.86, .96, 1.06][t]; f.modele("carabine", Transform3D(Basis(Vector3(0, 0, -e), Vector3(0, e, 0), Vector3(e, 0, 0)), Vector3(.010 * e, -.108 * e, -.31 * e)))
+	for k in 3: f.cyl(Vector3(0, .046, -.50 - k * .03), .0205 - k * .001, .0205 - k * .001, .014, c, "laque", Forme.rot(PI / 2), 14)
+	f.cyl(Vector3(0, .115, .068), .0372, .0372, .010, c, "laque", Forme.rot(PI / 2), 20, false)
 	f.tour([Vector2(.036, -.02), Vector2(.036, .03), Vector2(.021, .06), Vector2(.021, .17), Vector2(.031, .20), Vector2(.034, .26)], Vector3(0, .115, .06), N, "acier", 20, Forme.rot(-PI / 2)); f.cyl(Vector3(0, .142, -.045), .012, .012, .02, N, "acier", Basis.IDENTITY, 12)
 	for z: float in [-.10, .0]: f.bloc(Vector3(0, .083, z), Vector3(.02, .035, .022), N, "acier", .003)
-	for s: float in [-1.0, 1.0]: f.baton(Vector3(s * .015, .02, -.44), Vector3(s * .11, -.19, -.47), .006, N, "acier", 6)
 	return f.maillage()
 static func pistolet(c: Color) -> Mesh:
 	var f := Forme.new(); f.bloc(Vector3(0, .038, -.065), Vector3(.030, .034, .185), c, "acier", .005); f.bloc(Vector3(0, .014, -.055), Vector3(.027, .02, .16), N, "plastique", .004); f.bloc(Vector3(0, -.045, .012), Vector3(.030, .105, .045), N, "caoutchouc", .008, Forme.rot(.22)); f.cyl(Vector3(0, .040, -.165), .0085, .0085, .025, G, "acier", Forme.rot(PI / 2), 10); f.anneau(Vector3(0, -.006, -.035), .018, .003, N, "acier", Forme.rot(0, 0, PI / 2), 14, 5)

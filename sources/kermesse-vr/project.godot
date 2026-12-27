@@ -39,3 +39,15 @@ openxr/startup_alert=false
 shaders/enabled=true
 [layer_names]
 3d_physics/layer_1="sol"
+
+[importer_defaults]
+
+texture={
+"compress/high_quality": false,
+"compress/lossy_quality": 0.9,
+"compress/mode": 2,
+"compress/normal_map": 2,
+"detect_3d/compress_to": 0,
+"mipmaps/generate": true,
+"roughness/mode": 1
+}

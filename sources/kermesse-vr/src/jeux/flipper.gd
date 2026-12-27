@@ -34,9 +34,7 @@ func montre() -> void:
 func _machine(i: int) -> void:
 	var th: Array = [[Color(.75, .14, .16), Color(1, .82, .35), Color(.10, .42, .42), Color(1, .95, .85)], [Color(.10, .10, .32), Color(.40, .85, 1), Color(.55, .25, .75), Color(.95, .95, 1)], [Color(.04, .32, .46), Color(.35, .95, .80), Color(.95, .55, .35), Color(.92, 1, 1)], [Color(.22, .07, .07), Color(1, .50, .12), Color(.80, .16, .10), Color(1, .90, .70)]][perso(i, "theme")]; var nd := plat if i == moi else Node3D.new(); add_child(nd); nd.position = Vector3(x_de(i), HB, -.22); nd.rotation.x = PENTE; var f := Forme.new(); var bois := (th[0] as Color).darkened(.35); var w := LX + .012
 	f.boite(Vector3(0, -.006, -LY / 2), Vector3(w * 2, .012, LY + .02), (th[0] as Color).darkened(.1), "plastique")
-	for k in 9: var a := k * TAU / 9 + .2; tri2(f, pt(Vector2(-.018, .55), .0012), pt(Vector2(-.018, .55) + Vector2.from_angle(a) * .22, .0012), pt(Vector2(-.018, .55) + Vector2.from_angle(a + .3) * .22, .0012), (th[2] as Color), "mat")
-	f.anneau(pt(Vector2(-.018, .55), .0014), .235, .004, th[1], "lum", Basis.IDENTITY, 40, 4); f.anneau(pt(Vector2(-.018, .33), .0014), .05, .003, th[1], "lum", Basis.IDENTITY, 28, 4)
-	for k in 7: f.pousse(Forme.pl(pt(Vector2(-.018, .20 + k * .03), .002))); tri2(f, Vector3(0, 0, -.011), Vector3(.009, 0, .006), Vector3(-.009, 0, .006), th[3], "lum"); f.retire()
+	f.image(Vector3(-w, .0008, -LY), Vector3(w, .0008, -LY), Vector3(w, .0008, 0), Vector3(-w, .0008, 0), "b_plateau%d" % perso(i, "theme"))
 	for s: float in [-1.0, 1.0]: f.bloc(Vector3(s * (w + .012), .02, -LY / 2), Vector3(.026, .11, LY + .07), bois, "vernis", .006); f.bloc(Vector3(s * (w + .012), .078, -LY / 2), Vector3(.030, .006, LY + .07), Color(.85, .85, .88), "chrome", .002); f.bloc(Vector3(s * (w + .02), -.09, -LY / 2), Vector3(.02, .16, LY + .07), th[2], "laque", .004)
 	f.bloc(Vector3(0, -.03, .018), Vector3(w * 2 + .05, .12, .03), bois, "vernis", .008); f.bloc(Vector3(0, .02, -LY - .012), Vector3(w * 2 + .05, .11, .026), bois, "vernis", .006); f.bloc(Vector3(0, -.10, -LY / 2), Vector3(w * 2 + .02, .16, LY), Color(.12, .12, .14), "plastique")
 	for s: float in [-1.0, 1.0]:
@@ -53,27 +51,10 @@ func _machine(i: int) -> void:
 	for s: float in [-1.0, 1.0]: tri2(f, pt(Vector2(-.018 + s * .185, .39), .022), pt(Vector2(-.018 + s * (.185 if s > 0 else .125), .275 if s > 0 else .235), .022), pt(Vector2(-.018 + s * (.125 if s > 0 else .185), .235 if s > 0 else .275), .022), th[2], "plastique")
 	f.anneau(pt(trou, .001), .02, .004, th[1], "lum", Basis.IDENTITY, 22, 5); f.disque(pt(trou, .0015), .018, Color(.02, .02, .02), "mat", Basis.IDENTITY, 20)
 	# fronton
-	f.boite(Vector3(0, .34, -LY - .07), Vector3(w * 2 + .10, .58, .10), bois, "vernis"); f.boite(Vector3(0, .36, -LY - .018), Vector3(w * 2 + .02, .46, .004), th[0], "mat"); f.boite(Vector3(0, .19, -LY - .013), Vector3(.40, .11, .004), Color(.04, .04, .05), "mat")
+	f.boite(Vector3(0, .34, -LY - .07), Vector3(w * 2 + .10, .58, .10), bois, "vernis"); f.boite(Vector3(0, .36, -LY - .018), Vector3(w * 2 + .02, .46, .004), th[0], "mat"); f.boite(Vector3(0, .19, -LY - .012), Vector3(.40, .11, .004), Color(.04, .04, .05), "mat")
 	for k in 14: f.sphere(Vector3(-w - .01 + k * (w * 2 + .02) / 13, .615, -LY - .014), .009, th[1], "lum", 8)
-	match perso(i, "theme"):
-		0:
-			for k in 7:
-				tri2(f, Vector3(0, .57, -LY - .012), Vector3(-.21 + k * .06, .30, -LY - .012), Vector3(-.21 + k * .06 + .06, .30, -LY - .012), th[1] if k % 2 else th[3], "mat")
-		1:
-			for k in 30:
-				f.sphere(Vector3(sin(k * 7.3) * .25, .42 + cos(k * 3.1) * .14, -LY - .012), .002 + (k % 3) * .0015, Color(1, 1, 1), "lum", 5)
-				f.sphere(Vector3(.1, .45, -LY - .013), .07, th[2], "lum", 20, Vector3(1, 1, .05))
-				f.anneau(Vector3(.1, .45, -LY - .010), .1, .005, th[1], "lum", Forme.rot(PI / 2 - .3, 0, .4), 30, 4)
-		2:
-			for k in 5:
-				f.anneau(Vector3(-.2 + k * .1, .32, -LY - .012), .05, .006, th[1], "lum", Forme.rot(PI / 2), 14, 4, -PI)
-				f.sphere(Vector3(0, .47, -LY - .012), .05, th[2], "lum", 14, Vector3(1.6, 1, .05))
-				tri2(f, Vector3(-.07, .47, -LY - .009), Vector3(-.13, .52, -LY - .009), Vector3(-.13, .42, -LY - .009), th[2], "lum")
-		3:
-			tri2(f, Vector3(0, .54, -LY - .012), Vector3(.18, .28, -LY - .012), Vector3(-.18, .28, -LY - .012), Color(.3, .2, .2), "mat")
-			for k in 5:
-				tri2(f, Vector3(-.04 + k * .02, .60 - absf(k - 2) * .03, -LY - .010), Vector3(-.02 + k * .02, .47, -LY - .010), Vector3(-.06 + k * .02, .47, -LY - .010), th[1] if k % 2 else Color(1, .85, .3), "lum")
-	var la := Label3D.new(); la.text = "KERMESSE"; la.font = app.f_titre; la.font_size = 90; la.outline_size = 26; la.pixel_size = .00085; la.position = Vector3(0, .30, -LY - .006); la.modulate = th[3]; la.outline_modulate = (th[0] as Color).darkened(.5); nd.add_child(la)
+	f.image(Vector3(-w - .005, .585, -LY - .0145), Vector3(w + .005, .585, -LY - .0145), Vector3(w + .005, .135, -LY - .0145), Vector3(-w - .005, .135, -LY - .0145), "lum_t_fronton%d" % perso(i, "theme"))
+	var la := Label3D.new(); la.text = "KERMESSE"; la.font = app.f_titre; la.font_size = 90; la.outline_size = 26; la.pixel_size = .00085; la.position = Vector3(0, .52, -LY - .006); la.modulate = th[3]; la.outline_modulate = (th[0] as Color).darkened(.5); nd.add_child(la)
 	nd.add_child(f.noeud()); var c := coul(i)
 	for k in 2:
 		var q: Dictionary = bat[k]

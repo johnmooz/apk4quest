@@ -1,5 +1,6 @@
 class_name Forme
 ## Petit fabricant de maillages : on ajoute des volumes colorés, il sort un seul objet par matière.
+const FIBRE := {"bois": 1, "fil": 1, "vernis": 1}
 var S := {}
 var T := Transform3D.IDENTITY
 var pile: Array[Transform3D] = []
@@ -19,6 +20,12 @@ static func rot(x := 0.0, y := 0.0, z := 0.0) -> Basis:
 func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, coul: Color, mat := "uni", uv := 1.0, ombre := 1.0) -> void:
 	# a b c d dans le sens horaire vu de face
 	var s := _s(mat); var V: PackedVector3Array = s[0]; var i := V.size()
+	var nl := (c - a).cross(b - a)
+	if nl.length_squared() < 1e-14: nl = (d - a).cross(c - a)
+	var dec := Vector2(fposmod(T.origin.x * .37 + T.origin.y * 1.7, 7.0), fposmod(T.origin.z * .71 + T.origin.y * .9, 7.0)) if not pile.is_empty() else Vector2.ZERO
+	var U := [_uv(a, nl), _uv(b, nl), _uv(c, nl), _uv(d, nl)]
+	if FIBRE.has(mat) and absf(U[2].x - U[0].x) > absf(U[2].y - U[0].y) * 1.05:
+		for k in 4: U[k] = Vector2(U[k].y, U[k].x)
 	a = T * a; b = T * b; c = T * c; d = T * d
 	var n := (c - a).cross(b - a)
 	if n.length_squared() < 1e-14: n = (d - a).cross(c - a)
@@ -27,7 +34,7 @@ func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, coul: Color, mat := "u
 	var c2 := Color(coul.r * ombre, coul.g * ombre, coul.b * ombre, coul.a)
 	for k in 4: s[1].append(n)
 	s[2].append(coul); s[2].append(coul); s[2].append(c2); s[2].append(c2)
-	for p: Vector3 in [a, b, c, d]: s[3].append(_uv(p, n) * uv)
+	for k in 4: s[3].append(U[k] * uv + dec)
 	for k: int in [0, 1, 2, 0, 2, 3]: s[4].append(i + k)
 static func _uv(p: Vector3, n: Vector3) -> Vector2:
 	var q := n.abs()
@@ -130,6 +137,22 @@ func sphere(c: Vector3, r: float, coul: Color, mat := "uni", seg := 14, ech := V
 				var k: int = base + j * (seg + 1) + i
 				for z: int in [k, k + seg + 2, k + 1, k, k + seg + 1, k + seg + 2]: s[4].append(z)
 	retire()
+## Boule habillée d'une image panoramique (ballons, boules de bowling)
+func globe(c: Vector3, r: float, coul: Color, mat: String, seg := 28, b := Basis.IDENTITY) -> void:
+	var n0: int = _s(mat)[0].size(); sphere(c, r, coul, mat, seg, Vector3.ONE, b); var s := _s(mat); var an := maxi(4, seg / 2)
+	for j in an + 1:
+		for i in seg + 1: s[3][n0 + j * (seg + 1) + i] = Vector2(float(i) / seg, float(j) / an)
+## Image plaquée sur un rectangle a b c d (haut gauche, haut droit, bas droit, bas gauche)
+func image(a: Vector3, b: Vector3, c: Vector3, d: Vector3, mat: String, uv := Rect2(0, 0, 1, 1), coul := Color(1, 1, 1)) -> void:
+	quad(a, b, c, d, coul, mat); var s := _s(mat); var n: int = s[3].size(); s[3][n - 4] = uv.position; s[3][n - 3] = uv.position + Vector2(uv.size.x, 0); s[3][n - 2] = uv.end; s[3][n - 1] = uv.position + Vector2(0, uv.size.y)
+## Rondelle avec image (chair d'un fruit coupé), face vers +Y
+func rondelle(c: Vector3, r: float, mat: String, uv: Rect2, seg := 28) -> void:
+	var s := _s(mat); var b: int = s[0].size(); var bn := T.basis.orthonormalized()
+	for k in seg + 1:
+		var a := TAU * k / seg; var o := Vector3(cos(a), 0, sin(a)) if k < seg else Vector3.RIGHT
+		s[0].append(T * (c + o * r)); s[1].append(bn * Vector3.UP); s[2].append(Color(1, 1, 1)); s[3].append(uv.get_center() + Vector2(o.x, o.z) * uv.size * .494)
+	s[0].append(T * c); s[1].append(bn * Vector3.UP); s[2].append(Color(1, 1, 1)); s[3].append(uv.get_center())
+	for k in seg: s[4].append(b + seg + 1); s[4].append(b + k); s[4].append(b + k + 1)
 func anneau(c: Vector3, R: float, r: float, coul: Color, mat := "uni", b := Basis.IDENTITY, seg := 24, sr := 8, arc := TAU) -> void:
 	pousse(Transform3D(b, c)); var s := _s(mat); var base: int = s[0].size(); var bn := T.basis.orthonormalized()
 	for i in seg + 1:
@@ -143,6 +166,15 @@ func anneau(c: Vector3, R: float, r: float, coul: Color, mat := "uni", b := Basi
 	retire()
 func disque(c: Vector3, r: float, coul: Color, mat := "uni", b := Basis.IDENTITY, seg := 28, r0 := 0.0) -> void:
 	tour([Vector2(r, 0), Vector2(r0, 0)], c, coul, mat, seg, b, 1.0, true)
+## Carte de feuillage : rameau photographié posé sur deux facettes légèrement pliées. centre = cœur du houppier (pour un éclairage doux)
+func carte(p: Vector3, axe: Vector3, w: Vector3, l: float, larg: float, mat: String, uv: Rect2, c: Color, centre: Vector3, pli := .18, souplesse := .5) -> void:
+	var s := _s(mat); var base: int = s[0].size(); var n := axe.cross(w).normalized(); var bn := T.basis.orthonormalized()
+	for j in 3:
+		var u := j * .5; var q := p + axe * l * u + n * l * pli * (u * u - u * .3)
+		for k in 2:
+			var a := q + w * larg * (k - .5); s[0].append(T * a); var o := (a - centre).normalized().lerp(Vector3.UP, .25).normalized(); s[1].append(bn * o); s[2].append(Color(c.r, c.g, c.b, 1 - souplesse * u)); s[3].append(Vector2(uv.position.x + uv.size.x * k, uv.end.y - uv.size.y * u))
+	for j in 2:
+		for z: int in [0, 1, 3, 0, 3, 2]: s[4].append(base + j * 2 + z)
 ## Contour plat (dans le plan XY) extrudé en Z
 func plaque(pts: PackedVector2Array, ep: float, c: Vector3, coul: Color, mat := "uni", b := Basis.IDENTITY, cote := Color(0, 0, 0, 0)) -> void:
 	if Geometry2D.is_polygon_clockwise(pts): pts = pts.duplicate(); pts.reverse()
@@ -163,16 +195,24 @@ func maillage() -> ArrayMesh:
 		if s[0].is_empty():
 			continue
 		var a := []; a.resize(Mesh.ARRAY_MAX); a[Mesh.ARRAY_VERTEX] = s[0]; a[Mesh.ARRAY_NORMAL] = s[1]; a[Mesh.ARRAY_COLOR] = s[2]; a[Mesh.ARRAY_TEX_UV] = s[3]; a[Mesh.ARRAY_INDEX] = s[4]
-		# tangentes pour le relief
 		if Mat.relief(k):
-			var tg := PackedFloat32Array(); var N: PackedVector3Array = s[1]; tg.resize(N.size() * 4)
-			for i in N.size():
-				var n := N[i]; var q := n.abs(); var t := Vector3.RIGHT
-				if q.x > q.y and q.x > q.z: t = Vector3.BACK
-				t = (t - n * n.dot(t)).normalized(); tg[i * 4] = t.x; tg[i * 4 + 1] = t.y; tg[i * 4 + 2] = t.z; tg[i * 4 + 3] = 1.0
-			a[Mesh.ARRAY_TANGENT] = tg
+			var st := SurfaceTool.new(); st.create_from_arrays(a); st.generate_tangents(); a = st.commit_to_arrays()
 		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a); m.surface_set_material(m.get_surface_count() - 1, Mat.de(k))
+	for q: Array in greffes: Mod.greffe(m, q[0], T0 * q[1], q[2])
 	return m
+## Volume sculpté du personnage : masques U et V de l'image servent à mélanger trois couleurs
+func sculpte(nom: String, mat: String, c0: Color, c1 := Color(0, 0, 0, 0), c2 := Color(0, 0, 0, 0)) -> void:
+	var a := Mod.maille(nom).surface_get_arrays(0); var V: PackedVector3Array = a[Mesh.ARRAY_VERTEX]; var N: PackedVector3Array = a[Mesh.ARRAY_NORMAL]; var U: PackedVector2Array = a[Mesh.ARRAY_TEX_UV]; var s := _s(mat); var b: int = s[0].size(); var bn := T.basis.orthonormalized()
+	for i in V.size():
+		var c := c0
+		if c1.a > 0: c = c.lerp(c1, U[i].x)
+		if c2.a > 0: c = c.lerp(c2, U[i].y)
+		s[0].append(T * V[i]); s[1].append(bn * N[i]); s[2].append(c); var n := N[i].abs(); s[3].append(Vector2(V[i].x, -V[i].y) if n.z > n.x else Vector2(V[i].z, -V[i].y))
+	for i: int in a[Mesh.ARRAY_INDEX]: s[4].append(b + i)
+## Ajoute un modèle photoscanné au maillage
+var greffes: Array = []
+const T0 := Transform3D.IDENTITY
+func modele(nom: String, t := Transform3D.IDENTITY, moitie := false) -> void: greffes.append([nom, T * t, moitie])
 func noeud(ombre := true) -> MeshInstance3D:
 	var n := MeshInstance3D.new(); n.mesh = maillage()
 	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if ombre else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

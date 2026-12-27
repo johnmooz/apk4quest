@@ -4,7 +4,7 @@ func _d0() -> float: return [2.6, 4.0, 6.0, 2.4][o.dist]
 func zone() -> Rect2: esp = 3.0; var w := maxf(5.0, n() * esp + 1); return Rect2(-w / 2, -9.5, w, 12)
 func prepare() -> void:
 	duree = [45.0, 60.0, 90.0][o.t]; H = [2.3, 2.6, 3.05][o.h]; dist = _d0(); rec = "%d s, %s, %s" % [duree, ["fixe", "mobile"][o.pan], ["près", "moyen", "loin", "qui recule"][o.dist]]; var f := Forme.new(); var w := zone().size.x
-	f.quad(Vector3(-w / 2, .012, -8.8), Vector3(w / 2, .012, -8.8), Vector3(w / 2, .012, 1.8), Vector3(-w / 2, .012, 1.8), Color(.72, .46, .28), "parquet")
+	f.quad(Vector3(-w / 2, .012, -8.8), Vector3(w / 2, .012, -8.8), Vector3(w / 2, .012, 1.8), Vector3(-w / 2, .012, 1.8), Color(.90, .60, .42), "lattes")
 	for i in n():
 		var x := x_de(i)
 		f.anneau(Vector3(x, .014, -.2), .9, .025, Color(1, 1, 1), "mat", Basis.IDENTITY, 36, 4)
@@ -22,8 +22,7 @@ func prepare() -> void:
 	tab = Tableau.new(); add_child(tab); tab.position = Vector3(-w / 2 + .3, 1.9, -5.5); tab.rotation.y = .5; _init_score(); montre()
 func _rang(k: int) -> Vector3: return Vector3(x_de(moi) + .75 + (.12 if k % 2 else -.12), .645 + (k / 4) * .19, -.25 + ((.12 if k % 4 > 1 else -.12) if k < 4 else 0.0))
 func _ballon(c: Color) -> RigidBody3D:
-	var f := Forme.new(); f.sphere(Vector3.ZERO, RB, c, "caoutchouc", 24); var l := Color(.08, .06, .06); f.anneau(Vector3.ZERO, RB, .0022, l, "mat", Basis.IDENTITY, 32, 4); f.anneau(Vector3.ZERO, RB, .0022, l, "mat", Forme.rot(PI / 2), 32, 4)
-	for s: float in [-1.0, 1.0]: f.anneau(Vector3(s * RB * .93, 0, 0), RB * .75, .0022, l, "mat", Forme.rot(0, 0, PI / 2), 28, 4) if false else f.anneau(Vector3(s * RB * .55, 0, 0), RB * .836, .0022, l, "mat", Forme.rot(0, 0, PI / 2), 28, 4)
+	var f := Forme.new(); f.globe(Vector3.ZERO, RB, c, "b_basket", 30)
 	var s := SphereShape3D.new(); s.radius = RB; var b := corps(f.maillage(), [s], .6, .7, .62, .0, .6); bruit(b, "rebond", "rebond", .8); b.body_entered.connect(func(x: Node) -> void: if x.has_meta("cercle"): b.set_meta("touche", true); Son.ici("cercle", b.global_position, .5)); return b
 func _panier(i: int) -> AnimatableBody3D:
 	var a := AnimatableBody3D.new()

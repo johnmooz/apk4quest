@@ -10,9 +10,13 @@ func boite(c: Color, r := 20, bas := Color(0, 0, 0, 0), ep := 0, m := 14) -> Sty
 	var s := StyleBoxFlat.new(); s.bg_color = c; s.set_corner_radius_all(r); s.set_content_margin_all(m); s.anti_aliasing_size = 1.2
 	if ep > 0: s.border_width_bottom = ep; s.border_color = bas
 	return s
+static func tranche(img: String, c: Color, marge: float, dg: float, dh: float, db: float, m := 14.0) -> StyleBoxTexture:
+	var s := StyleBoxTexture.new(); s.texture = load("res://menu/" + img + ".png"); s.set_texture_margin_all(marge); s.modulate_color = c; s.expand_margin_left = dg; s.expand_margin_right = dg; s.expand_margin_top = dh; s.expand_margin_bottom = db; s.set_content_margin_all(m); return s
+static func bombe(c: Color, bas := false) -> StyleBoxTexture: return tranche("bouton_bas" if bas else "bouton", c, 27, 5, 4, 8)
+static func carte(c := Color(1, 1, 1)) -> StyleBoxTexture: return tranche("carte", c, 20, 4, 4, 6)
 func bouton(tx: String, f: Callable, c := TO, txt := CR, fs := 30, mini := Vector2(0, 76)) -> Button:
 	var b := Button.new(); b.text = tx; b.custom_minimum_size = mini; b.add_theme_font_override("font", f7); b.add_theme_font_size_override("font_size", fs); b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_stylebox_override("normal", boite(c, 18, c.darkened(.28), 7)); b.add_theme_stylebox_override("hover", boite(c.lightened(.16), 18, c.darkened(.15), 7)); b.add_theme_stylebox_override("pressed", boite(c.darkened(.12), 18, c.darkened(.28), 2)); b.add_theme_stylebox_override("disabled", boite(Color(.80, .76, .69), 18, Color(.7, .66, .6), 7)); b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.add_theme_stylebox_override("normal", bombe(c.lightened(.06))); b.add_theme_stylebox_override("hover", bombe(c.lightened(.24))); b.add_theme_stylebox_override("pressed", bombe(c, true)); b.add_theme_stylebox_override("disabled", bombe(Color(.80, .76, .69))); b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	for q: String in ["font_color", "font_hover_color", "font_pressed_color"]: b.add_theme_color_override(q, txt)
 	b.add_theme_color_override("font_disabled_color", Color(.5, .47, .42)); b.pressed.connect(func() -> void: Son.joue("clic", .8); f.call()); b.mouse_entered.connect(func() -> void: Son.joue("survol", .5); app.vibre(.12, .015)); return b
 func texte(tx: String, fs := 28, c := EN, pol: Font = null, al := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
@@ -27,23 +31,34 @@ func image(ch: String, r := 16) -> Control:
 	var t := TextureRect.new(); t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED; t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if ResourceLoader.exists(ch): t.texture = load(ch)
 	var p := Panel.new(); p.add_theme_stylebox_override("panel", boite(VN.lightened(.2), r)); p.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW; p.mouse_filter = Control.MOUSE_FILTER_IGNORE; t.set_anchors_preset(Control.PRESET_FULL_RECT); p.add_child(t); return p
+func photo(ch: String, r := 0) -> Control:
+	var i := image("res://menu/" + ch, r); return i
 func fond(titre: String, retour := Callable(), h := 800.0) -> void:
 	for c in rac.get_children(): c.queue_free()
-	corps = Control.new(); corps.size = Vector2(1280, 800); rac.add_child(corps); var p := Panel.new(); p.add_theme_stylebox_override("panel", boite(CR, 34)); pos(p, 10, 30, 1260, h - 40)
-	var s := Store.new(); pos(s, 0, 0, 1280, 96); var l := texte(titre, 54, CR, ft, HORIZONTAL_ALIGNMENT_CENTER); l.add_theme_color_override("font_outline_color", Color(.45, .09, .06)); l.add_theme_constant_override("outline_size", 16); pos(l, 190, 10, 900, 66)
+	corps = Control.new(); corps.size = Vector2(1280, 800); rac.add_child(corps); pos(photo("fond.jpg", 40), 4, 40, 1272, h - 44)
+	var p := Panel.new(); p.add_theme_stylebox_override("panel", tranche("papier", Color(1, 1, 1), 60, 14, 12, 18)); pos(p, 24, 58, 1232, h - 82)
+	var am := Ampoules.new(); pos(am, 0, 0, 1280, h); var s := TextureRect.new(); s.texture = load("res://menu/store.png"); s.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; s.mouse_filter = Control.MOUSE_FILTER_IGNORE; pos(s, 0, 0, 1280, 122)
+	var lt := clampf(ft.get_string_size(titre, HORIZONTAL_ALIGNMENT_LEFT, -1, 50).x + 90, 340, 860); var en := Panel.new(); en.add_theme_stylebox_override("panel", bombe(VN)); pos(en, 640 - lt / 2, 8, lt, 76)
+	var l := texte(titre, 50, Color(1, .86, .45), ft, HORIZONTAL_ALIGNMENT_CENTER); l.add_theme_color_override("font_shadow_color", Color(0, .05, .05, .8)); l.add_theme_constant_override("shadow_offset_y", 3); l.add_theme_constant_override("shadow_offset_x", 0); pos(l, 640 - lt / 2, 13, lt, 62)
 	if retour.is_valid(): pos(bouton("Retour", retour, VN, CR, 26, Vector2(150, 58)), 34, 14, 150, 58)
-class Store extends Control:
+## Guirlande d'ampoules qui courent autour du panneau
+class Ampoules extends Control:
+	var t := 0.0; var der := -1
 	func _init() -> void: mouse_filter = MOUSE_FILTER_IGNORE
+	func _process(dt: float) -> void:
+		t += dt
+		if int(t * 4) != der: der = int(t * 4); queue_redraw()
 	func _draw() -> void:
-		var n := 16; var w := 1280.0 / n
-		for k in n:
-			var c := UI.TO if k % 2 == 0 else Color(1, .98, .94); var cc := UI.TO if k > 1 and k < n - 2 else c
-			draw_rect(Rect2(k * w, 0, w + 1, 76), cc); draw_circle(Vector2((k + .5) * w, 76), w * .5, c); draw_arc(Vector2((k + .5) * w, 76), w * .5, 0, PI, 20, Color(0, 0, 0, .12), 3, true)
-		draw_rect(Rect2(0, 72, 1280, 4), Color(0, 0, 0, .10))
+		var l := []
+		for k in 14: l.append(Vector2(14, size.y - 40 - k * 48)); l.append(Vector2(1266, size.y - 40 - k * 48))
+		for k in 25: l.append(Vector2(40 + k * 50, size.y - 12))
+		for k in l.size():
+			var v := 1.0 if (k / 2 + der) % 3 == 0 else .55; var p: Vector2 = l[k]
+			draw_circle(p, 10, Color(1, .72, .25, .18 * v)); draw_circle(p, 6.5, Color(.32, .18, .06)); draw_circle(p, 5.2, Color(1, .78 + .15 * v, .38 + .3 * v) * Color(v * .45 + .55, v * .45 + .55, v * .45 + .55)); draw_circle(p + Vector2(-1.4, -1.6), 1.6, Color(1, 1, .92, v))
 # ------------------------------------------------ pages
 func montre(p: String, d: Variant = null) -> void: page = p; call("p_" + p, d)
 func _touches(maxi: int, valide: Callable) -> void:
-	var champ := Panel.new(); champ.add_theme_stylebox_override("panel", boite(Color(1, 1, 1), 18, MO, 6)); pos(champ, 60, 190, 560, 84); var l := texte(saisie + "|", 46, EN, f7, HORIZONTAL_ALIGNMENT_CENTER); pos(l, 60, 200, 560, 64)
+	var champ := Panel.new(); champ.add_theme_stylebox_override("panel", carte()); pos(champ, 60, 190, 560, 84); var l := texte(saisie + "|", 46, EN, f7, HORIZONTAL_ALIGNMENT_CENTER); pos(l, 60, 200, 560, 64)
 	var maj := func() -> void: l.text = saisie + "|"
 	var rang := ["AZERTYUIOP", "QSDFGHJKLM", "WXCVBN-'É", "0123456789"]; var y := 440.0
 	for r: String in rang:
@@ -52,7 +67,7 @@ func _touches(maxi: int, valide: Callable) -> void:
 			if saisie.length() < maxi: saisie += c if saisie == "" else c.to_lower()
 			maj.call(), Color(1, 1, 1), EN, 34, Vector2(88, 72)), x, y, 88, 72); x += 96
 		y += 82
-	pos(bouton("Effacer", func() -> void: saisie = saisie.left(-1); maj.call(), MO, EN, 26, Vector2(170, 72)), 1084, 440 + 164, 170, 72)
+	pos(bouton("Effacer", func() -> void: saisie = saisie.left(-1); maj.call(), MO, EN, 24, Vector2(140, 72)), 1090, 440 + 164, 140, 72)
 	pos(bouton("Au hasard", func() -> void: saisie = Cat.NOMS.pick_random(); maj.call(), VN, CR, 26, Vector2(190, 76)), 640, 194, 190, 76)
 	pos(bouton("Valider", valide, TO, CR, 32, Vector2(250, 76)), 850, 194, 250, 76)
 func p_nom(_d: Variant) -> void:
@@ -70,17 +85,18 @@ func _pastille(x: float, y: float, c: Color, sel: bool, f: Callable, t := 50.0) 
 	if sel: s.set_border_width_all(6); s.border_color = EN
 	b.add_theme_stylebox_override("normal", s); var h := s.duplicate() as StyleBoxFlat; h.set_border_width_all(4 if not sel else 6); h.border_color = EN; b.add_theme_stylebox_override("hover", h); b.add_theme_stylebox_override("pressed", h); pos(b, x, y, t, t)
 func p_accueil(_d: Variant) -> void:
-	fond("Kermesse VR"); pos(texte("Salut %s ! On joue comment ?" % Sauve.d.nom, 38, EN, f7, HORIZONTAL_ALIGNMENT_CENTER), 140, 130, 1000, 50)
+	fond("Kermesse VR"); pos(texte("Salut %s ! On joue comment ?" % Sauve.d.nom, 38, EN, f7, HORIZONTAL_ALIGNMENT_CENTER), 140, 128, 1000, 50)
 	var q := [["Jouer seul", "Contre l'ordinateur ou pour battre tes records", TO, func() -> void: app.solo()], ["Héberger", "Crée une partie et donne le code à tes amis", TU, func() -> void: app.heberge()], ["Rejoindre", "Tape le code reçu d'un ami", MO, func() -> void: saisie = ""; montre("code")]]
 	for k in 3:
-		var c: Color = q[k][2]; var tx := EN if k == 2 else CR; var b := bouton("", q[k][3], c, tx, 40, Vector2(370, 300)); pos(b, 60 + k * 395, 215, 370, 300); var l := texte(q[k][0], 50, tx, ft, HORIZONTAL_ALIGNMENT_CENTER); l.position = Vector2(10, 60); l.size = Vector2(350, 60); l.mouse_filter = Control.MOUSE_FILTER_IGNORE; b.add_child(l)
-		var m := texte(q[k][1], 28, tx, f5, HORIZONTAL_ALIGNMENT_CENTER); m.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; m.position = Vector2(35, 145); m.size = Vector2(300, 110); m.mouse_filter = Control.MOUSE_FILTER_IGNORE; b.add_child(m)
-	pos(texte("Gratuit, sans compte ni abonnement. Il faut seulement une connexion internet pour jouer à plusieurs.", 24, EN.lightened(.25), f5, HORIZONTAL_ALIGNMENT_CENTER), 90, 540, 1100, 40)
+		var c: Color = q[k][2]; var tx := EN if k == 2 else CR; var b := bouton("", q[k][3], c, tx, 40, Vector2(370, 352)); pos(b, 60 + k * 395, 190, 370, 352); var im := photo(["solo.jpg", "heberge.jpg", "rejoint.jpg"][k], 14); im.position = Vector2(9, 9); im.size = Vector2(352, 190); b.add_child(im)
+		var l := texte(q[k][0], 46, tx, ft, HORIZONTAL_ALIGNMENT_CENTER); l.position = Vector2(10, 206); l.size = Vector2(350, 56); l.mouse_filter = Control.MOUSE_FILTER_IGNORE; b.add_child(l)
+		var m := texte(q[k][1], 24, tx, f5, HORIZONTAL_ALIGNMENT_CENTER); m.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; m.position = Vector2(30, 264); m.size = Vector2(310, 70); m.mouse_filter = Control.MOUSE_FILTER_IGNORE; b.add_child(m)
+	pos(texte("Gratuit, sans compte ni abonnement. Il faut seulement une connexion internet pour jouer à plusieurs.", 24, EN.lightened(.25), f5, HORIZONTAL_ALIGNMENT_CENTER), 90, 560, 1100, 40)
 	pos(bouton("Nom et tenue", func() -> void: saisie = Sauve.d.nom; montre("nom"), VN, CR, 28), 120, 620, 330, 80); pos(bouton("Records", func() -> void: montre("records"), VN, CR, 28), 475, 620, 330, 80); pos(bouton("Réglages", func() -> void: montre("reglages", "accueil"), VN, CR, 28), 830, 620, 330, 80)
 func p_code(_d: Variant) -> void:
 	fond("Rejoindre une partie", app.accueil); pos(texte("Tape le code à 5 chiffres que ton ami voit dans son casque.", 30, EN, f5, HORIZONTAL_ALIGNMENT_CENTER), 140, 130, 1000, 40)
 	var ls: Array[Label] = []
-	for k in 5: var p := Panel.new(); p.add_theme_stylebox_override("panel", boite(Color(1, 1, 1), 18, MO, 7)); pos(p, 90 + k * 108, 300, 96, 130); var l := texte("", 84, EN, f7, HORIZONTAL_ALIGNMENT_CENTER); pos(l, 90 + k * 108, 306, 96, 110); ls.append(l)
+	for k in 5: var p := Panel.new(); p.add_theme_stylebox_override("panel", carte()); pos(p, 90 + k * 108, 300, 96, 130); var l := texte("", 84, EN, f7, HORIZONTAL_ALIGNMENT_CENTER); pos(l, 90 + k * 108, 306, 96, 110); ls.append(l)
 	var ok := bouton("Rejoindre", func() -> void: app.rejoint(saisie), TO, CR, 36, Vector2(420, 90)); pos(ok, 144, 500, 420, 90)
 	var maj := func() -> void:
 		for k in 5: ls[k].text = saisie[k] if k < saisie.length() else ""
@@ -98,10 +114,10 @@ func p_message(d: Variant) -> void:
 	fond("Oups"); var l := texte(str(d), 36, EN, f7, HORIZONTAL_ALIGNMENT_CENTER); l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; pos(l, 190, 270, 900, 160); pos(bouton("D'accord", app.accueil, TO, CR, 34), 480, 520, 320, 90)
 func _joueurs(x: float, y: float, w: float, l: Array) -> void:
 	for k in l.size():
-		var p := Panel.new(); p.add_theme_stylebox_override("panel", boite(Color(1, 1, 1), 16)); pos(p, x, y + k * 68, w, 60); var r := ColorRect.new(); r.color = Cat.coul(int(l[k].coul)); pos(r, x + 16, y + k * 68 + 16, 28, 28); pos(texte(l[k].nom + ("  (toi)" if l[k].id == Net.id else "") + ("  hôte" if k == 0 else ""), 28, EN, f7), x + 60, y + k * 68 + 12)
+		var p := Panel.new(); p.add_theme_stylebox_override("panel", carte()); pos(p, x, y + k * 68, w, 60); var r := ColorRect.new(); r.color = Cat.coul(int(l[k].coul)); pos(r, x + 16, y + k * 68 + 16, 28, 28); pos(texte(l[k].nom + ("  (toi)" if l[k].id == Net.id else "") + ("  hôte" if k == 0 else ""), 28, EN, f7), x + 60, y + k * 68 + 12)
 func p_salon(_d: Variant) -> void:
 	fond("Salon", app.quitte_reseau); var h: bool = app.hote(); pos(texte("Code à donner à tes amis" if h else "Tu as rejoint la partie", 30, EN), 70, 124)
-	for k in Net.code.length(): var p := Panel.new(); p.add_theme_stylebox_override("panel", boite(VN, 18)); pos(p, 70 + k * 112, 172, 100, 134); pos(texte(Net.code[k], 92, MO, f7, HORIZONTAL_ALIGNMENT_CENTER), 70 + k * 112, 176, 100, 116)
+	for k in Net.code.length(): var p := Panel.new(); p.add_theme_stylebox_override("panel", bombe(VN)); pos(p, 70 + k * 112, 172, 100, 134); pos(texte(Net.code[k], 92, MO, f7, HORIZONTAL_ALIGNMENT_CENTER), 70 + k * 112, 176, 100, 116)
 	pos(texte("Joueurs (%d sur 6)" % app.salon.size(), 30, EN, f7), 720, 124); _joueurs(720, 172, 490, app.salon)
 	if h: pos(bouton("Choisir un jeu", func() -> void: montre("jeux"), TO, CR, 38), 70, 600, 560, 110); pos(texte("Tes amis ouvrent Kermesse VR,\nchoisissent Rejoindre et tapent ce code.", 28, EN), 70, 340); pos(texte("Tu peux commencer même s'il manque des joueurs.", 24, EN.lightened(.25)), 70, 550)
 	else:
@@ -156,7 +172,7 @@ func p_reglages(d: Variant) -> void:
 	var y := 140.0
 	for q: Array in [["mus", "Musique"], ["sfx", "Bruitages"]]:
 		pos(texte(q[1], 30, EN, f7), 80, y + 14)
-		for k in 6: var v := k / 5.0; var s := absf(float(Sauve.d[q[0]]) - v) < .11; pos(bouton(["Coupé", "20 %", "40 %", "60 %", "80 %", "100 %"][k], func() -> void: Sauve.d[q[0]] = v; Sauve.garde(); Son.volumes(Sauve.d.mus, Sauve.d.sfx); montre("reglages", ret), TU if s else Color(.90, .85, .75), CR if s else EN, 23, Vector2(136, 62)), 380 + k * 144, y, 136, 62)
+		for k in 6: var v := k / 5.0; var s := roundi(float(Sauve.d[q[0]]) * 5) == k; pos(bouton(["Coupé", "20 %", "40 %", "60 %", "80 %", "100 %"][k], func() -> void: Sauve.d[q[0]] = v; Sauve.garde(); Son.volumes(Sauve.d.mus, Sauve.d.sfx); montre("reglages", ret), TU if s else Color(.90, .85, .75), CR if s else EN, 23, Vector2(136, 62)), 380 + k * 144, y, 136, 62)
 		y += 88
 	for q: Array in [["force", "Force des lancers", ["Réelle", "Aidée", "Très aidée"]], ["gaucher", "Main principale", ["Droite", "Gauche"]], ["assis", "Position", ["Debout", "Assis (te rehausse)"]], ["ombres", "Ombres", ["Sans (plus fluide)", "Avec"]]]:
 		pos(texte(q[1], 30, EN, f7), 80, y + 14); var nb: int = q[2].size(); var bw := 860.0 / nb - 8

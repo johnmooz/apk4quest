@@ -5,7 +5,7 @@ func prepare() -> void:
 	nb = [6, 10, 15][o.nb]; rec = "%d lancers, %d m, %s" % [nb, d, ["fixe", "mobile", "tournante"][o.cible]]; var f := Forme.new()
 	for i in n():
 		var x := x_de(i); f.boite(Vector3(x, .01, -.3), Vector3(1.5, .02, .06), coul(i))
-		for k in 7: f.bloc(Vector3(x + (k - 3) * .26, 1.35, -d - .22), Vector3(.25, 2.7, .09), Color(.56, .39, .25).darkened(.05 * (k % 3)), "bois", .01)
+		for k in 7: f.bloc(Vector3(x + (k - 3) * .26, 1.35, -d - .22), Vector3(.25, 2.7, .09), Color(.66, .50, .38).darkened(.07 * (k % 3)), "bois", .01)
 		f.bloc(Vector3(x + .55, .42, -.1), Vector3(.42, .06, .42), Color(.5, .34, .22), "bois"); f.cyl(Vector3(x + .55, .2, -.1), .2, .22, .4, Color(.45, .32, .22), "ecorce")
 	visuel(f)
 	for i in n():
@@ -16,8 +16,7 @@ func prepare() -> void:
 ## manche le long de Z (poignée à l'origine, tête en -Z), tranchant vers -Y puis +Y
 func _arme(c: Color, k: int) -> Mesh:
 	var f := Forme.new(); var ac := Color(.80, .82, .86)
-	if k == 0:
-		f.bloc(Vector3(0, 0, -.12), Vector3(.022, .034, .42), Color(.80, .60, .38), "vernis", .009); f.bloc(Vector3(0, 0, .04), Vector3(.025, .037, .13), c, "laque", .009); f.plaque(PackedVector2Array([Vector2(-.03, -.03), Vector2(.03, -.03), Vector2(.05, -.11), Vector2(.075, -.125), Vector2(0, -.140), Vector2(-.085, -.125), Vector2(-.05, -.10)]), .008, Vector3(0, 0, -.30), ac, "acier", Forme.rot(0, PI / 2)); f.bloc(Vector3(0, .005, -.30), Vector3(.030, .085, .062), ac.darkened(.45), "acier", .006)
+	if k == 0: f.modele("hachette", Transform3D(Basis(Vector3(-1.45, 0, 0), Vector3(0, 0, -1.45), Vector3(0, -1.45, 0)), Vector3(0, -.036, .08))); f.cyl(Vector3(0, 0, -.16), .0165, .0165, .02, c, "tissu", Forme.rot(PI / 2), 12, false)
 	elif k == 1: f.bloc(Vector3(0, 0, .0), Vector3(.018, .028, .12), c, "laque", .007); f.bloc(Vector3(0, 0, -.065), Vector3(.02, .05, .012), ac, "acier", .003); f.plaque(PackedVector2Array([Vector2(-.0, .016), Vector2(.15, .014), Vector2(.22, 0), Vector2(.15, -.014), Vector2(0, -.016)]), .005, Vector3(0, 0, -.07), ac, "chrome", Forme.rot(0, PI / 2))
 	else:
 		var p := PackedVector2Array()

@@ -1,5 +1,5 @@
 extends JeuScore
-var lames: Array = []; var fr: Array = []; var mor: Array = []; var proch := 1.0; var tr_av := {}; var gel := 0.0; var types := [["Pastèque", .105, Color(.16, .45, .18), Color(.90, .20, .20)], ["Orange", .058, Color(.96, .52, .10), Color(1, .68, .25)], ["Pomme", .055, Color(.80, .13, .12), Color(.97, .93, .76)], ["Citron", .048, Color(.97, .85, .18), Color(1, .95, .55)], ["Kiwi", .045, Color(.45, .33, .18), Color(.52, .75, .20)], ["Coco", .072, Color(.36, .23, .14), Color(.98, .97, .93)], ["Prune", .046, Color(.38, .14, .42), Color(.95, .70, .35)]]; var ent: Array = []; var dem: Array = []; var bombe: Mesh; const LL := .85
+var lames: Array = []; var fr: Array = []; var mor: Array = []; var proch := 1.0; var tr_av := {}; var gel := 0.0; var types := [["pasteque", .105, .102, Color(.90, .20, .20)], ["mangue", .062, .060, Color(1, .68, .25)], ["pomme", .055, .049, Color(.97, .93, .76)], ["citron", .050, .040, Color(1, .95, .55)], ["kiwi", .048, .037, Color(.52, .75, .20)], ["citronvert", .046, .036, Color(.72, .88, .35)], ["grenade", .062, .059, Color(.80, .10, .15)]]; var ent: Array = []; var dem: Array = []; var bombe: Mesh; const LL := .85
 func zone() -> Rect2: esp = 2.6; var w := maxf(4.0, n() * esp + .6); return Rect2(-w / 2, -4, w, 6)
 func prepare() -> void:
 	duree = [60.0, 90.0, 120.0][o.t]; rec = "%d s, %s" % [duree, ["calme", "normal", "fou"][o.vit]]; var f := Forme.new()
@@ -8,9 +8,7 @@ func prepare() -> void:
 		f.anneau(Vector3(x, .015, 0), .7, .02, coul(i), "laque", Basis.IDENTITY, 36, 5)
 		for k in 3:
 			f.pousse(Forme.pl(Vector3(x + (k - 1) * .7, 0, -1.5)))
-			f.tour([Vector2(.17, 0), Vector2(.22, .15), Vector2(.23, .3), Vector2(.21, .42), Vector2(.18, .42), Vector2(.17, .1), Vector2(0, .1)], Vector3.ZERO, Color(.56, .38, .24), "bois", 16)
-			f.cyl(Vector3(0, .12, 0), .222, .226, .03, Color(.3, .3, .32), "acier", Basis.IDENTITY, 16, false)
-			f.cyl(Vector3(0, .34, 0), .228, .222, .03, Color(.3, .3, .32), "acier", Basis.IDENTITY, 16, false)
+			f.modele("tonneau", Forme.pl(Vector3.ZERO, k * 1.3, .62))
 			f.retire()
 	visuel(f)
 	for q: Array in types: ent.append(_fruit(q, false)); dem.append(_fruit(q, true))
@@ -21,26 +19,9 @@ func prepare() -> void:
 			for k in 5: f.anneau(Vector3(0, 0, -.05 + k * .035), .0155, .003, c, "tissu", Forme.rot(PI / 2), 14, 5)
 			f.cyl(Vector3(0, 0, -.085), .038, .038, .008, Color(.92, .72, .28), "or", Forme.rot(PI / 2), 20); f.plaque(PackedVector2Array([Vector2(.09, .013), Vector2(LL * .7, .022), Vector2(LL, .055), Vector2(LL * .72, .0), Vector2(.09, -.013)]), .004, Vector3.ZERO, Color(.90, .93, .97), "chrome", Forme.rot(0, PI / 2)); f.plaque(PackedVector2Array([Vector2(.09, -.008), Vector2(LL * .7, .004), Vector2(LL * .97, .048), Vector2(LL * .72, .0), Vector2(.09, -.0135)]), .0055, Vector3.ZERO, c.lightened(.3), "lum", Forme.rot(0, PI / 2)); var v := f.noeud(); add_child(v); lames.append(v)
 	tab = Tableau.new(); add_child(tab); tab.position = Vector3(-zone().size.x / 2 - .1, 1.8, -3); tab.rotation.y = .5; _init_score(); montre()
-func _fruit(q: Array, dm: bool) -> Mesh:
-	var f := Forme.new()
-	var r: float = q[1]
-	var p := []
-	for k in 9:
-		p.append(Vector2(sin(PI / 2 * k / 8) * r, -cos(PI / 2 * k / 8) * r))
-	for s: float in ([1.0] if dm else [1.0, -1.0]):
-		f.pousse(Transform3D(Forme.rot(0.0 if s > 0 else PI), Vector3.ZERO))
-		f.tour(p, Vector3.ZERO, q[2], "laque" if q[0] != "Coco" and q[0] != "Kiwi" else "tissu", 18)
-		if q[0] == "Pastèque":
-			for k in 7:
-				f.tour([Vector2(.02, -r * 1.002), Vector2(r * .72, -r * .71), Vector2(r * 1.004, 0)], Vector3.ZERO, q[2].darkened(.4), "laque", 18) if false else f.baton(Vector3(cos(k * .9) * r * .71, -r * .705, sin(k * .9) * r * .71), Vector3(cos(k * .9) * r * .99, -.004, sin(k * .9) * r * .99), .007, q[2].darkened(.45), "laque", 5)
-		f.retire()
-	if dm:
-		f.disque(Vector3(0, .0, 0), r, Color(.97, .97, .88) if q[0] == "Pastèque" else q[2].lightened(.3), "mat", Basis.IDENTITY, 20)
-		f.disque(Vector3(0, .001, 0), r * .9, q[3], "laque", Basis.IDENTITY, 20)
-		for k in 9:
-			var a := TAU * k / 9
-			f.sphere(Vector3(cos(a) * r * .5, .002, sin(a) * r * .5), r * .05, Color(.12, .08, .06) if q[0] in ["Pastèque", "Kiwi"] else q[3].lightened(.35), "mat", 5, Vector3(1.4, .4, 1))
-	elif q[0] in ["Pomme", "Orange", "Prune"]: f.baton(Vector3(0, r * .95, 0), Vector3(.008, r * 1.35, 0), .004, Color(.4, .28, .16), "bois", 5)
+func _fruit(q: Array, dm: bool) -> Mesh: # q : modèle, rayon touché, rayon de coupe, couleur du jus
+	var f := Forme.new(); var d: Array = Mod.infos(q[0]).d; var e: float = q[1] * 2.0 / maxf(d[0], maxf(d[1], d[2])) * 1.04; f.modele(q[0], Transform3D(Basis.from_scale(Vector3.ONE * e), Vector3.ZERO), dm)
+	if dm: var k := types.find(q); var rx: float = d[0] * e * .5; f.pousse(Transform3D(Basis.from_scale(Vector3(1, 1, d[2] / d[0])), Vector3.ZERO)); f.rondelle(Vector3(0, .0005, 0), rx * .995, "b_fruits", Rect2((k % 4) * .25, (k / 4) * .5, .25, .5)); f.retire()
 	return f.maillage()
 func _lance() -> void:
 	var v: float = [.55, .75, 1.0][o.vit]; var av := 1 - reste / duree; var nb := 1 + int(randf() < .35 + av * .4) + int(randf() < av * v) + int(o.vit == 2 and randf() < .4)

@@ -17,11 +17,7 @@ func prepare() -> void:
 		f.baton(Vector3(-L / 2, H * u, -D - 1.3 + .8 * u), Vector3(L / 2, H * u, -D - 1.3 + .8 * u), .005, fi, "mat", 3)
 		for s: float in [-1.0, 1.0]:
 			f.baton(Vector3(s * L / 2, H * u, -D), Vector3(s * L / 2, H * u, -D - 1.3 + .8 * u), .005, fi, "mat", 3)
-	visuel(f); b = Node3D.new(); add_child(b); f = Forme.new(); var c := coul(0); f.sphere(Vector3.ZERO, RB, c, "plastique", 26); var no := Color(.1, .1, .12) if c.v > .3 else Color(.95, .95, .95)
-	var ph2 := 1.618
-	for q: Vector3 in [Vector3(0, 1, ph2), Vector3(0, -1, ph2), Vector3(0, 1, -ph2), Vector3(0, -1, -ph2), Vector3(1, ph2, 0), Vector3(-1, ph2, 0), Vector3(1, -ph2, 0), Vector3(-1, -ph2, 0), Vector3(ph2, 0, 1), Vector3(-ph2, 0, 1), Vector3(ph2, 0, -1), Vector3(-ph2, 0, -1)]:
-		var d := q.normalized()
-		f.tour([Vector2(RB * .37, -.006), Vector2(RB * .28, .0045), Vector2(0, .0095)], d * RB * .945, no, "plastique", 5, Forme.vers(d), 1, false)
+	visuel(f); b = Node3D.new(); add_child(b); f = Forme.new(); var c := coul(0); f.globe(Vector3.ZERO, RB, c.lerp(Color(1, 1, 1), .25), "b_foot", 32)
 	b.add_child(f.noeud()); pied = MeshInstance3D.new(); f = Forme.new(); var cp := Color(.12, .12, .14); f.sphere(Vector3(0, .0, -.05), .075, cp, "plastique", 16, Vector3(.72, .68, 1.7)); f.cyl(Vector3(0, .08, .05), .05, .055, .13, cp, "plastique", Basis.IDENTITY, 16); f.bloc(Vector3(0, -.05, -.03), Vector3(.09, .02, .26), Color(.95, .95, .95), "plastique", .008)
 	for k in 3: f.baton(Vector3(.045, .035, -.10 + k * .035), Vector3(.05, -.03, -.05 + k * .035), .006, Color(1, .8, .2), "plastique", 5); f.baton(Vector3(-.045, .035, -.10 + k * .035), Vector3(-.05, -.03, -.05 + k * .035), .006, Color(1, .8, .2), "plastique", 5)
 	f.cyl(Vector3(0, .24, .055), .056, .048, .24, Color(.9, .2, .15), "tissu", Basis.IDENTITY, 16, false); f.cyl(Vector3(0, .34, .055), .057, .057, .03, Color(1, 1, 1), "tissu", Basis.IDENTITY, 16, false); pied.mesh = f.maillage(); add_child(pied)

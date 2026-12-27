@@ -29,7 +29,7 @@ func _debut_xr() -> void:
 	var o := xr as OpenXRInterface
 	if o:
 		var l := o.get_available_display_refresh_rates()
-		if 90.0 in l: o.display_refresh_rate = 90.0; Engine.physics_ticks_per_second = 90
+		if 72.0 in l: o.display_refresh_rate = 72.0; Engine.physics_ticks_per_second = 72
 		elif 72.0 in l: Engine.physics_ticks_per_second = 72
 	await get_tree().create_timer(.7).timeout
 	if not jeu and not occupe: _recentre()
@@ -37,7 +37,7 @@ func _recentre() -> void: ## la tête n'est suivie qu'après le début de la ses
 	await get_tree().process_frame; await get_tree().process_frame; placer(hist_pos, hist_yaw)
 	if ui_ouverte: ouvre_ui()
 func _panneau() -> void:
-	ui = UI.new(self); add_child(ui); pan = MeshInstance3D.new(); var q := QuadMesh.new(); q.size = Vector2(LP, HP); pan.mesh = q; var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.albedo_texture = ui.get_texture(); m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.no_depth_test = true; m.render_priority = 90; m.disable_fog = true; m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR; pan.material_override = m; pan.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(pan); pan.visible = false
+	ui = UI.new(self); add_child(ui); pan = MeshInstance3D.new(); var q := QuadMesh.new(); q.size = Vector2(LP, HP); pan.mesh = q; var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.albedo_texture = ui.get_texture(); m.albedo_color = Color(1.14, 1.13, 1.11); m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.no_depth_test = true; m.render_priority = 90; m.disable_fog = true; m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR; pan.material_override = m; pan.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(pan); pan.visible = false
 	laser = MeshInstance3D.new(); var c := CylinderMesh.new(); c.top_radius = .0016; c.bottom_radius = .0026; c.height = 1; c.radial_segments = 6; c.rings = 1; var ml := StandardMaterial3D.new(); ml.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; ml.albedo_color = Color(1, .80, .35, .85); ml.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; ml.no_depth_test = true; ml.render_priority = 100; c.material = ml; laser.mesh = c; laser.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(laser)
 	pointe = MeshInstance3D.new(); var s := SphereMesh.new(); s.radius = .010; s.height = .02; s.radial_segments = 12; s.rings = 6; var mp := ml.duplicate() as StandardMaterial3D; mp.albedo_color = Color(.89, .27, .18); mp.render_priority = 101; s.material = mp; pointe.mesh = s; add_child(pointe)
 func _voile() -> void:
@@ -87,9 +87,20 @@ func clic_ui(p: Vector2, presse: bool, relache: bool) -> void:
 	if p != der_uv: var e := InputEventMouseMotion.new(); e.position = p; e.global_position = p; e.relative = p - der_uv; e.button_mask = MOUSE_BUTTON_MASK_LEFT if appui else 0; der_uv = p; ui.push_input(e, true)
 	if presse or relache: var e := InputEventMouseButton.new(); e.button_index = MOUSE_BUTTON_LEFT; e.pressed = presse; e.position = p; e.global_position = p; appui = presse; ui.push_input(e, true)
 # ------------------------------------------------ boucle
+var cad_t := 0.0; var cad_n := 0; var cad_mal := 0; var allege := 0; var cad_dec: Node
+## Si le casque n'arrive pas à suivre, on enlève petit à petit de l'herbe, des arbres lointains, puis les ombres
+func _cadence(dt: float) -> void:
+	if sim or not (xr and xr.is_initialized()) or not is_instance_valid(dec): return
+	if dec != cad_dec: cad_dec = dec; cad_t = -3.0; cad_n = 0; cad_mal = 0; dec.leger(allege)
+	cad_t += dt; cad_n += 1
+	if cad_t < 0: cad_n = 0
+	if cad_t >= 2.0:
+		var hz := maxf((xr as OpenXRInterface).display_refresh_rate, 60.0); cad_mal = cad_mal + 1 if cad_n / cad_t < hz * .88 else 0; cad_t = 0; cad_n = 0
+		if cad_mal >= 2 and allege < 3: allege += 1; cad_mal = 0; dec.leger(allege)
 func _process(dt: float) -> void:
 	dt = minf(dt, .05)
 	for m in mains: m._maj(dt)
+	_cadence(dt)
 	if t_ann > 0:
 		t_ann -= dt; _place_ann(1 - exp(-dt * 5)); var a := clampf(t_ann * 4, 0, 1); ann.modulate.a = a; ann.outline_modulate.a = a; ann2.modulate.a = a; ann2.outline_modulate.a = a
 		if t_ann <= 0: ann.visible = false; ann2.visible = false
@@ -244,7 +255,7 @@ func resultats(sc: Array, petit: bool, unite: String, rec: String) -> void:
 	annonce(titre, "", 2.4); Son.joue("victoire" if gagne else "defaite", .8)
 	if gagne: Son.joue("bravo", .7); confettis()
 	var jj := jeu; await get_tree().create_timer(2.6).timeout
-	if jeu != jj or occupe: return
+	if not is_instance_valid(jj) or not jeu or jeu != jj or occupe: return
 	if reseau and Net.hote: sel = {"jeu": jeu.id, "cours": false}; Net.envoie("sel", sel)
 	ui.montre("resultats", {"l": l, "titre": titre, "rec": nr}); ouvre_ui()
 func confettis() -> void:

@@ -55,11 +55,11 @@ func vibre(force := .5, duree := .05) -> void:
 	if ctl and not sim: ctl.trigger_haptic_pulse("haptic", 0, force, duree, 0)
 static func fabrique_gant(c: Color, gauche: bool) -> Node3D:
 	var f := Forme.new(); var s := -1.0 if gauche else 1.0; var bl := Color(.97, .95, .91)
-	f.sphere(Vector3(0, 0, .015), .046, bl, "tissu", 14, Vector3(.92, .62, 1.12))
+	f.sphere(Vector3(0, 0, .015), .046, bl, "maille", 14, Vector3(.92, .62, 1.12))
 	for k in 4:
 		var x := (-.030 + k * .020) * s; var l: float = [.040, .047, .044, .034][k]; var o := Vector3(x, .004, -.028); var p := o + Vector3(x * .15, -.004, -l * .6); var q := p + Vector3(0, -.014, -l * .42)
-		f.baton(o, p, .0115, bl, "tissu", 9); f.sphere(p, .0117, bl, "tissu", 9); f.baton(p, q, .0112, bl, "tissu", 9, .0095); f.sphere(q, .0097, bl, "tissu", 9)
-	var t0 := Vector3(-.036 * s, .002, .012); var t1 := t0 + Vector3(-.016 * s, .008, -.026); var t2 := t1 + Vector3(-.001 * s, .003, -.022); f.baton(t0, t1, .0135, bl, "tissu", 9, .012); f.sphere(t1, .0122, bl, "tissu", 9); f.baton(t1, t2, .0118, bl, "tissu", 9, .010); f.sphere(t2, .0102, bl, "tissu", 9)
-	f.tour([Vector2(.034, 0), Vector2(.037, .012), Vector2(.038, .035), Vector2(.035, .038), Vector2(.031, .036), Vector2(.0, .02)], Vector3(0, 0, .055), [c, c, c, c.darkened(.2), Color(.1, .09, .09), Color(.05, .05, .05)], "tissu", 16, Forme.rot(PI / 2)); f.anneau(Vector3(0, 0, .062), .038, .006, c.lightened(.3), "tissu", Forme.rot(PI / 2), 18, 6)
+		f.baton(o, p, .0115, bl, "maille", 9); f.sphere(p, .0117, bl, "maille", 9); f.baton(p, q, .0112, bl, "maille", 9, .0095); f.sphere(q, .0097, bl, "maille", 9)
+	var t0 := Vector3(-.036 * s, .002, .012); var t1 := t0 + Vector3(-.016 * s, .008, -.026); var t2 := t1 + Vector3(-.001 * s, .003, -.022); f.baton(t0, t1, .0135, bl, "maille", 9, .012); f.sphere(t1, .0122, bl, "maille", 9); f.baton(t1, t2, .0118, bl, "maille", 9, .010); f.sphere(t2, .0102, bl, "maille", 9)
+	f.tour([Vector2(.034, 0), Vector2(.037, .012), Vector2(.038, .035), Vector2(.035, .038), Vector2(.031, .036), Vector2(.0, .02)], Vector3(0, 0, .055), [c, c, c, c.darkened(.2), Color(.1, .09, .09), Color(.05, .05, .05)], "maille", 16, Forme.rot(PI / 2)); f.anneau(Vector3(0, 0, .062), .038, .006, c.lightened(.3), "maille", Forme.rot(PI / 2), 18, 6)
 	for k in 3: f.baton(Vector3((-.018 + k * .018) * s, .029, -.004), Vector3((-.015 + k * .015) * s, .028, .024), .0022, Color(.3, .28, .26), "mat", 5)
 	var n := Node3D.new(); n.add_child(f.noeud()); return n

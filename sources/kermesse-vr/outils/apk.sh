@@ -28,7 +28,7 @@ open(p,'w').write(s)
 import glob
 for f in glob.glob('/tmp/apk/d/res/values*/mipmaps.xml'):
     t=open(f).read().replace('name="themed_icon">false','name="themed_icon">@mipmap/icon_monochrome');open(f,'w').write(t)
-y='/tmp/apk/d/apktool.yml';t=open(y).read().replace('minSdkVersion: 24','minSdkVersion: 29').replace('targetSdkVersion: 36','targetSdkVersion: 34');open(y,'w').write(t)
+y='/tmp/apk/d/apktool.yml';t=open(y).read().replace('minSdkVersion: 24','minSdkVersion: 29').replace('targetSdkVersion: 36','targetSdkVersion: 34');t=re.sub(r'\n- assets/[^\n]*\.ctex(?=\n)','',t);open(y,'w').write(t) # doNotCompress : les textures se compressent bien
 P
 java -jar $O/apktool.jar b -o $W/n.apk $W/d >$W/b.log 2>&1 || { tail -20 $W/b.log;exit 1; }
 zipalign -f -p 4 $W/n.apk $W/a.apk

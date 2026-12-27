@@ -7,8 +7,8 @@ func prepare() -> void:
 	duree = [45.0, 60.0, 90.0][o.t]; rec = "%d s, %s" % [duree, ["calme", "normal", "fou"][o.vit]]; var f := Forme.new()
 	for i in n():
 		var x := x_de(i); var c := coul(i); f.bloc(Vector3(x, HT / 2 - .04, -.72), Vector3(1.14, HT - .06, .98), c.darkened(.15), "laque", .03)
-		for r in 3: f.bloc(Vector3(x, HT - .035 + r * .05, -.42 - r * .29), Vector3(1.10, .07, .30), Color(.36, .60, .26), "herbe", .02)
-		f.bloc(Vector3(x, HT + .55, -1.27), Vector3(1.14, 1.1, .08), c, "laque", .03); f.boite(Vector3(x, HT + .6, -1.225), Vector3(.98, .75, .02), Color(.5, .8, .95), "mat"); f.sphere(Vector3(x + .32, HT + .8, -1.22), .09, Color(1, .88, .35), "lum", 16, Vector3(1, 1, .2)); 
+		for r in 3: f.bloc(Vector3(x, HT - .035 + r * .05, -.42 - r * .29), Vector3(1.10, .07, .30), Color(.62, .78, .36), "herbe", .02)
+		f.bloc(Vector3(x, HT + .55, -1.27), Vector3(1.14, 1.1, .08), c, "laque", .03); f.image(Vector3(x - .49, HT + .98, -1.224), Vector3(x + .49, HT + .98, -1.224), Vector3(x + .49, HT + .22, -1.224), Vector3(x - .49, HT + .22, -1.224), "b_panneau")
 		for k in 9: f.sphere(Vector3(x - .5 + k * .125, HT + 1.12, -1.24), .024, Color(1, .88, .5), "lum", 8)
 		for k in 9: var p := _trou(i, k); f.disque(p + Vector3(0, .002, 0), .10, Color(.10, .07, .05), "mat", Basis.IDENTITY, 24); f.anneau(p, .105, .02, Color(.42, .28, .18), "gravier", Basis.IDENTITY, 22, 7)
 	visuel(f)

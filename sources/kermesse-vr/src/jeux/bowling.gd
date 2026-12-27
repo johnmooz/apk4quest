@@ -10,15 +10,15 @@ func _pq(k: int) -> Vector3:
 		r += 1
 	return Vector3((c - r * .5) * .305, .19, ZQ - r * .264)
 func prepare() -> void:
-	nt = [3, 5, 10][o.tours]; var f := Forme.new(); var bl := Color(.93, .74, .48); var zb := ZQ - 1.6; var zc := (-.0 + zb) / 2
-	for k in 8: f.quad(Vector3(-W / 2, .03, lerpf(0, zb, (k + 1) / 8.0)), Vector3(W / 2, .03, lerpf(0, zb, (k + 1) / 8.0)), Vector3(W / 2, .03, lerpf(0, zb, k / 8.0)), Vector3(-W / 2, .03, lerpf(0, zb, k / 8.0)), bl, "parquet")
-	f.quad(Vector3(-2.4, .03, .0), Vector3(1.6, .03, .0), Vector3(1.6, .03, 3), Vector3(-2.4, .03, 3), bl.darkened(.14), "parquet"); f.boite(Vector3(0, .0305, -.02), Vector3(W, .002, .03), Color(.15, .1, .1), "mat")
+	nt = [3, 5, 10][o.tours]; var f := Forme.new(); var bl := Color(1, .84, .62); var zb := ZQ - 1.6; var zc := (-.0 + zb) / 2
+	for k in 8: f.quad(Vector3(-W / 2, .03, lerpf(0, zb, (k + 1) / 8.0)), Vector3(W / 2, .03, lerpf(0, zb, (k + 1) / 8.0)), Vector3(W / 2, .03, lerpf(0, zb, k / 8.0)), Vector3(-W / 2, .03, lerpf(0, zb, k / 8.0)), bl, "lattes")
+	f.quad(Vector3(-2.4, .03, .0), Vector3(1.6, .03, .0), Vector3(1.6, .03, 3), Vector3(-2.4, .03, 3), bl.darkened(.14), "lattes"); f.boite(Vector3(0, .0305, -.02), Vector3(W, .002, .03), Color(.15, .1, .1), "mat")
 	for k in 7: var x := (k - 3) * .16; var z := -4.2 - (3 - absf(k - 3)) * .28; f.pousse(Forme.pl(Vector3(x, .0315, z))); f.tri(Vector3(0, 0, -.13), Vector3(.035, 0, .05), Vector3(-.035, 0, .05), Color(.35, .18, .12), "mat"); f.retire()
 	for s: float in [-1.0, 1.0]:
 		f.quad(Vector3(s * (W / 2 + .13) - .13, .004, zb), Vector3(s * (W / 2 + .13) + .13, .004, zb), Vector3(s * (W / 2 + .13) + .13, .004, 0), Vector3(s * (W / 2 + .13) - .13, .004, 0), Color(.16, .16, .19), "plastique"); f.bloc(Vector3(s * (W / 2 + .32), .06, zc), Vector3(.12, .12, -zb), Color(.36, .20, .14), "vernis", .01); f.bloc(Vector3(s * (W / 2 + .38), .75, ZQ - .5), Vector3(.12, 1.5, 2.2), Color(.18, .30, .34), "laque", .02); fixe(Vector3(s * (W / 2 + .32), .1, zc), Vector3(.12, .24, -zb), .3, .2); fixe(Vector3(s * (W / 2 + .38), .75, ZQ - .5), Vector3(.12, 1.5, 2.2), .4, .3)
 		if o.bar == 1: f.baton(Vector3(s * (W / 2 + .03), .13, -.4), Vector3(s * (W / 2 + .03), .13, ZQ + .6), .03, Color(.95, .7, .2), "plastique", 8); fixe(Vector3(s * (W / 2 + .05), .14, (ZQ + .2) / 2), Vector3(.06, .22, -ZQ - .8), .05, .5)
-	f.bloc(Vector3(0, 1.45, ZQ - .1), Vector3(W + .9, .75, .12), [Color(.85, .22, .18), Color(.12, .42, .42)][R.randi() % 2], "laque", .02); f.boite(Vector3(0, .75, zb - .05), Vector3(W + .8, 1.5, .1), Color(.07, .07, .09), "tissu"); fixe(Vector3(0, .75, zb - .1), Vector3(W + .8, 1.5, .1), .9, 0)
-	for k in 5: f.cyl(Vector3((k - 2) * .33, 1.45, ZQ - .03), .09, .09, .03, Color(1, .95, .85), "lum", Forme.rot(PI / 2), 18)
+	f.bloc(Vector3(0, 1.45, ZQ - .1), Vector3(W + .9, .75, .12), Color(.12, .10, .20), "laque", .02); f.image(Vector3(-W / 2 - .40, 1.79, ZQ - .037), Vector3(W / 2 + .40, 1.79, ZQ - .037), Vector3(W / 2 + .40, 1.11, ZQ - .037), Vector3(-W / 2 - .40, 1.11, ZQ - .037), "lum_t_fronton1", Rect2(0, .22, 1, .45)); f.boite(Vector3(0, .75, zb - .05), Vector3(W + .8, 1.5, .1), Color(.07, .07, .09), "tissu"); fixe(Vector3(0, .75, zb - .1), Vector3(W + .8, 1.5, .1), .9, 0)
+	for s: float in [-1.0, 1.0]: f.baton(Vector3(s * (W / 2 + .41), .05, ZQ + .62), Vector3(s * (W / 2 + .41), 1.5, ZQ + .62), .02, Color(.3, .95, 1) if s > 0 else Color(1, .35, .75), "lum", 8); f.baton(Vector3(s * (W / 2 + .265), .05, .0), Vector3(s * (W / 2 + .265), .05, ZQ), .008, Color(.3, .95, 1) if s > 0 else Color(1, .35, .75), "lum", 6)
 	# rampe de retour des boules
 	f.bloc(Vector3(1.15, .35, .9), Vector3(.5, .55, 1.3), Color(.20, .22, .26), "laque", .04)
 	for s: float in [-.13, .13]:
@@ -35,8 +35,8 @@ func prepare() -> void:
 		var c1 := CylinderShape3D.new(); c1.radius = .030; c1.height = .06; var c2 := SphereShape3D.new(); c2.radius = .0602; var c3 := CapsuleShape3D.new(); c3.radius = .027; c3.height = .26
 		var b := corps(f.maillage(), [[c1, Transform3D(Basis.IDENTITY, Vector3(0, -.16, 0))], [c2, Transform3D(Basis.IDENTITY, Vector3(0, -.068, 0))], [c3, Transform3D(Basis.IDENTITY, Vector3(0, .06, 0))]], 1.5, .45, .35, .05, .5); b.center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM; b.center_of_mass = Vector3(0, -.045, 0); bruit(b, "bois", "quille", .8); piece(b); q.append(b); deb.append(false); pose(b, Transform3D(Basis.IDENTITY, _pq(k) + Vector3(0, .031, 0)))
 	for i in n():
-		f = Forme.new(); var c := coul(i); var mo := perso(i, "motif"); f.sphere(Vector3.ZERO, rb, c, "laque", 26)
-		if mo > 0:
+		f = Forme.new(); var c := coul(i); var mo := perso(i, "motif"); f.globe(Vector3.ZERO, rb, c.lightened(.12), "b_marbre", 30) if mo != 2 else f.sphere(Vector3.ZERO, rb, c, "laque", 28)
+		if mo == 2:
 			for z in (26 if mo == 1 else 40):
 				var v := Vector3(sin(z * 2.4) * cos(z * 1.3), cos(z * 2.4), sin(z * 2.4) * sin(z * 1.3)).normalized()
 				f.sphere(v * rb * .93, rb * (.12 + .08 * (z % 3) if mo == 1 else .085), c.lightened(.35) if z % 2 else c.darkened(.35), "laque", 7) if mo == 1 else f.sphere(v * rb * .945, rb * .085, Color(1, .95, .7), "laque", 5)

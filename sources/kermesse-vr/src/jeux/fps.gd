@@ -32,13 +32,14 @@ func prepare() -> void:
 					if (x + z) % 2 == 1: m(gx, gz, 1.3, 1.3, 1.2 if (x * 2 + z) % 4 else 1.7, 1)
 					elif x == 2 and z == 2: m(0, 0, 3.4, 3.4, 3)
 					else: m(gx, gz, 1.9, 1.9, 3)
-	var st: Array = {"jardin": ["feuille", Color(.36, .55, .26)], "plage": ["bois", Color(.84, .72, .54)], "camping": ["ecorce", Color(.55, .40, .28)], "paris": ["pierre", Color(.86, .80, .68)], "bretagne": ["pierre", Color(.62, .61, .60)], "montagne": ["bois", Color(.60, .42, .28)], "egypte": ["pierre", Color(.76, .60, .40)], "japon": ["bois", Color(.72, .24, .16)], "foire": ["bois", Color(.80, .28, .24)], "lune": ["plastique", Color(.78, .80, .84)]}.get(dec.id, ["pierre", Color(.7, .7, .7)]); var f := Forme.new()
+	var st: Array = {"jardin": ["feuille", Color(.36, .55, .26)], "plage": ["planches", Color(.95, .84, .68)], "camping": ["planche2", Color(.78, .62, .48)], "paris": ["gres", Color(.96, .88, .76)], "bretagne": ["moellon", Color(.86, .82, .76)], "montagne": ["planches", Color(.80, .60, .44)], "egypte": ["gres", Color(.94, .76, .54)], "japon": ["planches", Color(.80, .32, .22)], "foire": ["planches", Color(.86, .36, .30)], "lune": ["crepi", Color(.86, .88, .92)]}.get(dec.id, ["pierre", Color(.7, .7, .7)]); var f := Forme.new()
 	for q: Array in murs:
 		var c: Color = st[1]
 		if q[2] == 1:
 			f.bloc(q[0], q[1], Color(.66, .48, .30), "bois", .03)
 			for s: float in [-1.0, 1.0]:
 				f.bloc(q[0] + Vector3(0, s * (q[1].y / 2 - .08), 0), q[1] * Vector3(1, 0, 1) + Vector3(.05, .14, .05), Color(.45, .31, .2), "bois", .01)
+		elif st[0] == "feuille": var g0: Forme = dec.f; dec.f = f; var ln: bool = q[1].x >= q[1].z; dec.haie(Vector3(q[0].x, 0, q[0].z), 0.0 if ln else PI / 2, q[1].x if ln else q[1].z, q[1].y, q[1].z if ln else q[1].x); dec.f = g0
 		else: f.boite(q[0], q[1], c, st[0], Basis.IDENTITY, 1.0, 31); f.bloc(Vector3(q[0].x, q[1].y + .07, q[0].z), q[1] * Vector3(1, 0, 1) + Vector3(.16, .16, .16), c.darkened(.3), st[0] if st[0] != "feuille" else "pierre", .03)
 	visuel(f); grille = AStarGrid2D.new(); grille.region = Rect2i(-17, -17, 35, 35); grille.cell_size = Vector2.ONE; grille.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES; grille.update()
 	for x in range(-17, 18):
