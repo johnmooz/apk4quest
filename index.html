@@ -67,7 +67,7 @@ footer{margin-top:48px;color:var(--doux)}
 </div>
 <p class="info" id="compte" aria-live="polite"></p>
 <section class="apps jeux" id="jeux" aria-labelledby="titre-jeux"></section>
-<noscript><p><a href="https://github.com/johnmooz/apk4quest/tree/main/jeux">Tous les jeux VR (APK)</a>, <a href="Kermesse_VR_Quest.apk">Kermesse VR (APK)</a>, <a href="https://github.com/johnmooz/lille-ville-ouverte/raw/main/Lille_Ville_Ouverte_Quest.apk">Lille Ville Ouverte (APK)</a> et <a href="https://github.com/johnmooz/StandDeTirVR/releases/download/derniere-version/StandDeTirVR.apk">Stand de tir VR (APK)</a></p></noscript>
+<noscript><p><a href="https://github.com/johnmooz/apk4quest/tree/main/jeux">Tous les jeux VR (APK)</a>, <a href="ResourceWar_Quest.apk">Resource War (APK)</a>, <a href="Kermesse_VR_Quest.apk">Kermesse VR (APK)</a>, <a href="https://github.com/johnmooz/lille-ville-ouverte/raw/main/Lille_Ville_Ouverte_Quest.apk">Lille Ville Ouverte (APK)</a> et <a href="https://github.com/johnmooz/StandDeTirVR/releases/download/derniere-version/StandDeTirVR.apk">Stand de tir VR (APK)</a></p></noscript>
 
 <h2>Installer une application</h2>
 <ol>
@@ -94,6 +94,14 @@ footer{margin-top:48px;color:var(--doux)}
    Pour un fichier APK déposé dans ce dépôt, mets simplement son nom dans « apk ».
    Un APK du dépôt absent de cette liste s'affiche quand même, sans image. */
 const APPS = [
+  {
+    nom: "Resource War",
+    texte: "Jeu de stratégie en temps réel : construis ta base, récolte, lève une armée. 24 missions, 10 cartes contre l’ordinateur, éditeur de cartes et parties en réseau avec un code. Le jeu s’affiche sur un grand écran devant toi.",
+    info: "Version 1.9.0, 88 Mo",
+    image: "resource-war.webp",
+    apk: "ResourceWar_Quest.apk",
+    astuce: "Vise avec la manette, gâchette pour sélectionner puis donner l’ordre, gâchette maintenue pour encadrer un groupe. Marche sans internet, sauf le réseau."
+  },
   {
     nom: "Kermesse VR",
     texte: "19 mini-jeux dans 12 lieux : pétanque, Mölkky, palet breton, tir à l’arc, bowling, billard, sniper, arène, tirs au but, basket, flipper, ping-pong… Seul, contre l’ordinateur ou jusqu’à 6 avec un code.",
