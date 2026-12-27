@@ -6,3 +6,5 @@ L'application contient le jeu et l'affiche dans une fenêtre du casque (WebView)
 2. `./construire.sh SORTIE CLE.jks MOT_DE_PASSE.txt ResourceWar_Quest.apk VERSION CODE` : `CODE` augmente de 1 à chaque version (la 1.9.0 a le code 1).
 
 La clé de signature n'est pas dans ce dépôt. Sans la même clé, il faut désinstaller l'ancienne version avant d'installer la nouvelle.
+
+`python3 web.py COPIE_ALLÉGÉE SORTIE` fabrique la version à jouer dans le navigateur (dossier `jeu/` du dépôt resourceWar).
