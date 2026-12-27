@@ -1,0 +1,1825 @@
+[
+ {
+  "page": "5000.html",
+  "nom": "5000",
+  "texte": "Jeu de dés : ordi, multijoueur en ligne et VR",
+  "cat": [
+   "des",
+   "vr",
+   "reseau",
+   "local",
+   "highscore"
+  ],
+  "icone": [
+   "solid",
+   "dice-five"
+  ],
+  "couleur": "indigo-400",
+  "port": 8601,
+  "paquet": "fr.jonathan.jeux.j5000",
+  "version": 1,
+  "apk": "5000_Quest.apk"
+ },
+ {
+  "page": "abalone.html",
+  "nom": "Abalone",
+  "texte": "1 à 3 joueurs : ordi, multijoueur en ligne et VR",
+  "cat": [
+   "societe",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "circle-nodes"
+  ],
+  "couleur": "slate-400",
+  "port": 8602,
+  "paquet": "fr.jonathan.jeux.abalone",
+  "version": 1,
+  "apk": "abalone_Quest.apk"
+ },
+ {
+  "page": "accrobranche.html",
+  "nom": "Accrobranche",
+  "texte": "4 parcours dans les arbres · téléphone et VR",
+  "cat": [
+   "adresse",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "tree"
+  ],
+  "couleur": "green-400",
+  "port": 8603,
+  "paquet": "fr.jonathan.jeux.accrobranche",
+  "version": 1,
+  "apk": "accrobranche_Quest.apk"
+ },
+ {
+  "page": "hockey.html",
+  "nom": "Air Hockey Néon",
+  "texte": "Hockey sur table : 1 ou plusieurs palets, buts et palets au choix, 2D/3D/VR, contre l’ordi ou en ligne par code",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "local",
+   "manette"
+  ],
+  "icone": [
+   "solid",
+   "hockey-puck"
+  ],
+  "couleur": "cyan-400",
+  "port": 8604,
+  "paquet": "fr.jonathan.jeux.hockey",
+  "version": 1,
+  "apk": "hockey_Quest.apk"
+ },
+ {
+  "page": "akropolis.html",
+  "nom": "Akropolis",
+  "texte": "Tuiles et cité : ordi, extension, multijoueur en ligne et table VR",
+  "cat": [
+   "societe",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "building-columns"
+  ],
+  "couleur": "amber-400",
+  "port": 8605,
+  "paquet": "fr.jonathan.jeux.akropolis",
+  "version": 1,
+  "apk": "akropolis_Quest.apk"
+ },
+ {
+  "page": "athletisme.html",
+  "nom": "Athlétisme",
+  "texte": "10 épreuves (100 m, 400 m, haies, sauts, lancers) ou décathlon, 12 athlètes, records du monde en ligne, multijoueur par code, VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "highscore",
+   "manette"
+  ],
+  "icone": [
+   "solid",
+   "medal"
+  ],
+  "couleur": "yellow-400",
+  "port": 8606,
+  "paquet": "fr.jonathan.jeux.athletisme",
+  "version": 1,
+  "apk": "athletisme_Quest.apk"
+ },
+ {
+  "page": "athletisme-hd.html",
+  "nom": "Athlétisme HD",
+  "texte": "Version haute définition : stade réaliste, foule animée, ombres, ambiances jour / coucher de soleil / nuit, athlètes détaillés. 10 épreuves, décathlon, records, multijoueur, VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "highscore",
+   "manette",
+   "hd"
+  ],
+  "icone": [
+   "solid",
+   "medal"
+  ],
+  "couleur": "amber-400",
+  "port": 8607,
+  "paquet": "fr.jonathan.jeux.athletismehd",
+  "version": 1,
+  "apk": "athletisme_hd_Quest.apk"
+ },
+ {
+  "page": "aurum.html",
+  "nom": "Aurum",
+  "texte": "Plis des alchimistes (3-4 joueurs) · ordi, multijoueur par code, 3D et VR",
+  "cat": [
+   "cartes",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "coins"
+  ],
+  "couleur": "yellow-400",
+  "port": 8608,
+  "paquet": "fr.jonathan.jeux.aurum",
+  "version": 1,
+  "apk": "aurum_Quest.apk"
+ },
+ {
+  "page": "belotte-coinchee.html",
+  "nom": "Belote coinchée",
+  "texte": "Coinche ou belote classique · multijoueur par code, 3D et VR",
+  "cat": [
+   "cartes",
+   "vr",
+   "reseau",
+   "local",
+   "highscore"
+  ],
+  "icone": [
+   "solid",
+   "spade"
+  ],
+  "couleur": "amber-400",
+  "port": 8609,
+  "paquet": "fr.jonathan.jeux.belottecoinchee",
+  "version": 1,
+  "apk": "belotte_coinchee_Quest.apk"
+ },
+ {
+  "page": "bombergirl.html",
+  "nom": "BomberGirl",
+  "texte": "Bombes et bonus, 1 à 4 joueuses, Hurry, multijoueur en ligne et VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "local",
+   "manette"
+  ],
+  "icone": [
+   "solid",
+   "bomb"
+  ],
+  "couleur": "pink-400",
+  "port": 8610,
+  "paquet": "fr.jonathan.jeux.bombergirl",
+  "version": 1,
+  "apk": "bombergirl_Quest.apk"
+ },
+ {
+  "page": "bidulon.html",
+  "nom": "Bzzz ! Le robot Bidulon",
+  "texte": "Retire les pièces du robot avec la pince sans toucher les bords, solo ou à plusieurs, en VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "robot"
+  ],
+  "couleur": "amber-400",
+  "port": 8611,
+  "paquet": "fr.jonathan.jeux.bidulon",
+  "version": 1,
+  "apk": "bidulon_Quest.apk"
+ },
+ {
+  "page": "peche.html",
+  "nom": "Ça mord ! (jeu de pêche)",
+  "texte": "Eau douce et mer · 11 types de pêche · 60 espèces · 7 météos · libre ou compétition · en ligne par code · manette · VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "highscore",
+   "manette",
+   "hd"
+  ],
+  "icone": [
+   "solid",
+   "fish-fins"
+  ],
+  "couleur": "cyan-400",
+  "port": 8612,
+  "paquet": "fr.jonathan.jeux.peche",
+  "version": 1,
+  "apk": "peche_Quest.apk"
+ },
+ {
+  "page": "circuit-de-voiture.html",
+  "nom": "Circuit de voiture",
+  "texte": "10 circuits, 4 véhicules : ordi, multijoueur en ligne et VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "local",
+   "manette"
+  ],
+  "icone": [
+   "solid",
+   "flag-checkered"
+  ],
+  "couleur": "red-400",
+  "port": 8613,
+  "paquet": "fr.jonathan.jeux.circuitdevoiture",
+  "version": 1,
+  "apk": "circuit_de_voiture_Quest.apk"
+ },
+ {
+  "page": "dentiste.html",
+  "nom": "Dentiste",
+  "texte": "Caries, dévitalisation, couronnes, radios… en 3D et VR",
+  "cat": [
+   "local",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "tooth"
+  ],
+  "couleur": "cyan-400",
+  "port": 8614,
+  "paquet": "fr.jonathan.jeux.dentiste",
+  "version": 1,
+  "apk": "dentiste_Quest.apk"
+ },
+ {
+  "page": "doubleflip.html",
+  "nom": "DoubleFlip",
+  "texte": "Flipper face à face : bumpers, cibles, rampes, multibille, 2D/3D/VR, contre l’ordi ou en ligne par code",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "local",
+   "manette"
+  ],
+  "icone": [
+   "solid",
+   "circle-dot"
+  ],
+  "couleur": "fuchsia-400",
+  "port": 8615,
+  "paquet": "fr.jonathan.jeux.doubleflip",
+  "version": 1,
+  "apk": "doubleflip_Quest.apk"
+ },
+ {
+  "page": "echecs.html",
+  "nom": "Échecs",
+  "texte": "Classique, personnalisé ou diabolique : ordi, pendules, 3D et VR",
+  "cat": [
+   "societe",
+   "reflexion",
+   "vr",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "chess-knight"
+  ],
+  "couleur": "amber-400",
+  "port": 8616,
+  "paquet": "fr.jonathan.jeux.echecs",
+  "version": 1,
+  "apk": "echecs_Quest.apk"
+ },
+ {
+  "page": "escalade.html",
+  "nom": "Escalade",
+  "texte": "5 parois · en ligne à 4 par code · téléphone et VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau"
+  ],
+  "icone": [
+   "solid",
+   "mountain"
+  ],
+  "couleur": "orange-400",
+  "port": 8617,
+  "paquet": "fr.jonathan.jeux.escalade",
+  "version": 1,
+  "apk": "escalade_Quest.apk"
+ },
+ {
+  "page": "esquive-les-profs.html",
+  "nom": "Esquive les profs",
+  "texte": "Rentre en classe sans te faire prendre · 10 écoles, 5 modes, multijoueur par code, 3D et VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "highscore",
+   "manette"
+  ],
+  "icone": [
+   "solid",
+   "person-running"
+  ],
+  "couleur": "yellow-400",
+  "port": 8618,
+  "paquet": "fr.jonathan.jeux.esquivelesprofs",
+  "version": 1,
+  "apk": "esquive_les_profs_Quest.apk"
+ },
+ {
+  "page": "faraway.html",
+  "nom": "Faraway",
+  "texte": "Jeu de cartes · multijoueur par code, 3D et VR",
+  "cat": [
+   "cartes",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "mountain-sun"
+  ],
+  "couleur": "cyan-400",
+  "port": 8619,
+  "paquet": "fr.jonathan.jeux.faraway",
+  "version": 1,
+  "apk": "faraway_Quest.apk"
+ },
+ {
+  "page": "flip-7.html",
+  "nom": "Flip 7",
+  "texte": "Normal ou Vengeance : ordi, multijoueur en ligne et VR",
+  "cat": [
+   "cartes",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "layer-group"
+  ],
+  "couleur": "teal-400",
+  "port": 8620,
+  "paquet": "fr.jonathan.jeux.flip7",
+  "version": 1,
+  "apk": "flip_7_Quest.apk"
+ },
+ {
+  "page": "flipper-capture-quest.html",
+  "nom": "Flipper Capture Quest",
+  "texte": "Flipper en VR",
+  "cat": [
+   "adresse",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "circle-dot"
+  ],
+  "couleur": "cyan-400",
+  "port": 8621,
+  "paquet": "fr.jonathan.jeux.flippercapturequest",
+  "version": 1,
+  "apk": "flipper_capture_quest_Quest.apk"
+ },
+ {
+  "page": "flipper-kraken.html",
+  "nom": "Flipper Kraken",
+  "texte": "Flipper sur le thème du Kraken",
+  "cat": [
+   "adresse",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "water"
+  ],
+  "couleur": "pink-400",
+  "port": 8622,
+  "paquet": "fr.jonathan.jeux.flipperkraken",
+  "version": 1,
+  "apk": "flipper_kraken_Quest.apk"
+ },
+ {
+  "page": "flipper-medieval.html",
+  "nom": "Flipper médiéval",
+  "texte": "Flipper sur le thème médiéval",
+  "cat": [
+   "adresse",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "chess-rook"
+  ],
+  "couleur": "amber-400",
+  "port": 8623,
+  "paquet": "fr.jonathan.jeux.flippermedieval",
+  "version": 1,
+  "apk": "flipper_medieval_Quest.apk"
+ },
+ {
+  "page": "fps.html",
+  "nom": "FPS",
+  "texte": "Tir en labyrinthe réaliste : 8 armes, sauts, portails, tapis, portes, manette, multijoueur et VR",
+  "cat": [
+   "tir",
+   "vr",
+   "reseau"
+  ],
+  "icone": [
+   "solid",
+   "crosshairs"
+  ],
+  "couleur": "red-400",
+  "port": 8624,
+  "paquet": "fr.jonathan.jeux.fps",
+  "version": 1,
+  "apk": "fps_Quest.apk"
+ },
+ {
+  "page": "fronde-furax.html",
+  "nom": "Fronde Furax",
+  "texte": "Fronde 2D en HD : 30 niveaux, 6 frondes, 7 projectiles, solo, à plusieurs, en ligne par code, manette ou VR",
+  "cat": [
+   "adresse",
+   "tir",
+   "vr",
+   "reseau",
+   "local",
+   "highscore",
+   "manette",
+   "hd"
+  ],
+  "icone": [
+   "solid",
+   "feather-pointed"
+  ],
+  "couleur": "orange-400",
+  "port": 8625,
+  "paquet": "fr.jonathan.jeux.frondefurax",
+  "version": 1,
+  "apk": "fronde_furax_Quest.apk"
+ },
+ {
+  "page": "train.html",
+  "nom": "Gare aux Trains",
+  "texte": "50 niveaux, tunnels et ponts, PC/tél/VR + version Windows",
+  "cat": [
+   "reflexion",
+   "adresse",
+   "vr",
+   "reseau",
+   "highscore",
+   "manette",
+   "windows"
+  ],
+  "icone": [
+   "solid",
+   "train"
+  ],
+  "couleur": "emerald-400",
+  "port": 8626,
+  "paquet": "fr.jonathan.jeux.train",
+  "version": 1,
+  "apk": "train_Quest.apk"
+ },
+ {
+  "page": "grand-huit.html",
+  "nom": "Grand huit",
+  "texte": "Montagnes russes en VR",
+  "cat": [
+   "aventure",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "wave-square"
+  ],
+  "couleur": "red-400",
+  "port": 8627,
+  "paquet": "fr.jonathan.jeux.grandhuit",
+  "version": 1,
+  "apk": "grand_huit_Quest.apk"
+ },
+ {
+  "page": "invasion-realite-augmentee.html",
+  "nom": "Invasion réalité augmentée",
+  "texte": "Élimine les monstres chez toi en réalité augmentée",
+  "cat": [
+   "tir",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "vr-cardboard"
+  ],
+  "couleur": "lime-400",
+  "port": 8628,
+  "paquet": "fr.jonathan.jeux.invasionrealiteaugmentee",
+  "version": 1,
+  "apk": "invasion_realite_augmentee_Quest.apk"
+ },
+ {
+  "page": "invasion-vr.html",
+  "nom": "Invasion VR",
+  "texte": "Élimine les monstres",
+  "cat": [
+   "tir",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "dragon"
+  ],
+  "couleur": "green-400",
+  "port": 8629,
+  "paquet": "fr.jonathan.jeux.invasionvr",
+  "version": 1,
+  "apk": "invasion_vr_Quest.apk"
+ },
+ {
+  "page": "ipso.html",
+  "nom": "IPSO",
+  "texte": "Jeu de cartes : pyramide à l'aveugle, ordi, sons, multijoueur en ligne et VR",
+  "cat": [
+   "cartes",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "clone"
+  ],
+  "couleur": "amber-400",
+  "port": 8630,
+  "paquet": "fr.jonathan.jeux.ipso",
+  "version": 1,
+  "apk": "ipso_Quest.apk"
+ },
+ {
+  "page": "jackpot.html",
+  "nom": "Jackpot",
+  "texte": "Machine à sous",
+  "cat": [
+   "adresse",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "sack-dollar"
+  ],
+  "couleur": "amber-400",
+  "port": 8631,
+  "paquet": "fr.jonathan.jeux.jackpot",
+  "version": 1,
+  "apk": "jackpot_Quest.apk"
+ },
+ {
+  "page": "baby-foot.html",
+  "nom": "Jeu de baby-foot",
+  "texte": "Baby-foot 3D : 5 décors, 2 balles, poignées une par une ou ensemble, multijoueur en ligne par code, VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "futbol"
+  ],
+  "couleur": "sky-400",
+  "port": 8632,
+  "paquet": "fr.jonathan.jeux.babyfoot",
+  "version": 1,
+  "apk": "baby_foot_Quest.apk"
+ },
+ {
+  "page": "billard.html",
+  "nom": "Jeu de billard",
+  "texte": "4 jeux, en ligne par code et en VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "local",
+   "reseau"
+  ],
+  "icone": [
+   "solid",
+   "circle-dot"
+  ],
+  "couleur": "emerald-400",
+  "port": 8633,
+  "paquet": "fr.jonathan.jeux.billard",
+  "version": 1,
+  "apk": "billard_Quest.apk"
+ },
+ {
+  "page": "bowling.html",
+  "nom": "Jeu de bowling",
+  "texte": "5 décors, jusqu'à 4 joueurs, multijoueur en ligne et VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "local",
+   "highscore"
+  ],
+  "icone": [
+   "solid",
+   "bowling-ball"
+  ],
+  "couleur": "orange-400",
+  "port": 8634,
+  "paquet": "fr.jonathan.jeux.bowling",
+  "version": 1,
+  "apk": "bowling_Quest.apk"
+ },
+ {
+  "page": "boxe.html",
+  "nom": "Jeu de boxe : K.-O. Palace",
+  "texte": "20 boss et leurs points faibles secrets, 3 rounds, graphismes HD. Seul ou à deux en réseau, PC/tél/manette/VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "highscore",
+   "manette",
+   "hd"
+  ],
+  "icone": [
+   "solid",
+   "hand-fist"
+  ],
+  "couleur": "red-400",
+  "port": 8635,
+  "paquet": "fr.jonathan.jeux.boxe",
+  "version": 1,
+  "apk": "boxe_Quest.apk"
+ },
+ {
+  "page": "flechettes.html",
+  "nom": "Jeu de fléchettes",
+  "texte": "Jeu 3D (PC, téléphone, VR), multijoueur en ligne par code et feuille de score",
+  "cat": [
+   "adresse",
+   "tir",
+   "reseau",
+   "local",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "bullseye"
+  ],
+  "couleur": "red-400",
+  "port": 8636,
+  "paquet": "fr.jonathan.jeux.flechettes",
+  "version": 1,
+  "apk": "flechettes_Quest.apk"
+ },
+ {
+  "page": "petanque.html",
+  "nom": "Jeu de pétanque",
+  "texte": "Pétanque, Mölkky, palet breton, œuf à casser · VR · en ligne",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "local",
+   "highscore"
+  ],
+  "icone": [
+   "solid",
+   "baseball"
+  ],
+  "couleur": "slate-400",
+  "port": 8637,
+  "paquet": "fr.jonathan.jeux.petanque",
+  "version": 1,
+  "apk": "petanque_Quest.apk"
+ },
+ {
+  "page": "tir.html",
+  "nom": "Jeu de tir",
+  "texte": "Stand de tir",
+  "cat": [
+   "tir",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "bullseye"
+  ],
+  "couleur": "red-400",
+  "port": 8638,
+  "paquet": "fr.jonathan.jeux.tir",
+  "version": 1,
+  "apk": "tir_Quest.apk"
+ },
+ {
+  "page": "jeu-des-differences.html",
+  "nom": "Jeu des 7 différences",
+  "texte": "12 décors, 3 niveaux, musique et bruitages : PC, téléphone, VR et multijoueur par code",
+  "cat": [
+   "reflexion",
+   "vr",
+   "reseau"
+  ],
+  "icone": [
+   "solid",
+   "magnifying-glass"
+  ],
+  "couleur": "emerald-400",
+  "port": 8639,
+  "paquet": "fr.jonathan.jeux.jeudesdifferences",
+  "version": 1,
+  "apk": "jeu_des_differences_Quest.apk"
+ },
+ {
+  "page": "tour-du-yeti.html",
+  "nom": "La Tour du Yéti",
+  "texte": "Arcade rétro : grimpe la tour et esquive les boules de neige (PC, téléphone, VR)",
+  "cat": [
+   "adresse",
+   "retro",
+   "vr",
+   "local",
+   "highscore",
+   "manette"
+  ],
+  "icone": [
+   "solid",
+   "snowflake"
+  ],
+  "couleur": "cyan-400",
+  "port": 8682,
+  "paquet": "fr.jonathan.jeux.tourduyeti",
+  "version": 1,
+  "apk": "tour_du_yeti_Quest.apk"
+ },
+ {
+  "page": "schrodinger.html",
+  "nom": "Les chats de Schrödinger",
+  "texte": "Bluff & probabilités : ordi, multijoueur en ligne et VR",
+  "cat": [
+   "cartes",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "cat"
+  ],
+  "couleur": "purple-400",
+  "port": 8640,
+  "paquet": "fr.jonathan.jeux.schrodinger",
+  "version": 1,
+  "apk": "schrodinger_Quest.apk"
+ },
+ {
+  "page": "les-neuf-cloches.html",
+  "nom": "Les Neuf Cloches",
+  "texte": "Aventure dans des îles flottantes : 9 clochers-donjons, 9 nouveaux boss, fronde, grappin, marteau, givre et foudre. Ton nom garde ta partie au même endroit sur tous tes appareils (vue de dessus ou FPS, multijoueur par code, manette, VR)",
+  "cat": [
+   "aventure",
+   "reseau",
+   "manette",
+   "vr",
+   "hd",
+   "highscore"
+  ],
+  "icone": [
+   "solid",
+   "bell"
+  ],
+  "couleur": "amber-400",
+  "port": 8641,
+  "paquet": "fr.jonathan.jeux.lesneufcloches",
+  "version": 1,
+  "apk": "les_neuf_cloches_Quest.apk"
+ },
+ {
+  "page": "les-neuf-labyrinthes.html",
+  "nom": "Les Neuf Labyrinthes",
+  "texte": "Aventure : carte du monde, 9 donjons, décors peints et lumières. Ton nom au début : partie gardée en ligne (armes, rubis, cœurs…) et reprise au même endroit. Code triche pour choisir niveau et armes. Vue de dessus ou FPS, multijoueur par code, manette, VR",
+  "cat": [
+   "aventure",
+   "reseau",
+   "manette",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "gem"
+  ],
+  "couleur": "purple-400",
+  "port": 8642,
+  "paquet": "fr.jonathan.jeux.lesneuflabyrinthes",
+  "version": 1,
+  "apk": "les_neuf_labyrinthes_Quest.apk"
+ },
+ {
+  "page": "les-neuf-phares.html",
+  "nom": "Les Neuf Phares",
+  "texte": "La suite des Neuf Labyrinthes : nouveau monde, 9 phares-donjons, 9 nouveaux boss. Ton nom garde ta partie au même endroit sur tous tes appareils (vue de dessus ou FPS, multijoueur par code, manette, VR)",
+  "cat": [
+   "aventure",
+   "reseau",
+   "manette",
+   "vr",
+   "hd"
+  ],
+  "icone": [
+   "solid",
+   "tower-observation"
+  ],
+  "couleur": "amber-400",
+  "port": 8643,
+  "paquet": "fr.jonathan.jeux.lesneufphares",
+  "version": 1,
+  "apk": "les_neuf_phares_Quest.apk"
+ },
+ {
+  "page": "les-neuf-princesses.html",
+  "nom": "Les Neuf Princesses",
+  "texte": "Aventure au royaume de Lunarée : 9 palais, 9 princesses à délivrer, 9 nouveaux boss. Yo-yo, bulles, grenouilles-bombes, plume de saut, arc-en-ciel... Ton nom garde ta partie au même endroit sur tous tes appareils (vue de dessus ou FPS, multijoueur par code, manette, VR)",
+  "cat": [
+   "aventure",
+   "reseau",
+   "manette",
+   "vr",
+   "hd",
+   "highscore"
+  ],
+  "icone": [
+   "solid",
+   "crown"
+  ],
+  "couleur": "pink-400",
+  "port": 8644,
+  "paquet": "fr.jonathan.jeux.lesneufprincesses",
+  "version": 1,
+  "apk": "les_neuf_princesses_Quest.apk"
+ },
+ {
+  "page": "quinze-tempetes.html",
+  "nom": "Les Quinze Tempêtes",
+  "texte": "Plateforme et tir : choisis ton île, traverse la tempête et bats son boss pour gagner son pouvoir et sa tenue. 15 îles, 15 pouvoirs, un boss final, une musique par niveau. Ton nom garde ta partie (PC, téléphone, manette, VR)",
+  "cat": [
+   "adresse",
+   "aventure",
+   "manette",
+   "vr",
+   "hd",
+   "highscore"
+  ],
+  "icone": [
+   "solid",
+   "tornado"
+  ],
+  "couleur": "violet-400",
+  "port": 8645,
+  "paquet": "fr.jonathan.jeux.quinzetempetes",
+  "version": 1,
+  "apk": "quinze_tempetes_Quest.apk"
+ },
+ {
+  "page": "livraison-express.html",
+  "nom": "Livraison Express",
+  "texte": "Sers les clients du restaurant pour gagner de l'argent",
+  "cat": [
+   "adresse",
+   "local",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "bell-concierge"
+  ],
+  "couleur": "lime-400",
+  "port": 8646,
+  "paquet": "fr.jonathan.jeux.livraisonexpress",
+  "version": 1,
+  "apk": "livraison_express_Quest.apk"
+ },
+ {
+  "page": "loup-garou.html",
+  "nom": "Loup-Garou",
+  "texte": "Humains ou ordi, multijoueur en ligne et VR",
+  "cat": [
+   "societe",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "moon"
+  ],
+  "couleur": "red-400",
+  "port": 8647,
+  "paquet": "fr.jonathan.jeux.loupgarou",
+  "version": 1,
+  "apk": "loup_garou_Quest.apk"
+ },
+ {
+  "page": "marche-sur-une-corde.html",
+  "nom": "Marche sur une corde",
+  "texte": "Funambule en VR : 5 décors (plongeoir, entre deux arbres…), multijoueur en ligne",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau"
+  ],
+  "icone": [
+   "solid",
+   "person-walking"
+  ],
+  "couleur": "sky-400",
+  "port": 8648,
+  "paquet": "fr.jonathan.jeux.marchesurunecorde",
+  "version": 1,
+  "apk": "marche_sur_une_corde_Quest.apk"
+ },
+ {
+  "page": "mexican-train.html",
+  "nom": "Mexican Train",
+  "texte": "Jeu de dominos : accroche tes dominos à ton train, au train mexicain ou aux trains ouverts. 2 à 8 joueurs, humains ou IA, noms au choix, table 3D, casque VR, multijoueur en ligne par code",
+  "cat": [
+   "societe",
+   "reflexion",
+   "reseau",
+   "local",
+   "vr",
+   "highscore"
+  ],
+  "icone": [
+   "solid",
+   "train"
+  ],
+  "couleur": "pink-400",
+  "port": 8649,
+  "paquet": "fr.jonathan.jeux.mexicantrain",
+  "version": 1,
+  "apk": "mexican_train_Quest.apk"
+ },
+ {
+  "page": "mini-golf.html",
+  "nom": "Mini-Golf 3D",
+  "texte": "3 parcours de 18 trous : ordi, multijoueur en ligne et VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "highscore"
+  ],
+  "icone": [
+   "solid",
+   "golf-ball-tee"
+  ],
+  "couleur": "lime-400",
+  "port": 8650,
+  "paquet": "fr.jonathan.jeux.minigolf",
+  "version": 1,
+  "apk": "mini_golf_Quest.apk"
+ },
+ {
+  "page": "modelisme-rc.html",
+  "nom": "Modélisme RC",
+  "texte": "28 modèles : avions, chasseurs, hélicos, montgolfière, dirigeable, bateau, motos, bus, camions, convois, tracteur, tank · 3 terrains · en ligne par code · manette · VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "highscore",
+   "manette",
+   "hd"
+  ],
+  "icone": [
+   "solid",
+   "plane-departure"
+  ],
+  "couleur": "orange-400",
+  "port": 8651,
+  "paquet": "fr.jonathan.jeux.modelismerc",
+  "version": 1,
+  "apk": "modelisme_rc_Quest.apk"
+ },
+ {
+  "page": "motus.html",
+  "nom": "Motus",
+  "texte": "Jeu de lettres : 1-2 joueurs, multijoueur en ligne et VR",
+  "cat": [
+   "reflexion",
+   "reseau",
+   "local",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "spell-check"
+  ],
+  "couleur": "orange-400",
+  "port": 8652,
+  "paquet": "fr.jonathan.jeux.motus",
+  "version": 1,
+  "apk": "motus_Quest.apk"
+ },
+ {
+  "page": "musique-en-rythme.html",
+  "nom": "Musique en rythme",
+  "texte": "Jeu de rythme musical en VR",
+  "cat": [
+   "adresse",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "drum"
+  ],
+  "couleur": "pink-400",
+  "port": 8653,
+  "paquet": "fr.jonathan.jeux.musiqueenrythme",
+  "version": 1,
+  "apk": "musique_en_rythme_Quest.apk"
+ },
+ {
+  "page": "neon-limbo.html",
+  "nom": "Néon Limbo",
+  "texte": "Évite les barres en VR, seul ou en réseau",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "bars-staggered"
+  ],
+  "couleur": "fuchsia-400",
+  "port": 8654,
+  "paquet": "fr.jonathan.jeux.neonlimbo",
+  "version": 1,
+  "apk": "neon_limbo_Quest.apk"
+ },
+ {
+  "page": "non-merci.html",
+  "nom": "Non merci",
+  "texte": "Cartes & jetons : ordi, multijoueur en ligne et VR",
+  "cat": [
+   "cartes",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "hand"
+  ],
+  "couleur": "red-400",
+  "port": 8655,
+  "paquet": "fr.jonathan.jeux.nonmerci",
+  "version": 1,
+  "apk": "non_merci_Quest.apk"
+ },
+ {
+  "page": "ocarina.html",
+  "nom": "Ocarina",
+  "texte": "Chants et partitions à jouer note par note · boutons au-dessus des notes, entraînement, VR",
+  "cat": [
+   "educatif",
+   "vr",
+   "manette"
+  ],
+  "icone": [
+   "solid",
+   "music"
+  ],
+  "couleur": "sky-400",
+  "port": 8656,
+  "paquet": "fr.jonathan.jeux.ocarina",
+  "version": 1,
+  "apk": "ocarina_Quest.apk"
+ },
+ {
+  "page": "ou-est-filou.html",
+  "nom": "Où est Filou ?",
+  "texte": "Cherche Filou dans la foule, en réseau ou en VR",
+  "cat": [
+   "reflexion",
+   "vr",
+   "highscore",
+   "reseau"
+  ],
+  "icone": [
+   "solid",
+   "magnifying-glass"
+  ],
+  "couleur": "amber-400",
+  "port": 8657,
+  "paquet": "fr.jonathan.jeux.ouestfilou",
+  "version": 1,
+  "apk": "ou_est_filou_Quest.apk"
+ },
+ {
+  "page": "palet.html",
+  "nom": "Palet",
+  "texte": "Au plus près du bord : 10 lieux, 22 niveaux, 6 surfaces, équipes, ordi, multijoueur en ligne et VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "local",
+   "highscore"
+  ],
+  "icone": [
+   "solid",
+   "hockey-puck"
+  ],
+  "couleur": "sky-400",
+  "port": 8658,
+  "paquet": "fr.jonathan.jeux.palet",
+  "version": 1,
+  "apk": "palet_Quest.apk"
+ },
+ {
+  "page": "pili-pili.html",
+  "nom": "Pili Pili",
+  "texte": "Paris de plis · extension pimentée · en ligne par code · VR",
+  "cat": [
+   "cartes",
+   "societe",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "pepper-hot"
+  ],
+  "couleur": "red-400",
+  "port": 8659,
+  "paquet": "fr.jonathan.jeux.pilipili",
+  "version": 1,
+  "apk": "pili_pili_Quest.apk"
+ },
+ {
+  "page": "pizza.html",
+  "nom": "Pizza",
+  "texte": "Prépare tes pizzas — graphismes HD, four à bois, records en ligne, VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "highscore",
+   "hd"
+  ],
+  "icone": [
+   "solid",
+   "pizza-slice"
+  ],
+  "couleur": "red-400",
+  "port": 8660,
+  "paquet": "fr.jonathan.jeux.pizza",
+  "version": 1,
+  "apk": "pizza_Quest.apk"
+ },
+ {
+  "page": "pok-n-roll.html",
+  "nom": "Pok 'n' Roll",
+  "texte": "Jeu de dés · en ligne par code · VR",
+  "cat": [
+   "des",
+   "societe",
+   "vr",
+   "reseau",
+   "local",
+   "highscore"
+  ],
+  "icone": [
+   "solid",
+   "dice-five"
+  ],
+  "couleur": "pink-400",
+  "port": 8661,
+  "paquet": "fr.jonathan.jeux.poknroll",
+  "version": 1,
+  "apk": "pok_n_roll_Quest.apk"
+ },
+ {
+  "page": "poker.html",
+  "nom": "Poker",
+  "texte": "Texas Hold'em · IA, réseau par code, VR",
+  "cat": [
+   "cartes",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "diamond"
+  ],
+  "couleur": "emerald-400",
+  "port": 8662,
+  "paquet": "fr.jonathan.jeux.poker",
+  "version": 1,
+  "apk": "poker_Quest.apk"
+ },
+ {
+  "page": "qwantum.html",
+  "nom": "Qwantum",
+  "texte": "Jeu de dés : ordi, multijoueur en ligne et table VR",
+  "cat": [
+   "des",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "dice-three"
+  ],
+  "couleur": "indigo-400",
+  "port": 8663,
+  "paquet": "fr.jonathan.jeux.qwantum",
+  "version": 1,
+  "apk": "qwantum_Quest.apk"
+ },
+ {
+  "page": "plan-restaurant.html",
+  "nom": "Restaurant",
+  "texte": "Plan 3D réaliste + jeu du serveur (solo, 2 joueurs, ordi, VR, manette)",
+  "cat": [
+   "plan",
+   "vr",
+   "local",
+   "manette",
+   "hd"
+  ],
+  "icone": [
+   "solid",
+   "utensils"
+  ],
+  "couleur": "rose-400",
+  "port": 8664,
+  "paquet": "fr.jonathan.jeux.planrestaurant",
+  "version": 1,
+  "apk": "plan_restaurant_Quest.apk"
+ },
+ {
+  "page": "RoboTueur.html",
+  "nom": "RoboTueur",
+  "texte": "Combats de robots télécommandés (joystick ou télécommande RC à 2 leviers) : 11 armes, robots personnalisables, 6 arènes, pièces destructibles, multijoueur en ligne par code, VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "local",
+   "highscore",
+   "manette"
+  ],
+  "icone": [
+   "solid",
+   "robot"
+  ],
+  "couleur": "orange-400",
+  "port": 8665,
+  "paquet": "fr.jonathan.jeux.robotueur",
+  "version": 1,
+  "apk": "RoboTueur_Quest.apk"
+ },
+ {
+  "page": "saut-de-haie.html",
+  "nom": "Saut de haie",
+  "texte": "Course : haies, ville, toits, poursuite police ou chien, traversées de routes. Graphismes HD : ombres, ciel réaliste, ambiances jour / soir / nuit",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "highscore",
+   "hd"
+  ],
+  "icone": [
+   "solid",
+   "person-running"
+  ],
+  "couleur": "red-400",
+  "port": 8666,
+  "paquet": "fr.jonathan.jeux.sautdehaie",
+  "version": 1,
+  "apk": "saut_de_haie_Quest.apk"
+ },
+ {
+  "page": "luge.html",
+  "nom": "Schuss ! (luge)",
+  "texte": "Descente de luge 3D : petit, moyen ou grand lugeur, étoiles à ramasser, obstacles, record, VR et en ligne par code",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "highscore",
+   "manette",
+   "hd"
+  ],
+  "icone": [
+   "solid",
+   "person-skiing"
+  ],
+  "couleur": "sky-400",
+  "port": 8667,
+  "paquet": "fr.jonathan.jeux.luge",
+  "version": 1,
+  "apk": "luge_Quest.apk"
+ },
+ {
+  "page": "simulateurConduite.html",
+  "nom": "Simulation autoroute",
+  "texte": "Voitures, camion, moto, avion et hélico · travaux, GPS, autoradio · en ligne par code · VR",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "highscore",
+   "manette"
+  ],
+  "icone": [
+   "solid",
+   "road"
+  ],
+  "couleur": "blue-400",
+  "port": 8668,
+  "paquet": "fr.jonathan.jeux.simulateurconduite",
+  "version": 1,
+  "apk": "simulateurConduite_Quest.apk"
+ },
+ {
+  "page": "skull.html",
+  "nom": "Skull",
+  "texte": "Paris & bluff · en ligne par code · VR",
+  "cat": [
+   "cartes",
+   "local",
+   "reseau",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "skull"
+  ],
+  "couleur": "rose-400",
+  "port": 8669,
+  "paquet": "fr.jonathan.jeux.skull",
+  "version": 1,
+  "apk": "skull_Quest.apk"
+ },
+ {
+  "page": "skyjo.html",
+  "nom": "SkyJo",
+  "texte": "Classique ou Action : ordi, multijoueur en ligne et VR",
+  "cat": [
+   "cartes",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "layer-group"
+  ],
+  "couleur": "sky-400",
+  "port": 8670,
+  "paquet": "fr.jonathan.jeux.skyjo",
+  "version": 1,
+  "apk": "skyjo_Quest.apk"
+ },
+ {
+  "page": "snake.html",
+  "nom": "SNAKE",
+  "texte": "Arcade HD : 30 niveaux à reprendre avec ton nom, records, jusqu'à 4 joueurs en ligne et VR",
+  "cat": [
+   "adresse",
+   "reseau",
+   "local",
+   "vr",
+   "highscore"
+  ],
+  "icone": [
+   "solid",
+   "staff-snake"
+  ],
+  "couleur": "emerald-400",
+  "port": 8672,
+  "paquet": "fr.jonathan.jeux.snake",
+  "version": 1,
+  "apk": "snake_Quest.apk"
+ },
+ {
+  "page": "sniper.html",
+  "nom": "Sniper",
+  "texte": "Stand de tir, duel en forêt, zombies : multijoueur en ligne et VR",
+  "cat": [
+   "tir",
+   "vr",
+   "reseau",
+   "local",
+   "highscore"
+  ],
+  "icone": [
+   "solid",
+   "crosshairs"
+  ],
+  "couleur": "orange-400",
+  "port": 8671,
+  "paquet": "fr.jonathan.jeux.sniper",
+  "version": 1,
+  "apk": "sniper_Quest.apk"
+ },
+ {
+  "page": "stop.html",
+  "nom": "STOP",
+  "texte": "Arrête le chrono au bon moment",
+  "cat": [
+   "adresse",
+   "vr",
+   "highscore"
+  ],
+  "icone": [
+   "solid",
+   "hand"
+  ],
+  "couleur": "red-400",
+  "port": 8674,
+  "paquet": "fr.jonathan.jeux.stop",
+  "version": 1,
+  "apk": "stop_Quest.apk"
+ },
+ {
+  "page": "studio-musique.html",
+  "nom": "Studio Musique",
+  "texte": "25 vrais instruments par famille à jouer et apprendre · doigtés, partitions, VR",
+  "cat": [
+   "educatif",
+   "vr",
+   "outils"
+  ],
+  "icone": [
+   "solid",
+   "music"
+  ],
+  "couleur": "rose-400",
+  "port": 8675,
+  "paquet": "fr.jonathan.jeux.studiomusique",
+  "version": 1,
+  "apk": "studio_musique_Quest.apk"
+ },
+ {
+  "page": "super-bonus-arcade.html",
+  "nom": "Super Bonus Arcade",
+  "texte": "Jeux d'arcade en VR",
+  "cat": [
+   "adresse",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "gamepad"
+  ],
+  "couleur": "yellow-400",
+  "port": 8676,
+  "paquet": "fr.jonathan.jeux.superbonusarcade",
+  "version": 1,
+  "apk": "super_bonus_arcade_Quest.apk"
+ },
+ {
+  "page": "super-foot-kick.html",
+  "nom": "Super Foot Kick",
+  "texte": "Football en VR",
+  "cat": [
+   "adresse",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "futbol"
+  ],
+  "couleur": "green-400",
+  "port": 8677,
+  "paquet": "fr.jonathan.jeux.superfootkick",
+  "version": 1,
+  "apk": "super_foot_kick_Quest.apk"
+ },
+ {
+  "page": "sus-au-chateau.html",
+  "nom": "Sus au Château !",
+  "texte": "Fronde contre châteaux forts : 50 niveaux à raser en le moins de coups possible · 7 balles · graphismes HD · tactile, clavier, manette BT ou VR · records en ligne",
+  "cat": [
+   "adresse",
+   "tir",
+   "vr",
+   "highscore",
+   "manette",
+   "hd"
+  ],
+  "icone": [
+   "brands",
+   "fort-awesome"
+  ],
+  "couleur": "red-400",
+  "port": 8678,
+  "paquet": "fr.jonathan.jeux.susauchateau",
+  "version": 1,
+  "apk": "sus_au_chateau_Quest.apk"
+ },
+ {
+  "page": "t-tris.html",
+  "nom": "T-Tris",
+  "texte": "Jeu d'empilement de blocs · réseau, musiques, VR, manette, records en ligne",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "highscore",
+   "manette",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "cubes"
+  ],
+  "couleur": "cyan-400",
+  "port": 8679,
+  "paquet": "fr.jonathan.jeux.ttris",
+  "version": 1,
+  "apk": "t_tris_Quest.apk"
+ },
+ {
+  "page": "tarot.html",
+  "nom": "Tarot",
+  "texte": "Feuille de score 3 à 8 · jeu contre l'IA, multijoueur par code, 3D et VR",
+  "cat": [
+   "cartes",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "hat-wizard"
+  ],
+  "couleur": "indigo-400",
+  "port": 8680,
+  "paquet": "fr.jonathan.jeux.tarot",
+  "version": 1,
+  "apk": "tarot_Quest.apk"
+ },
+ {
+  "page": "tir-a-l-arc.html",
+  "nom": "Tir à l'arc",
+  "texte": "11 armes médiévales : cibles, FPS, tower défense",
+  "cat": [
+   "tir",
+   "vr",
+   "reseau",
+   "local",
+   "highscore"
+  ],
+  "icone": [
+   "solid",
+   "bullseye"
+  ],
+  "couleur": "red-400",
+  "port": 8681,
+  "paquet": "fr.jonathan.jeux.tiralarc",
+  "version": 1,
+  "apk": "tir_a_l_arc_Quest.apk"
+ },
+ {
+  "page": "tours-de-magie.html",
+  "nom": "Tours de magie",
+  "texte": "21 tours : spectacles et lecture de pensées · VR",
+  "cat": [
+   "reflexion",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "hat-wizard"
+  ],
+  "couleur": "fuchsia-400",
+  "port": 8683,
+  "paquet": "fr.jonathan.jeux.toursdemagie",
+  "version": 1,
+  "apk": "tours_de_magie_Quest.apk"
+ },
+ {
+  "page": "toutatis.html",
+  "nom": "Toutatis",
+  "texte": "Grand huit à lancements du Parc Astérix, PC/tél/VR",
+  "cat": [
+   "aventure",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "bolt"
+  ],
+  "couleur": "amber-400",
+  "port": 8684,
+  "paquet": "fr.jonathan.jeux.toutatis",
+  "version": 1,
+  "apk": "toutatis_Quest.apk"
+ },
+ {
+  "page": "tower-defense-hd.html",
+  "nom": "Tower Défense HD",
+  "texte": "Défends ton entrée en haute définition avec 6 armes détaillées (arbalète, arc, arquebuse, tromblon, javelot, pot de feu), ombres, ciel animé et éclairs",
+  "cat": [
+   "tir",
+   "aventure",
+   "vr",
+   "reseau",
+   "local",
+   "highscore",
+   "hd"
+  ],
+  "icone": [
+   "solid",
+   "chess-rook"
+  ],
+  "couleur": "orange-400",
+  "port": 8685,
+  "paquet": "fr.jonathan.jeux.towerdefensehd",
+  "version": 1,
+  "apk": "tower_defense_hd_Quest.apk"
+ },
+ {
+  "page": "train-fantome.html",
+  "nom": "Train fantôme",
+  "texte": "Attraction de fête foraine en VR, à plusieurs en ligne par code",
+  "cat": [
+   "aventure",
+   "vr",
+   "reseau"
+  ],
+  "icone": [
+   "solid",
+   "ghost"
+  ],
+  "couleur": "purple-400",
+  "port": 8686,
+  "paquet": "fr.jonathan.jeux.trainfantome",
+  "version": 1,
+  "apk": "train_fantome_Quest.apk"
+ },
+ {
+  "page": "traversee-autoroute.html",
+  "nom": "Traversée d'autoroute",
+  "texte": "Traverse sans te faire écraser",
+  "cat": [
+   "adresse",
+   "vr"
+  ],
+  "icone": [
+   "solid",
+   "road"
+  ],
+  "couleur": "lime-400",
+  "port": 8687,
+  "paquet": "fr.jonathan.jeux.traverseeautoroute",
+  "version": 1,
+  "apk": "traversee_autoroute_Quest.apk"
+ },
+ {
+  "page": "trio.html",
+  "nom": "Trio",
+  "texte": "Jeu de cartes · en ligne · VR",
+  "cat": [
+   "cartes",
+   "societe",
+   "vr",
+   "reseau",
+   "local"
+  ],
+  "icone": [
+   "solid",
+   "3"
+  ],
+  "couleur": "cyan-400",
+  "port": 8688,
+  "paquet": "fr.jonathan.jeux.trio",
+  "version": 1,
+  "apk": "trio_Quest.apk"
+ },
+ {
+  "page": "tunnel.html",
+  "nom": "Tunnel Express",
+  "texte": "Trace des jonctions entre les rails pour guider les trains vers leur tunnel, HD, 12 niveaux, PC/tél/VR",
+  "cat": [
+   "reflexion",
+   "adresse",
+   "vr",
+   "reseau",
+   "highscore",
+   "manette",
+   "hd"
+  ],
+  "icone": [
+   "solid",
+   "archway"
+  ],
+  "couleur": "orange-400",
+  "port": 8689,
+  "paquet": "fr.jonathan.jeux.tunnel",
+  "version": 1,
+  "apk": "tunnel_Quest.apk"
+ },
+ {
+  "page": "YetiSport.html",
+  "nom": "YetiSport",
+  "texte": "Frappe un pingouin, un cochon ou une grenade le plus loin possible : 7 battes, record, PC/téléphone/VR, en ligne par code",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "highscore",
+   "manette"
+  ],
+  "icone": [
+   "solid",
+   "baseball-bat-ball"
+  ],
+  "couleur": "sky-400",
+  "port": 8690,
+  "paquet": "fr.jonathan.jeux.yetisport",
+  "version": 1,
+  "apk": "YetiSport_Quest.apk"
+ },
+ {
+  "page": "YetiSport-HD.html",
+  "nom": "YetiSport HD",
+  "texte": "Édition HD : rendu réaliste, ciel atmosphérique, reflets, neige qui scintille, yéti poilu, ambiances jour / coucher de soleil / nuit avec aurore boréale, réglage de qualité",
+  "cat": [
+   "adresse",
+   "vr",
+   "reseau",
+   "highscore",
+   "hd",
+   "manette"
+  ],
+  "icone": [
+   "solid",
+   "baseball-bat-ball"
+  ],
+  "couleur": "sky-400",
+  "port": 8691,
+  "paquet": "fr.jonathan.jeux.yetisporthd",
+  "version": 1,
+  "apk": "YetiSport_HD_Quest.apk"
+ }
+]

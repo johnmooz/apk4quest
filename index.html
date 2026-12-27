@@ -19,6 +19,7 @@ a{color:var(--sable)}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--sable);outline-offset:3px;border-radius:6px}
 .intro{color:var(--doux);max-width:60ch}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:32px}
+.app[hidden]{display:none}
 .app{background:var(--carte);border:1px solid var(--trait);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .vue{aspect-ratio:16/9;width:100%;display:block;object-fit:cover}
 .vue.vide{display:grid;place-items:center;background:var(--trait);color:var(--sable);font-size:4rem;font-weight:800}
@@ -27,6 +28,18 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sable);outline-off
 .actions{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .bouton{background:var(--sable);color:var(--encre);font-weight:700;text-decoration:none;padding:12px 20px;border-radius:12px}
 .bouton:hover{background:#ffcb87}
+.outils{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}
+.outils input,.outils select{font:inherit;color:var(--texte);background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:11px 14px;min-width:0}
+.outils input{flex:1 1 240px}
+.outils input::placeholder{color:var(--doux)}
+.outils :focus-visible{outline:3px solid var(--sable);outline-offset:2px}
+#compte{margin-top:12px}
+.jeux{grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:16px;margin-top:16px}
+.jeux .app{content-visibility:auto;contain-intrinsic-size:auto 330px}
+.jeux h3{font-size:1.12rem}
+.jeux .corps{padding:14px 16px 16px;gap:8px}
+.jeux .corps p{color:var(--doux);font-size:.93rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.jeux .bouton{padding:9px 15px;font-size:.95rem}
 ol{margin:0;padding-left:1.4em;max-width:68ch}
 li{margin-bottom:10px;padding-left:.3em}
 li::marker{color:var(--sable);font-weight:700}
@@ -45,7 +58,16 @@ footer{margin-top:48px;color:var(--doux)}
 </header>
 <main>
 <section class="apps" id="apps" aria-label="Applications"></section>
-<noscript><p><a href="Kermesse_VR_Quest.apk">Kermesse VR (APK)</a>, <a href="https://github.com/johnmooz/lille-ville-ouverte/raw/main/Lille_Ville_Ouverte_Quest.apk">Lille Ville Ouverte (APK)</a> et <a href="https://github.com/johnmooz/StandDeTirVR/releases/download/derniere-version/StandDeTirVR.apk">Stand de tir VR (APK)</a></p></noscript>
+
+<h2 id="titre-jeux">Les jeux VR du portail</h2>
+<p class="intro">Chaque jeu a sa propre application. Elle ouvre le jeu dans le navigateur du casque : appuie ensuite sur le bouton VR. Avec internet, tu retrouves tes records et le multijoueur. Sans internet, l’application lance la copie du jeu qu’elle contient.</p>
+<div class="outils">
+<input type="search" id="cherche" placeholder="Chercher un jeu" aria-label="Chercher un jeu" autocomplete="off">
+<select id="genre" aria-label="Type de jeu"><option value="">Tous les jeux</option></select>
+</div>
+<p class="info" id="compte" aria-live="polite"></p>
+<section class="apps jeux" id="jeux" aria-labelledby="titre-jeux"></section>
+<noscript><p><a href="https://github.com/johnmooz/apk4quest/tree/main/jeux">Tous les jeux VR (APK)</a>, <a href="Kermesse_VR_Quest.apk">Kermesse VR (APK)</a>, <a href="https://github.com/johnmooz/lille-ville-ouverte/raw/main/Lille_Ville_Ouverte_Quest.apk">Lille Ville Ouverte (APK)</a> et <a href="https://github.com/johnmooz/StandDeTirVR/releases/download/derniere-version/StandDeTirVR.apk">Stand de tir VR (APK)</a></p></noscript>
 
 <h2>Installer une application</h2>
 <ol>
@@ -53,7 +75,7 @@ footer{margin-top:48px;color:var(--doux)}
 <li>Une seule fois : sur ton téléphone, dans l’application Meta Horizon, active le <b>mode développeur</b> du casque, puis redémarre le casque.</li>
 <li>Sur ton ordinateur, installe <b>Meta Quest Developer Hub</b> ou <b>SideQuest</b>.</li>
 <li>Branche le casque en USB et accepte « Autoriser le débogage USB » dans le casque.</li>
-<li>Fais glisser le fichier APK dans la fenêtre du logiciel.</li>
+<li>Fais glisser le fichier APK dans la fenêtre du logiciel. Tu peux en installer plusieurs l’un après l’autre.</li>
 <li>Dans le casque, ouvre la bibliothèque, choisis <b>Sources inconnues</b>, puis lance l’application.</li>
 </ol>
 
@@ -61,9 +83,12 @@ footer{margin-top:48px;color:var(--doux)}
 <details><summary>Le casque n’apparaît pas dans le logiciel</summary><p>Mets le casque sur ta tête : la demande d’autorisation s’affiche dedans. Vérifie aussi que le câble transmet les données, car certains câbles ne font que la charge.</p></details>
 <details><summary>L’installation d’une nouvelle version échoue</summary><p>Désinstalle l’ancienne version dans le casque, puis recommence. Les sauvegardes et les records de cette application seront perdus.</p></details>
 <details><summary>Je ne trouve pas l’application dans le casque</summary><p>Elle n’est pas avec les applications du magasin. Dans la bibliothèque, change le filtre en haut à droite pour « Sources inconnues ».</p></details>
+<details><summary>Le jeu s’ouvre, mais je reste devant une page à plat</summary><p>C’est normal : la réalité virtuelle démarre quand tu appuies sur le bouton VR du jeu. Dans certains jeux, ce bouton apparaît après le choix des joueurs ou au lancement de la partie.</p></details>
+<details><summary>Mes records n’apparaissent pas</summary><p>Tu joues sûrement avec la copie sans internet. Vérifie le Wi-Fi, rouvre l’application, puis choisis « Jouer en ligne ».</p></details>
 </main>
 <footer><a href="https://johnmooz.github.io/news/">Voir tous les autres jeux sur le portail</a></footer>
 </div>
+<script src="jeux/liste.js"></script>
 <script>
 /* Applications présentées avec image et description.
    Pour un fichier APK déposé dans ce dépôt, mets simplement son nom dans « apk ».
@@ -103,11 +128,11 @@ function el(balise, classe, texte) {
   if (texte) e.textContent = texte;
   return e;
 }
-function carte(a) {
+function carte(a, zone) {
   const c = el("article", "app"), corps = el("div", "corps");
   if (a.image) {
     const i = el("img", "vue");
-    i.src = a.image; i.alt = "";
+    i.loading = "lazy"; i.src = a.image; i.alt = "";
     c.append(i);
   } else {
     const v = el("div", "vue vide", a.nom.charAt(0).toUpperCase());
@@ -123,19 +148,37 @@ function carte(a) {
   act.append(b);
   if (a.info) act.append(el("span", "info", a.info));
   corps.append(act); c.append(corps); zone.append(c);
+  return c;
 }
-APPS.forEach(carte);
+APPS.forEach(a => carte(a, zone));
+
+/* Jeux VR du portail : la liste vient de jeux/liste.js */
+const GENRES = { adresse: "Adresse", aventure: "Aventure", cartes: "Cartes", des: "Dés", educatif: "Éducatif", reflexion: "Réflexion", retro: "Rétro", societe: "Société", tir: "Tir", reseau: "En réseau", manette: "À la manette" };
+const simple = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, " ").toLowerCase();
+const cherche = document.getElementById("cherche"), genre = document.getElementById("genre"), compte = document.getElementById("compte");
+const cartes = JEUX.map(j => ({ j, mots: simple(j.nom + " " + j.texte), c: carte({ ...j, info: j.mo.toLocaleString("fr-FR") + " Mo" }, document.getElementById("jeux")) }));
+for (const g in GENRES) if (JEUX.some(j => j.cat.includes(g))) genre.append(new Option(GENRES[g], g));
+function filtrer() {
+  const q = simple(cherche.value).split(/\s+/).filter(Boolean);
+  let n = 0;
+  for (const { j, mots, c } of cartes) {
+    const ok = (!genre.value || j.cat.includes(genre.value)) && q.every(m => mots.includes(m));
+    c.hidden = !ok; if (ok) n++;
+  }
+  compte.textContent = n ? n + (n > 1 ? " jeux" : " jeu") : "Aucun jeu trouvé. Essaie un autre mot ou choisis « Tous les jeux ».";
+}
+cherche.oninput = genre.onchange = filtrer; filtrer();
 
 /* Ajoute les APK déposés dans le dépôt qui ne sont pas dans la liste */
 fetch("https://api.github.com/repos/" + DEPOT + "/git/trees/main?recursive=1")
   .then(r => r.ok ? r.json() : { tree: [] })
   .then(d => {
-    const connus = new Set(APPS.map(a => a.apk));
+    const connus = new Set([...APPS, ...JEUX].map(a => a.apk));
     d.tree.filter(f => /\.apk$/i.test(f.path) && !connus.has(f.path)).forEach(f => carte({
       nom: f.path.split("/").pop().replace(/\.apk$/i, "").replace(/[_-]+/g, " "),
       info: (f.size / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " Mo",
       apk: f.path.split("/").map(encodeURIComponent).join("/")
-    }));
+    }, zone));
   })
   .catch(() => {});
 </script>
