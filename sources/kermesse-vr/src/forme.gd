@@ -1,0 +1,179 @@
+class_name Forme
+## Petit fabricant de maillages : on ajoute des volumes colorés, il sort un seul objet par matière.
+var S := {}
+var T := Transform3D.IDENTITY
+var pile: Array[Transform3D] = []
+
+func _s(mat: String) -> Array:
+	if not S.has(mat): S[mat] = [PackedVector3Array(), PackedVector3Array(), PackedColorArray(), PackedVector2Array(), PackedInt32Array()]
+	return S[mat]
+func pousse(t: Transform3D) -> void:
+	pile.append(T); T = T * t
+func retire() -> void:
+	T = pile.pop_back()
+static func pl(p: Vector3, yaw := 0.0, ech := 1.0) -> Transform3D:
+	return Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * ech), p)
+static func rot(x := 0.0, y := 0.0, z := 0.0) -> Basis:
+	return Basis.from_euler(Vector3(x, y, z))
+
+func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, coul: Color, mat := "uni", uv := 1.0, ombre := 1.0) -> void:
+	# a b c d dans le sens horaire vu de face
+	var s := _s(mat); var V: PackedVector3Array = s[0]; var i := V.size()
+	a = T * a; b = T * b; c = T * c; d = T * d
+	var n := (c - a).cross(b - a)
+	if n.length_squared() < 1e-14: n = (d - a).cross(c - a)
+	n = n.normalized()
+	s[0].append(a); s[0].append(b); s[0].append(c); s[0].append(d)
+	var c2 := Color(coul.r * ombre, coul.g * ombre, coul.b * ombre, coul.a)
+	for k in 4: s[1].append(n)
+	s[2].append(coul); s[2].append(coul); s[2].append(c2); s[2].append(c2)
+	for p: Vector3 in [a, b, c, d]: s[3].append(_uv(p, n) * uv)
+	for k: int in [0, 1, 2, 0, 2, 3]: s[4].append(i + k)
+static func _uv(p: Vector3, n: Vector3) -> Vector2:
+	var q := n.abs()
+	if q.y >= q.x and q.y >= q.z: return Vector2(p.x, p.z)
+	return Vector2(p.z, -p.y) if q.x > q.z else Vector2(p.x, -p.y)
+func tri(a: Vector3, b: Vector3, c: Vector3, coul: Color, mat := "uni") -> void:
+	var s := _s(mat); var i: int = s[0].size()
+	a = T * a; b = T * b; c = T * c
+	var n := (c - a).cross(b - a).normalized()
+	for p: Vector3 in [a, b, c]:
+		s[0].append(p); s[1].append(n); s[2].append(coul); s[3].append(_uv(p, n)); s[4].append(s[0].size() - 1)
+
+func boite(c: Vector3, t: Vector3, coul: Color, mat := "uni", b := Basis.IDENTITY, uv := 1.0, faces := 63) -> void:
+	pousse(Transform3D(b, c)); var h := t * .5
+	var p := [Vector3(-h.x, -h.y, h.z), Vector3(h.x, -h.y, h.z), Vector3(h.x, h.y, h.z), Vector3(-h.x, h.y, h.z), Vector3(-h.x, -h.y, -h.z), Vector3(h.x, -h.y, -h.z), Vector3(h.x, h.y, -h.z), Vector3(-h.x, h.y, -h.z)]
+	if faces & 1: quad(p[3], p[2], p[1], p[0], coul, mat, uv)
+	if faces & 2: quad(p[6], p[7], p[4], p[5], coul, mat, uv)
+	if faces & 4: quad(p[2], p[6], p[5], p[1], coul, mat, uv)
+	if faces & 8: quad(p[7], p[3], p[0], p[4], coul, mat, uv)
+	if faces & 16: quad(p[7], p[6], p[2], p[3], coul, mat, uv)
+	if faces & 32: quad(p[0], p[1], p[5], p[4], coul, mat, uv)
+	retire()
+## Boîte à arêtes adoucies : un chanfrein qui accroche la lumière
+func bloc(c: Vector3, t: Vector3, coul: Color, mat := "uni", ch := 0.012, b := Basis.IDENTITY, uv := 1.0) -> void:
+	pousse(Transform3D(b, c)); var h := t * .5; ch = min(ch, min(h.x, min(h.y, h.z)) * .9); var k := h - Vector3.ONE * ch
+	var cl := coul.lightened(.12)
+	for s: float in [-1.0, 1.0]:
+		quad(Vector3(s * h.x, k.y, s * k.z), Vector3(s * h.x, k.y, -s * k.z), Vector3(s * h.x, -k.y, -s * k.z), Vector3(s * h.x, -k.y, s * k.z), coul, mat, uv)
+		quad(Vector3(-s * k.x, k.y, s * h.z), Vector3(s * k.x, k.y, s * h.z), Vector3(s * k.x, -k.y, s * h.z), Vector3(-s * k.x, -k.y, s * h.z), coul, mat, uv)
+		quad(Vector3(-k.x, s * h.y, -s * k.z), Vector3(k.x, s * h.y, -s * k.z), Vector3(k.x, s * h.y, s * k.z), Vector3(-k.x, s * h.y, s * k.z), coul, mat, uv)
+		for r: float in [-1.0, 1.0]:
+			var a := [Vector3(-k.x, s * h.y, r * k.z), Vector3(k.x, s * h.y, r * k.z), Vector3(k.x, s * k.y, r * h.z), Vector3(-k.x, s * k.y, r * h.z)]
+			_qs(a, s * r > 0, cl, mat, uv)
+			a = [Vector3(r * k.x, s * h.y, k.z), Vector3(r * k.x, s * h.y, -k.z), Vector3(r * h.x, s * k.y, -k.z), Vector3(r * h.x, s * k.y, k.z)]
+			_qs(a, s * r > 0, cl, mat, uv)
+			a = [Vector3(s * h.x, k.y, r * k.z), Vector3(s * k.x, k.y, r * h.z), Vector3(s * k.x, -k.y, r * h.z), Vector3(s * h.x, -k.y, r * k.z)]
+			_qs(a, s * r < 0, cl, mat, uv)
+	retire()
+func _qs(a: Array, sens: bool, coul: Color, mat: String, uv: float) -> void:
+	if sens: quad(a[0], a[1], a[2], a[3], coul, mat, uv)
+	else: quad(a[3], a[2], a[1], a[0], coul, mat, uv)
+
+## Solide de révolution autour de Y. profil : (rayon, hauteur) de bas en haut
+func tour(profil: Array, c: Vector3, coul: Variant, mat := "uni", seg := 16, b := Basis.IDENTITY, uvx := 1.0, dur := false) -> void:
+	pousse(Transform3D(b, c)); var s := _s(mat); var m := profil.size()
+	var ns: Array[Vector2] = []
+	for i in m:
+		var d1: Vector2 = profil[i] - profil[max(i - 1, 0)]; var d2: Vector2 = profil[min(i + 1, m - 1)] - profil[i]
+		var d := d1.normalized() + d2.normalized()
+		if d.length() < .01:
+			d = d2 if d2.length() > 0 else d1
+		ns.append(Vector2(d.y, -d.x).normalized())
+	var bn := T.basis.orthonormalized(); var lon := 0.0
+	for i in m - 1:
+		var p1: Vector2 = profil[i]
+		var p2: Vector2 = profil[i + 1]
+		if p1.is_equal_approx(p2):
+			continue
+		var q := (p2 - p1).normalized(); var nf := Vector2(q.y, -q.x)
+		var n1: Vector2 = nf if dur or ns[i].dot(nf) < .75 else ns[i]; var n2: Vector2 = nf if dur or ns[i + 1].dot(nf) < .75 else ns[i + 1]
+		var base: int = s[0].size(); var l2 := lon + p1.distance_to(p2)
+		var c1: Color = coul[i] if coul is Array else coul; var c2: Color = coul[min(i + 1, coul.size() - 1)] if coul is Array and not dur else c1
+		for k in seg + 1:
+			var a := TAU * k / seg; var ca := cos(a); var sa := sin(a)
+			s[0].append(T * Vector3(p1.x * ca, p1.y, p1.x * sa)); s[0].append(T * Vector3(p2.x * ca, p2.y, p2.x * sa))
+			s[1].append(bn * Vector3(n1.x * ca, n1.y, n1.x * sa)); s[1].append(bn * Vector3(n2.x * ca, n2.y, n2.x * sa))
+			s[2].append(c1); s[2].append(c2)
+			var u: float = float(k) / seg * uvx * maxf(1.0, roundf(TAU * maxf(p1.x, p2.x))); s[3].append(Vector2(u, -lon)); s[3].append(Vector2(u, -l2))
+			if k < seg:
+				var o := base + k * 2
+				for z: int in [0, 3, 1, 0, 2, 3]: s[4].append(o + z)
+		lon = l2
+	retire()
+func cyl(c: Vector3, rb: float, rh: float, h: float, coul: Color, mat := "uni", b := Basis.IDENTITY, seg := 14, bouts := true) -> void:
+	var p := [Vector2(rb, -h * .5), Vector2(rh, h * .5)]
+	if bouts: p = [Vector2(0, -h * .5)] + p + [Vector2(0, h * .5)]
+	tour(p, c, coul, mat, seg, b, 1.0, bouts)
+func baton(a: Vector3, z: Vector3, r: float, coul: Color, mat := "uni", seg := 8, r2 := -1.0) -> void:
+	var d := z - a
+	var l := d.length()
+	if l < 1e-5:
+		return
+	cyl((a + z) * .5, r, r if r2 < 0 else r2, l, coul, mat, vers(d / l), seg)
+static func vers(y: Vector3) -> Basis:
+	var x := y.cross(Vector3.BACK if absf(y.z) < .9 else Vector3.RIGHT).normalized()
+	return Basis(x, y, x.cross(y))
+func sphere(c: Vector3, r: float, coul: Color, mat := "uni", seg := 14, ech := Vector3.ONE, b := Basis.IDENTITY, bosse := 0.0, graine := 0.0) -> void:
+	pousse(Transform3D(b * Basis.from_scale(ech), c)); var s := _s(mat); var base: int = s[0].size(); var an := maxi(4, seg / 2)
+	var inv := T.basis.inverse().transposed()
+	for j in an + 1:
+		var f := PI * j / an
+		for i in seg + 1:
+			var a := TAU * i / seg; var n := Vector3(sin(f) * cos(a), cos(f), sin(f) * sin(a)); var q := r
+			var o := 1.0
+			if bosse > 0:
+				var w := sin(n.x * 5.1 + graine) * sin(n.y * 4.3 + graine * 1.7) + sin(n.z * 6.2 + graine * 2.3) * .7 + sin(n.x * 11 + n.y * 9 + graine) * .35
+				q *= 1 + w * bosse; o = clampf(.80 + n.y * .20 + w * bosse * 1.1, .45, 1.15)
+			s[0].append(T * (n * q)); s[1].append((inv * n).normalized()); s[2].append(Color(coul.r * o, coul.g * o, coul.b * o, coul.a)); s[3].append(Vector2(float(i) / seg * max(1.0, round(TAU * r)), f * r))
+			if i < seg and j < an:
+				var k: int = base + j * (seg + 1) + i
+				for z: int in [k, k + seg + 2, k + 1, k, k + seg + 1, k + seg + 2]: s[4].append(z)
+	retire()
+func anneau(c: Vector3, R: float, r: float, coul: Color, mat := "uni", b := Basis.IDENTITY, seg := 24, sr := 8, arc := TAU) -> void:
+	pousse(Transform3D(b, c)); var s := _s(mat); var base: int = s[0].size(); var bn := T.basis.orthonormalized()
+	for i in seg + 1:
+		var a := arc * i / seg; var e := Vector3(cos(a), 0, sin(a))
+		for j in sr + 1:
+			var f := TAU * j / sr; var n := e * cos(f) + Vector3.UP * sin(f)
+			s[0].append(T * (e * R + n * r)); s[1].append(bn * n); s[2].append(coul); s[3].append(Vector2(a * R, f * r))
+			if i < seg and j < sr:
+				var k: int = base + i * (sr + 1) + j
+				for z: int in [k, k + sr + 2, k + 1, k, k + sr + 1, k + sr + 2]: s[4].append(z)
+	retire()
+func disque(c: Vector3, r: float, coul: Color, mat := "uni", b := Basis.IDENTITY, seg := 28, r0 := 0.0) -> void:
+	tour([Vector2(r, 0), Vector2(r0, 0)], c, coul, mat, seg, b, 1.0, true)
+## Contour plat (dans le plan XY) extrudé en Z
+func plaque(pts: PackedVector2Array, ep: float, c: Vector3, coul: Color, mat := "uni", b := Basis.IDENTITY, cote := Color(0, 0, 0, 0)) -> void:
+	if Geometry2D.is_polygon_clockwise(pts): pts = pts.duplicate(); pts.reverse()
+	pousse(Transform3D(b, c)); var ix := Geometry2D.triangulate_polygon(pts); var e := ep * .5; var cc := coul if cote.a == 0 else cote
+	for i in range(0, ix.size(), 3):
+		var p: Array[Vector2] = [pts[ix[i]], pts[ix[i + 1]], pts[ix[i + 2]]]
+		if (p[1] - p[0]).cross(p[2] - p[0]) > 0: p.reverse()
+		tri(Vector3(p[0].x, p[0].y, e), Vector3(p[1].x, p[1].y, e), Vector3(p[2].x, p[2].y, e), coul, mat)
+		tri(Vector3(p[2].x, p[2].y, -e), Vector3(p[1].x, p[1].y, -e), Vector3(p[0].x, p[0].y, -e), coul, mat)
+	for i in pts.size():
+		var a := pts[i]; var z := pts[(i + 1) % pts.size()]
+		quad(Vector3(z.x, z.y, e), Vector3(z.x, z.y, -e), Vector3(a.x, a.y, -e), Vector3(a.x, a.y, e), cc, mat)
+	retire()
+func maillage() -> ArrayMesh:
+	var m := ArrayMesh.new()
+	for k: String in S:
+		var s: Array = S[k]
+		if s[0].is_empty():
+			continue
+		var a := []; a.resize(Mesh.ARRAY_MAX); a[Mesh.ARRAY_VERTEX] = s[0]; a[Mesh.ARRAY_NORMAL] = s[1]; a[Mesh.ARRAY_COLOR] = s[2]; a[Mesh.ARRAY_TEX_UV] = s[3]; a[Mesh.ARRAY_INDEX] = s[4]
+		# tangentes pour le relief
+		if Mat.relief(k):
+			var tg := PackedFloat32Array(); var N: PackedVector3Array = s[1]; tg.resize(N.size() * 4)
+			for i in N.size():
+				var n := N[i]; var q := n.abs(); var t := Vector3.RIGHT
+				if q.x > q.y and q.x > q.z: t = Vector3.BACK
+				t = (t - n * n.dot(t)).normalized(); tg[i * 4] = t.x; tg[i * 4 + 1] = t.y; tg[i * 4 + 2] = t.z; tg[i * 4 + 3] = 1.0
+			a[Mesh.ARRAY_TANGENT] = tg
+		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a); m.surface_set_material(m.get_surface_count() - 1, Mat.de(k))
+	return m
+func noeud(ombre := true) -> MeshInstance3D:
+	var n := MeshInstance3D.new(); n.mesh = maillage()
+	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if ombre else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return n

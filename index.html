@@ -45,7 +45,7 @@ footer{margin-top:48px;color:var(--doux)}
 </header>
 <main>
 <section class="apps" id="apps" aria-label="Applications"></section>
-<noscript><p><a href="https://github.com/johnmooz/lille-ville-ouverte/raw/main/Lille_Ville_Ouverte_Quest.apk">Lille Ville Ouverte (APK)</a> et <a href="https://github.com/johnmooz/StandDeTirVR/releases/download/derniere-version/StandDeTirVR.apk">Stand de tir VR (APK)</a></p></noscript>
+<noscript><p><a href="Kermesse_VR_Quest.apk">Kermesse VR (APK)</a>, <a href="https://github.com/johnmooz/lille-ville-ouverte/raw/main/Lille_Ville_Ouverte_Quest.apk">Lille Ville Ouverte (APK)</a> et <a href="https://github.com/johnmooz/StandDeTirVR/releases/download/derniere-version/StandDeTirVR.apk">Stand de tir VR (APK)</a></p></noscript>
 
 <h2>Installer une application</h2>
 <ol>
@@ -69,6 +69,14 @@ footer{margin-top:48px;color:var(--doux)}
    Pour un fichier APK déposé dans ce dépôt, mets simplement son nom dans « apk ».
    Un APK du dépôt absent de cette liste s'affiche quand même, sans image. */
 const APPS = [
+  {
+    nom: "Kermesse VR",
+    texte: "19 mini-jeux dans 12 lieux : pétanque, Mölkky, palet breton, tir à l’arc, bowling, billard, sniper, arène, tirs au but, basket, flipper, ping-pong… Seul, contre l’ordinateur ou jusqu’à 6 avec un code.",
+    info: "Version 1.0, 55 Mo",
+    image: "kermesse.webp",
+    apk: "Kermesse_VR_Quest.apk",
+    astuce: "Pour jouer à plusieurs, chaque casque doit avoir internet. Aucun compte ni abonnement."
+  },
   {
     nom: "Lille Ville Ouverte",
     texte: "Balade-toi librement dans Lille en 3D, à pied, en voiture ou en hélicoptère. L’application contient tout le jeu et marche sans internet.",
