@@ -7,4 +7,4 @@ L'application contient le jeu et l'affiche dans une fenêtre du casque (WebView)
 
 La clé de signature n'est pas dans ce dépôt. Sans la même clé, il faut désinstaller l'ancienne version avant d'installer la nouvelle.
 
-`python3 web.py COPIE_ALLÉGÉE SORTIE` fabrique la version à jouer dans le navigateur (dossier `jeu/` du dépôt resourceWar).
+`python3 web.py COPIE_ALLÉGÉE SORTIE DÉPÔT_RESOURCEWAR` fabrique la version navigateur, installable et hors connexion (dossier `jeu/` du dépôt resourceWar). Il refait la liste des fichiers de `sw.js` : ne jamais modifier `jeu/` à la main.
