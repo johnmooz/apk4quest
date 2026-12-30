@@ -58,6 +58,7 @@ func maj(dt: float) -> void:
 		if j[i].ordi:
 			_bot(i, dt)
 func _frappe(dt: float) -> void:
+	if app.plat: return
 	var m: Main = app.main_forte()
 	var h := m.global_position
 	var pp := Vector3(h.x, maxf(h.y - .72, .07), h.z)
@@ -90,7 +91,7 @@ func _vol(dt: float) -> void:
 		if a_moi(gard()) and not sauve_b and p.z < -D + 1.3 and p.z > -D - .1:
 			var gg := gard(); var pts: Array = []
 			for s in 2: pts.append([gt[gg][s].global_position, .15 + RB])
-			var tt: Vector3 = app.cam.global_position if gg == moi else j[gg].av.tete.position; pts.append([tt, .14 + RB]); pts.append([tt - Vector3(0, .45, 0), .19 + RB]); pts.append([tt - Vector3(0, .95, 0), .14 + RB])
+			var tt: Vector3 = (app.cam.global_position if not app.plat else app.hist_pos + Vector3(0, 1.6, 0)) if gg == moi else j[gg].av.tete.position; pts.append([tt, .14 + RB]); pts.append([tt - Vector3(0, .45, 0), .19 + RB]); pts.append([tt - Vector3(0, .95, 0), .14 + RB])
 			for q: Array in pts:
 				if p.distance_to(q[0]) < q[1]:
 					sauve_b = true
@@ -168,3 +169,15 @@ func recu(de: int, ty: String, d: Variant) -> void:
 			if d is Array:
 				_verdict(bool(d[0]), str(d[1]))
 func parti(i: int) -> void: j[i].ordi = true; o["niv"] = 0
+# ---------- écran plat
+func plat() -> Dictionary: return {"m": "lance", "pitch": -.05, "fov": 46.0, "suit": .06}
+func main_plat(pl: Plat, dt: float) -> void:
+	if moi < 0: return
+	if moi == tireur:
+		pl.prof["abs"] = Vector3(.0, 1.55, 2.6); pl.prof["yaw"] = 0.0; pl.prof["repere"] = true
+		if ph != "attend": pl.jauge(dt); return
+		var ok := pl.jauge(dt); var c := pl.sur_plan(Plane(Vector3.BACK, -D)); c.y = maxf(c.y, .15); pl.cible = c; var a := pl.anim_l if pl.tir_d else 0.0; pied.global_transform = Transform3D(Forme.rot(-.5 * a, .12, 0), Vector3(.13, .10 + a * .22, .34 + a * .45)); pa = Vector3.INF
+		if ok: pied.global_transform.origin = p + Vector3(0, .02, .1); var f := pl.force(pl.charge); var v0 := tendu(p, c, 17.0, dec.gravite()); v0.y *= 1 + (f - 1) * 1.6; _tire(v0 * (1 + (f - 1) * .7), 0.0)
+	else:
+		pl.prof["abs"] = Vector3(0, 1.75, -D - 2.6); pl.prof["yaw"] = PI; pl.prof["repere"] = false; pl.jauge(dt); var c := pl.sur_plan(Plane(Vector3.BACK, -D + .45)); c = Vector3(clampf(c.x, -L / 2, L / 2), clampf(c.y, .15, H), c.z); app.hist_pos.x = clampf(c.x, -L / 2 + .3, L / 2 - .3)
+		for k in 2: pl.tient(app.mains[k], c + Vector3((.13 if k == 0 else -.13), 0, 0), Vector3(0, .8, .5), 0.0, Vector3.BACK)

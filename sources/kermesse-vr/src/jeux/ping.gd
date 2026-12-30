@@ -76,6 +76,7 @@ func _sert(dt: float) -> void:
 	var z := sg(serv)
 	if serv == moi:
 		var g: Main = app.main_faible()
+		if app.plat: p = raq[serv].global_transform * Vector3(0, 0, -.135) + Vector3(0, .02, -.05 * z); _raquette(serv); return
 		if v == Vector3.ZERO or tenue: p = g.global_transform * Vector3(0, .02, -.06) if tenue else Vector3(-.25 * z, 1.0 + sin(t * 2) * .02, .02 if serv == 0 else ZC * 2 - .02)
 		if g.prend() and not tenue: tenue = true; v = Vector3.ZERO
 		elif tenue and g.lache():
@@ -111,6 +112,7 @@ func _raquette(i: int) -> void:
 	var l: Array = hq[i]
 	if l.size() < 3 or i != moi:
 		return
+	if app.plat: _raq_plat(i); return
 	if ph == "jeu" and rebonds == 0 and ech > 0 and absf(p.z - ZC) < HL: return
 	var c: Vector3 = l[-1]; var a: Vector3 = l[-2]; var vr: Vector3 = (l[-1] - l[0]) / maxf((l.size() - 1) * get_process_delta_time(), .001); var q := Geometry3D.get_closest_point_to_segment(p, a, c)
 	if q.distance_to(p) < .115 and (v - vr).z * sg(i) > -.2 and (ph == "jeu" or v != Vector3.ZERO):
@@ -157,3 +159,15 @@ func parti(i: int) -> void:
 	o["niv"] = 0
 	if ph != "fin":
 		_service()
+# ---------- écran plat
+func plat() -> Dictionary: return {"m": "plan", "cam": Vector3(0, 1.50, .62), "pitch": -.27, "fov": 52.0, "suit": .05, "croix": false}
+func main_plat(pl: Plat, _dt: float) -> void:
+	var s := sg(moi); var fr := .06 if pl.tir_d else 0.0; var c := pl.sur_plan(Plane(Vector3.BACK, ZC + s * (HL + .13))); c = Vector3(clampf(c.x, -1.3, 1.3), clampf(c.y, .7, 1.7), c.z - s * fr); var zz := Vector3(clampf(c.x * .5, -.6, .6), -1, .0).normalized(); var x := Vector3(0, 0, -s); app.main_forte().global_transform = Transform3D(Basis(x, zz.cross(x), zz), c + zz * .135); app.main_forte().vise = app.main_forte().global_transform; app.main_faible().gant.visible = false
+func _raq_plat(i: int) -> void: # à l'écran, la raquette frappe seule quand elle est bien placée
+	var pl: Plat = app.plat; var c: Vector3 = raq[i].global_transform * Vector3(0, 0, -.135); var z := sg(i); var cote := base_x(); var dx := pl.vcur.x * cote
+	if ph == "service":
+		if pl.clicp: _envoie(i, Vector3(clampf(dx * .4 + randf_range(-.2, .2), -.6, .6), H + RB, ZC - z * .8), .60 * tf, 0, Vector3.ZERO)
+		return
+	if rebonds < 1 or (p.z - c.z) * z < -.10 or (p.z - c.z) * z > .45 or Vector2(p.x - c.x, p.y - c.y).length() > .21: return
+	var fo := 1.0 if pl.tir_d else 0.0; app.main_forte().vibre(.6, .05); _envoie(i, Vector3(clampf(p.x * .25 + dx * .55 + (p.x - c.x) * 1.6, -HW + .1, HW - .1), H + RB, ZC - z * (.75 + fo * .3)), (.60 - fo * .17) * tf, 0, Vector3(20 * fo, 0, 0))
+func base_x() -> float: return 1.0 if moi == 0 else -1.0

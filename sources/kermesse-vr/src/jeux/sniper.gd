@@ -20,7 +20,7 @@ func prepare() -> void:
 		for s: float in [-1.0, 1.0]:
 			f.bloc(Vector3(s * (9 + d * .03), .7, -d), Vector3(.9, 1.4, .12), Color(.85, .25, .2) if d % 100 == 0 else Color(.95, .92, .85), "bois")
 	visuel(f)
-	for k in 5: var l := Label3D.new(); l.text = "%d m" % ((k + 1) * 50); l.font = app.f_gras; l.font_size = 96; l.outline_size = 24; l.pixel_size = .012 + k * .006; l.position = Vector3(9 + (k + 1) * 1.5, 2.0 + k * .4, -(k + 1) * 50); l.outline_modulate = Color(.05, .15, .15); add_child(l)
+	for k in 5: var l := Label3D.new(); l.text = "%d m" % ((k + 1) * 50); l.font = app.f_gras; l.font_size = 96; l.outline_size = 24; l.pixel_size = .012 + k * .006; l.position = Vector3(9 + (k + 1) * 1.5, 2.0 + k * .4, -(k + 1) * 50); l.outline_modulate = Color(.05, .15, .15); add_child(l); l.add_to_group("reperes")
 	fus = MeshInstance3D.new(); fus.mesh = Armes.sniper(coul(maxi(moi, 0)), a); add_child(fus); fus.visible = moi >= 0
 	oeil = SubViewport.new(); oeil.size = Vector2i(512, 512); oeil.world_3d = get_viewport().world_3d; oeil.render_target_update_mode = SubViewport.UPDATE_DISABLED; oeil.msaa_3d = Viewport.MSAA_2X; add_child(oeil); cam2 = Camera3D.new(); cam2.near = 1.2; cam2.far = 600; oeil.add_child(cam2); cam2.make_current(); ret = Reticule.new(); ret.size = Vector2(512, 512); oeil.add_child(ret)
 	verre = MeshInstance3D.new(); verre.mesh = _rond(.034); var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.albedo_texture = oeil.get_texture(); m.albedo_color = Color(1, 1, 1); m.disable_fog = true; verre.material_override = m; fus.add_child(verre); verre.position = Vector3(0, .115, .0815); verre.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -61,12 +61,13 @@ func joue(dt: float) -> void:
 	var but := m.vise.basis
 	if prise and g.global_position.distance_to(m.global_position) > .12: var z := (m.global_position - g.global_position + Vector3(0, .0, 0)).normalized(); var x := m.vise.basis.y.cross(z).normalized(); but = Basis(x, z.cross(x), z)
 	var pres := cam_loin() < .30; var l := lerpf(28, 7 if prise else 11, clampf((zoom - 2) / 10, 0, 1)) if pres else 30.0; vis = vis.orthonormalized().slerp(but.orthonormalized(), 1 - exp(-dt * l)); var souf := (.0011 if prise else .0032) * Vector2(sin(t * 1.3), cos(t * 1.9)); var b := vis * Basis.from_euler(Vector3(souf.y + recul * .09, souf.x, 0)); fus.global_transform = Transform3D(b, m.global_position + b.z * recul * .06); m.gant.global_transform = Transform3D(b, fus.global_transform * Vector3(0, -.04, .03))
+	if app.plat: b = _plat_lunette(b)
 	if prise: g.gant.global_transform = Transform3D(b, fus.global_transform * Vector3(0, -.02, -.34))
 	for h: Main in app.mains:
 		if absf(h.stick.y) > .25:
 			zoom = clampf(zoom * (1 + h.stick.y * dt * 1.6), 2, zmax)
 	oeil.render_target_update_mode = SubViewport.UPDATE_ALWAYS if cam_loin() < .55 else SubViewport.UPDATE_DISABLED; (verre.material_override as StandardMaterial3D).albedo_color = Color(1, 1, 1) if cam_loin() < .55 else Color(.1, .14, .18)
-	cam2.global_transform = Transform3D(b, fus.global_transform * Vector3(0, .115, -.1)); cam2.fov = 38.0 / zoom
+	if not app.plat: cam2.global_transform = Transform3D(b, fus.global_transform * Vector3(0, .115, -.1)); cam2.fov = 38.0 / zoom
 	if t_rech > 0:
 		t_rech -= dt
 		if t_rech <= 0:
@@ -102,3 +103,20 @@ func fin_moi() -> void: oeil.render_target_update_mode = SubViewport.UPDATE_DISA
 func recu(de: int, ty: String, d: Variant) -> void:
 	if ty == "t": Son.ici("sniper", place(de) + Vector3(0, 1.4, -.5), .6)
 	super(de, ty, d)
+# ---------- écran plat
+func plat() -> Dictionary: return {"m": "vise", "pitch": 0.0, "fov": 50.0, "lim": .9, "zoom": 8.0, "lunette": true, "btn": [["zoom", "Zoom"], ["a", "Charger"]]}
+func _plat_lunette(_b: Basis) -> Basis:
+	var pl: Plat = app.plat; var c: Transform3D = app.cam.global_transform; zoom = clampf(zoom * (1 + pl.axe.y * .02), 2, zmax); pl.prof.zoom = 38.0 / zoom
+	if pl.zoom_b: pl.look += Vector2(sin(t * 1.3), cos(t * 1.9)) * .00005
+	var b := c.basis; cam2.global_transform = c; fus.global_transform = Transform3D(b * Forme.rot(recul * .09), c * Vector3(.15, -.19, -.30 + recul * .05)); fus.visible = not pl.zoom_b; get_tree().call_group("reperes", "set_visible", not pl.zoom_b); oeil.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	for m: Main in app.mains: m.gant.visible = not pl.zoom_b
+	app.main_forte().gant.global_transform = Transform3D(b, fus.global_transform * Vector3(0, -.04, .03)); app.main_faible().gant.global_transform = Transform3D(b, fus.global_transform * Vector3(0, -.02, -.34)); prise = false; return b
+func dessine(h: Control, k: float) -> void:
+	if not app.plat.zoom_b or app.ui_ouverte: return
+	var c := h.size / 2; var r := h.size.y * .46; var n2 := 72; var no := Color(.01, .02, .02)
+	for i in n2:
+		var a := Vector2.from_angle(TAU * i / n2); var b := Vector2.from_angle(TAU * (i + 1) / n2); h.draw_colored_polygon(PackedVector2Array([c + a * r, c + b * r, c + b * h.size.x, c + a * h.size.x]), no)
+	h.draw_arc(c, r, 0, TAU, 90, Color(.1, .2, .2), 8 * k, true)
+	for s: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]: h.draw_line(c + s * r, c + s * r * .35, no, 5 * k, true); h.draw_line(c + s * r * .35, c + s * 5 * k, no, 1.6 * k, true)
+	for i in 4: h.draw_line(c + Vector2(-9 * k, (i + 1) * r * .075), c + Vector2(9 * k, (i + 1) * r * .075), no, 1.6 * k, true)
+	h.draw_circle(c, 2.4 * k, Color(1, .2, .1)); h.tx(Vector2(0, h.size.y - 60 * k), "x %.1f" % zoom, 26, Color(1, .957, .871), null, HORIZONTAL_ALIGNMENT_CENTER, h.size.x)

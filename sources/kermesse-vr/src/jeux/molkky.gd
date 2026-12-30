@@ -71,3 +71,6 @@ func ia(i: int) -> Dictionary:
 		if (veut <= 12 and b.get_meta("num") == veut) or (veut > 12 and b.get_meta("num") == 12 and int(o.niv) == 2):
 			c = b.global_position
 	var p := place(i) + Vector3(.2, .8, -.4); var e: float = [.30, .16, .07][mini(int(o.niv), 2)]; c += Vector3(randfn(0, e), 0, randfn(0, e)); return {"pos": Transform3D(Forme.rot(0, 0, PI / 2), p), "v": bal(p, c, .35, dec.gravite()), "w": Vector3(-4, 0, 0)}
+# ---------- écran plat
+func plat() -> Dictionary: return {"m": "lance", "pitch": -.2, "fov": 50.0, "suit": .10}
+func haut_jet() -> float: return .22

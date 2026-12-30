@@ -28,6 +28,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--sable);outline-off
 .actions{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .bouton{background:var(--sable);color:var(--encre);font-weight:700;text-decoration:none;padding:12px 20px;border-radius:12px}
 .bouton:hover{background:#ffcb87}
+.bouton.second{background:none;border:1px solid var(--sable);color:var(--texte);padding:9px 15px;font-size:.95rem}
 .outils{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}
 .outils input,.outils select{font:inherit;color:var(--texte);background:var(--carte);border:1px solid var(--trait);border-radius:12px;padding:11px 14px;min-width:0}
 .outils input{flex:1 1 240px}
@@ -68,7 +69,7 @@ footer{margin-top:48px;color:var(--doux)}
 </div>
 <p class="info" id="compte" aria-live="polite"></p>
 <section class="apps jeux" id="jeux" aria-labelledby="titre-jeux"></section>
-<noscript><p><a href="Jeux_VR_Quest.apk">Jeux VR (APK)</a>, <a href="ResourceWar_Quest.apk">Resource War (APK)</a>, <a href="Kermesse_VR_Quest.apk">Kermesse VR (APK)</a>, <a href="https://github.com/johnmooz/lille-ville-ouverte/raw/main/Lille_Ville_Ouverte_Quest.apk">Lille Ville Ouverte (APK)</a> et <a href="https://github.com/johnmooz/StandDeTirVR/releases/download/derniere-version/StandDeTirVR.apk">Stand de tir VR (APK)</a></p></noscript>
+<noscript><p><a href="Jeux_VR_Quest.apk">Jeux VR (APK)</a>, <a href="ResourceWar_Quest.apk">Resource War (APK)</a>, <a href="Kermesse_VR_Quest.apk">Kermesse VR (APK)</a>, <a href="Kermesse_Windows.zip">Kermesse pour Windows (zip)</a>, <a href="Kermesse_Android.apk">Kermesse pour téléphone Android (APK)</a>, <a href="https://github.com/johnmooz/lille-ville-ouverte/raw/main/Lille_Ville_Ouverte_Quest.apk">Lille Ville Ouverte (APK)</a> et <a href="https://github.com/johnmooz/StandDeTirVR/releases/download/derniere-version/StandDeTirVR.apk">Stand de tir VR (APK)</a></p></noscript>
 
 <h2>Installer une application</h2>
 <ol>
@@ -115,11 +116,12 @@ const APPS = [
   },
   {
     nom: "Kermesse VR",
-    texte: "19 mini-jeux dans 12 lieux : pétanque, Mölkky, palet breton, tir à l’arc, bowling, billard, sniper, arène, tirs au but, basket, flipper, ping-pong… Seul, contre l’ordinateur ou jusqu’à 6 avec un code.",
-    info: "Version 1.1, 96 Mo, nouveaux graphismes",
+    texte: "45 mini-jeux dans 12 lieux : pétanque, bowling, billard, arène, flipper, fléchettes, luge, curling, catapulte, machine à pince, course de chevaux… Seul, contre l’ordinateur ou jusqu’à 6 avec un code. Existe aussi pour PC Windows et pour téléphone ou tablette Android.",
+    info: "Version 2.0, casque Quest, 98 Mo",
     image: "kermesse.webp",
     apk: "Kermesse_VR_Quest.apk",
-    astuce: "Pour jouer à plusieurs, chaque casque doit avoir internet. Aucun compte ni abonnement."
+    autres: [["Version Windows (zip, 104 Mo)", "Kermesse_Windows.zip"], ["Version téléphone Android (97 Mo)", "Kermesse_Android.apk"]],
+    astuce: "Casque, PC et téléphone peuvent jouer ensemble avec le même code. Il faut internet, mais aucun compte ni abonnement."
   },
   {
     nom: "Lille Ville Ouverte",
@@ -166,6 +168,7 @@ function carte(a, zone) {
   b.setAttribute("aria-label", (a.bouton ? "Télécharger le raccourci de " : "Télécharger l’APK de ") + a.nom);
   act.append(b);
   if (a.info) act.append(el("span", "info", a.info));
+  (a.autres || []).forEach(([nom, fichier]) => { const l = el("a", "bouton second", nom); l.href = fichier; act.append(l); });
   corps.append(act); c.append(corps); zone.append(c);
   return c;
 }
@@ -192,7 +195,7 @@ cherche.oninput = genre.onchange = filtrer; filtrer();
 fetch("https://api.github.com/repos/" + DEPOT + "/git/trees/main?recursive=1")
   .then(r => r.ok ? r.json() : { tree: [] })
   .then(d => {
-    const connus = new Set([...APPS, ...JEUX].map(a => a.apk));
+    const connus = new Set([...APPS, ...JEUX].flatMap(a => [a.apk, ...(a.autres || []).map(q => q[1])]));
     d.tree.filter(f => /\.apk$/i.test(f.path) && !connus.has(f.path)).forEach(f => carte({
       nom: f.path.split("/").pop().replace(/\.apk$/i, "").replace(/[_-]+/g, " "),
       info: (f.size / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " Mo",

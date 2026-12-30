@@ -27,3 +27,6 @@ func ia(i: int) -> Dictionary:
 func apprend(i: int, b: RigidBody3D) -> void:
 	if valide(b):
 		corr[i] = clampf(corr.get(i, .12) + clampf((b.global_position - cible_p()).dot((cible_p() - place(i)).normalized()), -.4, .4) * .5, -.1, .6)
+# ---------- écran plat
+func plat() -> Dictionary: return {"m": "lance", "pitch": -.2, "fov": 48.0, "suit": .10}
+func haut_jet() -> float: return .6

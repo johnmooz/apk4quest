@@ -3,6 +3,7 @@ class_name Mat
 static var cache := {}
 static var tex := {}
 # nom : [texture, répétition par mètre, rugosité, métal, relief]
+const RIM := {"laque": .30, "plastique": .35, "tissu": .45, "maille": .5, "peau": .45, "caoutchouc": .3, "vernis": .2, "uni": .25, "cheveux": .4}
 const D := {
 	"uni": ["", 1.0, .62, 0.0, 0.0], "mat": ["", 1.0, .95, 0.0, 0.0], "laque": ["", 1.0, .18, 0.0, 0.0], "vitre": ["", 1.0, .04, .55, 0.0], "plastique": ["", 1.0, .35, 0.0, 0.0],
 	"chrome": ["", 1.0, .10, .92, 0.0], "acier": ["", 1.0, .32, .85, 0.0], "fonte": ["uni", 3.0, .5, .6, .7], "or": ["", 1.0, .24, .9, 0.0],
@@ -11,7 +12,7 @@ const D := {
 	"pierre": ["pierre", .5, .9, 0.0, 1.0], "moellon": ["moellon", .4, .9, 0.0, 1.0], "gres": ["gres", .35, .92, 0.0, 1.0], "pave": ["pave", .42, .7, 0.0, 1.0], "tuile": ["tuile", .4, .85, 0.0, 1.0], "ardoise": ["ardoise", .3, .6, 0.0, 1.0],
 	"brique": ["brique", .42, .9, 0.0, 1.0], "feutre": ["feutre", 3.0, 1.0, 0.0, .7], "lune": ["lune", .12, 1.0, 0.0, .7], "damier": ["damier", .5, .25, 0.0, .4],
 	"ecorce": ["ecorce", .8, .95, 0.0, 1.0], "palme": ["palme", .6, .95, 0.0, 1.0], "tissu": ["tissu", 3.0, .95, 0.0, .8], "crepi": ["uni", .45, .95, 0.0, 1.0], "caoutchouc": ["caoutchouc", 4.0, .8, 0.0, .8], "moquette": ["moquette", 1.0, 1.0, 0.0, 1.0], "lattes": ["lattes", .42, .26, 0.0, .25],
-	"peau": ["uni", 7.0, .52, 0.0, .12], "oeil": ["", 1.0, .06, 0.0, 0.0], "cheveux": ["", 1.0, .55, 0.0, 0.0], "maille": ["tissu", 5.0, .92, 0.0, .55], "cuir": ["", 1.0, .5, 0.0, 0.0],
+	"peau": ["", 1.0, .55, 0.0, 0.0], "oeil": ["", 1.0, .06, 0.0, 0.0], "cheveux": ["", 1.0, .55, 0.0, 0.0], "maille": ["tissu", 5.0, .92, 0.0, .55], "cuir": ["", 1.0, .5, 0.0, 0.0],
 	"b_foot": ["t_foot", 1.0, .38, 0.0, 1.0], "b_basket": ["t_basket", 1.0, .75, 0.0, 1.0], "b_marbre": ["t_marbre", 1.0, .06, 0.0, 0.0], "b_fruits": ["t_fruits", 1.0, .30, 0.0, 1.0], "b_panneau": ["t_panneau", 1.0, .9, 0.0, 0.0],
 	"b_plateau0": ["t_plateau0", 1.0, .12, 0.0, 0.0], "b_plateau1": ["t_plateau1", 1.0, .12, 0.0, 0.0], "b_plateau2": ["t_plateau2", 1.0, .12, 0.0, 0.0], "b_plateau3": ["t_plateau3", 1.0, .12, 0.0, 0.0]}
 # teinte de sommet qui redonne la couleur de la photo d'origine
@@ -40,6 +41,7 @@ static func de(k: String) -> Material:
 		m.albedo_texture = texture("grille"); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.uv1_scale = Vector3.ONE * .25
 	else:
 		var d: Array = D.get(k, D["uni"]); m.roughness = d[2]; m.metallic = d[3]; m.metallic_specular = .5 if d[2] < .6 else .25
+		if k in RIM: m.rim_enabled = true; m.rim = RIM[k]; m.rim_tint = .55
 		if d[0] != "":
 			m.albedo_texture = texture(d[0]); m.uv1_scale = Vector3.ONE * d[1]; m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 			if d[4] > 0: m.normal_enabled = true; m.normal_texture = texture(d[0] + "_n"); m.normal_scale = d[4]

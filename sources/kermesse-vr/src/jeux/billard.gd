@@ -110,6 +110,7 @@ func maj(dt: float) -> void:
 					bl[k].p = (bl[k].p as Vector2).lerp(cibl[k], 1 - exp(-dt * 14))
 	_pose(dt)
 func _vise(dt: float) -> void:
+	if app.plat: _vise_ecran(dt); return
 	var m: Main = app.main_forte(); var c: Vector2 = bl[_blanche()].p; var h := Vector2(m.global_position.x, m.global_position.z - ZC); var sx: float = app.mains[1].stick.x
 	if not verrou:
 		if absf(sx) > .25: var cp: Vector3 = app.pos_joueur(); var o2 := Vector3(c.x, 0, c.y + ZC); app.rig.global_transform = Transform3D(Basis.IDENTITY, o2) * Transform3D(Basis(Vector3.UP, sx * dt * 1.3), Vector3.ZERO) * Transform3D(Basis.IDENTITY, -o2) * app.rig.global_transform
@@ -308,3 +309,20 @@ func recu(_de: int, ty: String, d: Variant) -> void:
 					elif bl[k].on: bl[k].on = false; Son.ici("poche", w3(bl[k].p), 1)
 			if ty == "fin" and d is Dictionary: _juge(d)
 func parti(i: int) -> void: j[i].ordi = true
+# ---------- écran plat
+var dir0 := Vector2(0, -1); var tour_v := -1
+func plat() -> Dictionary: return {"m": "lance", "pitch": -.62, "fov": 48.0, "suit": .0, "repere": false, "libre": true}
+func main_plat(pl: Plat, dt: float) -> void:
+	if courant < 0: return
+	if tour_v != offs_t(): tour_v = offs_t(); dir0 = dirq if courant == moi else Vector2(0, -1)
+	if ph == "vise" and courant == moi and not pl.tir_d:
+		dir0 = dir0.rotated(pl.axe.x * dt * 1.4)
+		if pl.clic2: dir0 = dir0.slerp(dirq, 1 - exp(-dt * 5)) if dir0.dot(dirq) > -.95 else dirq
+	var c := Vector2.ZERO if ph != "vise" or courant != moi else (bl[_blanche()].p as Vector2) * .55; var d := dir0 if courant == moi else Vector2(0, -1); pl.prof["abs"] = w3(c - d * 1.35) + Vector3(0, 1.05, 0); pl.prof["yaw"] = atan2(-d.x, -d.y)
+func offs_t() -> int: return courant * 1000 + coups
+func _vise_ecran(dt: float) -> void:
+	var pl: Plat = app.plat; var c: Vector2 = bl[_blanche()].p; var q := pl.sur_plan(Plane(Vector3.UP, w3(c, R0b).y)); var h := Vector2(q.x, q.z - ZC) - c
+	if h.length() > .05 and not pl.tir_d: dirq = h.normalized()
+	var ok := pl.jauge(dt, .8); var a := pl.anim_l if pl.tir_d else 0.0
+	if ok: _tape(dirq, .35 + pow(pl.charge, 1.5) * 5.8); return
+	var tip := c - dirq * (R0b + .03 + a * .30); var bz := Vector3(-dirq.x, .10, -dirq.y).normalized(); var bx := Vector3.UP.cross(bz).normalized(); queue.global_transform = Transform3D(Basis(bx, bz.cross(bx), bz), w3(tip, R0b + .002)); _lignes(c)

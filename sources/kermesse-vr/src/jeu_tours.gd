@@ -5,6 +5,8 @@ var proj: RigidBody3D; var main_t: Main; var prise := Vector3.ZERO; var prise_b 
 func piece(b: RigidBody3D) -> RigidBody3D: b.freeze = true; b.set_meta("k", pieces.size()); pieces.append(b); cibles.append(b.global_transform); return b
 func pose(b: RigidBody3D, tr: Transform3D) -> void:
 	b.linear_velocity = Vector3.ZERO; b.angular_velocity = Vector3.ZERO; b.global_transform = tr; PhysicsServer3D.body_set_state(b.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, tr); cibles[b.get_meta("k")] = tr
+func peut() -> bool: return courant == moi and ph in ["prend", "tient"] and lance and not fini
+func par_dessous() -> bool: return true
 ## à définir par chaque jeu
 func projectile(_i: int) -> RigidBody3D: return null
 func presente(i: int) -> Transform3D: return Transform3D(Basis.IDENTITY, place(i) + Vector3(.32, .95, -.38))

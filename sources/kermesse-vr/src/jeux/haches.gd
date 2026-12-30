@@ -91,3 +91,8 @@ func _vole(q: Dictionary) -> void: var n2 := MeshInstance3D.new(); n2.mesh = ms[
 func recu(de: int, ty: String, x: Variant) -> void:
 	if ty == "h" and x is Array and x.size() == 4 and x[0] is Vector3 and x[1] is Quaternion and x[2] is Vector3 and x[3] is float: _vole({"i": de, "p": x[0], "b": Basis(x[1].normalized()), "v": x[2], "ax": Vector3.LEFT, "w": x[3], "t": 0.0, "m": false, "arme": perso(de, "arme")})
 	super(de, ty, x)
+# ---------- écran plat
+func plat() -> Dictionary: return {"m": "lance", "pitch": -.02, "fov": 50.0, "suit": .10}
+func vise_point(pl: Plat) -> Vector3: return pl.sur_plan(Plane(Vector3.BACK, cib[moi].global_position.z + .05))
+func jet(p: Vector3, c: Vector3, f: float) -> Vector3: return tendu(p, c, 7.0, dec.gravite()) * (1 + (f - 1) * .7)
+func jet_w() -> Vector3: return Vector3(-14, 0, 0)

@@ -1,8 +1,9 @@
 extends Node
 ## Nom, réglages, choix par jeu et records gardés dans le casque
 const F := "user://kermesse.json"
-var d := {"nom": "", "coul": 0, "chap": 0, "mus": .6, "sfx": .8, "force": 1, "assis": false, "ombres": true, "gaucher": false, "opts": {}, "rec": {}, "decor": {}}
+var d := {"nom": "", "coul": 0, "chap": 0, "mus": .6, "sfx": .8, "force": 1, "assis": false, "ombres": true, "gaucher": false, "quali": 1, "ecran": true, "opts": {}, "rec": {}, "decor": {}}
 func _ready() -> void:
+	d.quali = 1 if OS.has_feature("mobile") else 2
 	if FileAccess.file_exists(F):
 		var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(F))
 		if j is Dictionary:

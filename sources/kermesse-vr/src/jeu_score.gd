@@ -5,6 +5,7 @@ func x_de(i: int) -> float: return (i - (n() - 1) * .5) * esp
 func place(i: int) -> Vector3: return Vector3(x_de(i), 0, .3)
 func _init_score() -> void:
 	for k in n(): sc.append(0); arr.append(false)
+func peut() -> bool: return cours and lance
 func montre() -> void:
 	var l := []
 	for k in n(): l.append([j[k].nom, str(sc[k])])

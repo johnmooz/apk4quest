@@ -147,3 +147,9 @@ func affiche() -> void:
 	tab.met("Bowling", l, "Manche %d sur %d" % [maxi(1, fr[maxi(courant, 0)].size()), nt], courant)
 func ia(_i: int) -> Dictionary:
 	var deb2 := range(10).filter(func(k: int) -> bool: return not deb[k]); var c := _pq(deb2[0]) if deb2.size() else Vector3(0, 0, ZQ); var e: float = [.20, .10, .045][mini(int(o.niv), 2)]; var x := (.06 if deb2.size() == 10 else 0.0) + c.x + randfn(0, e); return {"pos": Transform3D(Basis.IDENTITY, Vector3(0, .25, -.2)), "v": Vector3(x / 15.0 * 7.5, 0, -7.5), "w": Vector3(-30, 0, 0)}
+# ---------- écran plat
+func plat() -> Dictionary: return {"m": "lance", "cam": Vector3(0, 1.6, .7), "pitch": -.16, "fov": 42.0, "suit": .05}
+func bas_jet() -> float: return .30
+func fac() -> float: return gain() * 1.25
+func vise_point(pl: Plat) -> Vector3: var c := pl.sur_plan(Plane(Vector3.UP, .01)); return Vector3(clampf(c.x, -.6, .6), .01, ZQ)
+func jet(p: Vector3, c: Vector3, f: float) -> Vector3: var d := (c - p) * Vector3(1, 0, 1); var v := d.normalized() * 7.6 * (1 + (f - 1) * 2.2); return Vector3((v.x + (f - 1) * 1.1) / .75, 0, v.z)

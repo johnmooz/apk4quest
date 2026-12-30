@@ -73,3 +73,11 @@ func joue(dt: float) -> void:
 				var c: Vector3 = q.p + Vector3(0, -.01 + q.h * .15, 0)
 				if q.e in [1, 2] and q.h > .35 and Vector2(p.x - c.x, p.z - c.z).length() < .115 and p.y < c.y + .02 and pa.y > c.y - .08:
 					ok = true; q.e = 3; m.vibre(1, .07); Son.ici("bonk", c, 1.3); Son.ici("couic", c, .8, 1.3 if q.ty == 1 else 1.0); eclats(c + Vector3(0, .1, 0), Color(1, .9, .4), 8, 1.6, .02); var d: int = [1, 5, -3][q.ty]; marque(d, c + Vector3(0, .22, 0), "Aïe ! -3" if q.ty == 2 else ""); break
+# ---------- écran plat
+var coup_t := 9.0
+func plat() -> Dictionary: return {"m": "plan", "cam": Vector3(0, 1.62, .34), "pitch": -.62, "fov": 50.0, "suit": .04}
+func main_plat(pl: Plat, dt: float) -> void:
+	coup_t += dt
+	if pl.clicp: coup_t = 0
+	var c := pl.sur_plan(Plane(Vector3.UP, HT + .08)); var h := .26 if coup_t > .16 else lerpf(.26, .04, clampf(coup_t / .07, 0, 1)); pl.tient(app.main_forte(), c + Vector3(.05, h + .06, .30), Vector3(-.05 / .3, -.05 if coup_t > .16 else -.16, -1)); app.main_faible().global_position = Vector3(0, -3, 0)
+	if mar.size() == 2: mar[0 if app.main_faible().g else 1].visible = false; app.main_faible().gant.visible = false

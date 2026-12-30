@@ -42,3 +42,6 @@ func maj(dt: float) -> void:
 func recu(de: int, ty: String, d: Variant) -> void:
 	if ty == "t": Son.ici("pompe", place(de) + Vector3(0, 1.4, -.5), .6)
 	super(de, ty, d)
+# ---------- écran plat
+func plat() -> Dictionary: return {"m": "vise", "pitch": .15, "fov": 58.0, "lim": 1.4}
+func portee_vise() -> float: return 24.0

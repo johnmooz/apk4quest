@@ -36,11 +36,33 @@ func monte(nom: String, z: Rect2, cl := 0.0, ombres := true) -> void:
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC; env.tonemap_white = 3.0; env.tonemap_exposure = EXPO.get(nom, 1.0)
 	if not interieur and nom != "lune":
 		env.fog_enabled = true; env.fog_light_color = i.horizon; env.fog_density = .0014 if nom != "foire" else .004; env.fog_sky_affect = 0.0
+	_belle_image()
 	var we := WorldEnvironment.new(); we.environment = env; add_child(we)
 	soleil = DirectionalLight3D.new(); soleil.light_color = i.soleil; soleil.light_energy = i.e; soleil.rotation = Vector3(-deg_to_rad(i.el), PI - deg_to_rad(i.get("az", -144.0)), 0); soleil.light_angular_distance = .5
 	soleil.shadow_enabled = ombres; soleil.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; soleil.directional_shadow_max_distance = 26; soleil.shadow_bias = .04; soleil.shadow_normal_bias = 1.2; soleil.shadow_opacity = .92; add_child(soleil)
+	_belle_ombre()
 	f = Forme.new(); _sol(); call("_" + nom)
-	var n := f.noeud(); add_child(n); f = null
+	var n := f.noeud()
+	add_child(n)
+	f = null
+	if riche():
+		regle_image()
+## Écran plat : couleurs vives, halo doux, contacts ombrés. Le casque garde l'image simple, pour rester fluide.
+static func riche() -> bool: return Engine.get_main_loop().root.use_xr == false and not OS.has_feature("quest")
+static func rd() -> bool: return RenderingServer.get_current_rendering_method() == "forward_plus"
+func _belle_image() -> void:
+	if not riche(): return
+	env.adjustment_enabled = true; env.adjustment_saturation = 1.10; env.adjustment_contrast = 1.05; env.adjustment_brightness = 1.02
+	env.glow_enabled = rd(); env.glow_intensity = .55; env.glow_strength = .95; env.glow_bloom = .02; env.glow_hdr_threshold = 1.0; env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT if not rd() else Environment.GLOW_BLEND_MODE_SCREEN
+	if rd():
+		env.ssao_enabled = true; env.ssao_radius = .7; env.ssao_intensity = 2.2; env.ssao_power = 1.4; env.ssao_light_affect = .15; env.ssil_enabled = true; env.ssil_intensity = .7; env.ssil_radius = 3.0; env.ambient_light_energy *= 1.35
+func regle_image() -> void: ## selon le réglage « Image »
+	if not rd() or not env: return
+	var q := int(Sauve.d.quali); env.ssao_enabled = q > 0; env.ssil_enabled = q > 1; env.glow_enabled = q > 0; soleil.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if q > 1 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+func _belle_ombre() -> void:
+	if not riche(): return
+	if rd(): soleil.light_energy *= 2.15; soleil.shadow_blur = 1.4; soleil.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS; soleil.directional_shadow_max_distance = 70; soleil.shadow_opacity = .95
+	elif not OS.has_feature("mobile"): soleil.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS; soleil.directional_shadow_max_distance = 45
 const EXPO := {"jardin": 1.0}
 
 func gravite() -> float: return i.get("g", 9.81)
@@ -643,4 +665,4 @@ func _neon() -> void:
 			for q in 3: f.cyl(Vector3(.05 + q * .09, .965, .42), .025, .025, .02, [ja, cy, rose][q], "lum", Basis.IDENTITY, 8)
 			f.retire()
 	lueur(Vector3((a.x + e.x) / 2 - 2, 3.8, e.y - 4), rose, 1.2, 12); lueur(Vector3((a.x + e.x) / 2 + 2, 3.8, a.y + 4), cy, 1.2, 12)
-	for k in 3: f.cyl(Vector3((a.x + e.x) / 2, H - .04, a.y + (k + .5) * piece.size.y / 3), .5, .5, .04, Color(.9, .88, 1), "lum", Basis.IDENTITY, 20)
+	for k in 3: f.disque(Vector3((a.x + e.x) / 2, H - .04, a.y + (k + .5) * piece.size.y / 3), .5, Color(.9, .88, 1), "lum", Forme.rot(PI), 24)

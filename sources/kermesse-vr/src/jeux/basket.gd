@@ -108,3 +108,8 @@ func recu(de: int, ty: String, d: Variant) -> void:
 func _maille(u: float, a: float) -> Vector3:
 	var rr := lerpf(RP, .13, pow(u, .7))
 	return Vector3(cos(a) * rr, -.42 * u, sin(a) * rr)
+# ---------- écran plat
+func plat() -> Dictionary: return {"m": "lance", "pitch": .06, "fov": 56.0, "suit": .08}
+func vise_point(pl: Plat) -> Vector3: var c: Vector3 = pan[moi].global_position; var q := pl.sur_plan(Plane(Vector3.BACK, c.z)); return c if q.distance_to(c) < .45 else q
+func haut_jet() -> float: return .85
+func fac() -> float: return gain() * .92 + .12

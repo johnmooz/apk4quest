@@ -42,3 +42,7 @@ func ia(i: int) -> Dictionary:
 func apprend(i: int, b: RigidBody3D) -> void: # l'ordinateur corrige sa longueur
 	var u := (cible_p() - place(i)).normalized(); var e := (b.global_position - cible_p()).dot(u); corr[i] = clampf(corr.get(i, clampf(5.0 / dec.i.am, 1.0, 4.5)) + clampf(e, -2, 2) * .6, 0, 5.5)
 func regle_lancer(v: Vector3, w: Vector3) -> Array: return [v, w.limit_length(25) * .6]
+# ---------- écran plat
+func plat() -> Dictionary: return {"m": "lance", "pitch": -.17, "fov": 48.0, "suit": .10}
+func haut_jet() -> float: return .75
+func jet_w() -> Vector3: return Vector3(12, 0, 0)

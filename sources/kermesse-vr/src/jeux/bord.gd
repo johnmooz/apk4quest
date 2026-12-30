@@ -42,3 +42,8 @@ func ia(i: int) -> Dictionary:
 func apprend(i: int, b: RigidBody3D) -> void: corr[i] = clampf(corr.get(i, .05) + (.08 if not valide(b) else -(dist(b) - .1) * .3), -.4, .5)
 
 func _libre(i: int) -> bool: return n() == 1 or (courant < 0 and i == 0) or range(n()).all(func(k: int) -> bool: return k == i or j[k].ordi)
+# ---------- écran plat
+func plat() -> Dictionary: return {"m": "lance", "cam": Vector3(0, 1.62, .25), "pitch": -.30, "fov": 46.0, "suit": .05}
+func vise_point(pl: Plat) -> Vector3: var c := pl.sur_plan(Plane(Vector3.UP, H)); return Vector3(clampf(c.x, -W / 2 + .05, W / 2 - .05), H + .004, clampf(c.z, zf, ZL - .2))
+func fac() -> float: return .95
+func jet(p: Vector3, c: Vector3, f: float) -> Vector3: var d := (c - Vector3(clampf(p.x, -W / 2 + .04, W / 2 - .04), 0, clampf(p.z, ZL, -.40))) * Vector3(1, 0, 1); return d.normalized() * sqrt(2 * mu * dec.gravite() * d.length()) * f

@@ -128,3 +128,6 @@ func recu(_de: int, ty: String, d: Variant) -> void:
 			q.p = pr
 	if ty == "but" and d is int: _but(clampi(d, 0, 1))
 func parti(i: int) -> void: j[i].ordi = true; o["niv"] = 0
+# ---------- écran plat
+func plat() -> Dictionary: return {"m": "plan", "cam": Vector3(0, 1.78, .30), "pitch": -.66, "fov": 50.0, "suit": .0, "repere": false}
+func main_plat(pl: Plat, _dt: float) -> void: pl.tient(app.main_forte(), pl.sur_plan(Plane(Vector3.UP, H + .02)), app.cam.global_basis.z * Vector3(-1, 0, -1)); pl.tient(app.main_faible(), app.cam.global_transform * Vector3(-.6, -1.2, -.3), Vector3.FORWARD)

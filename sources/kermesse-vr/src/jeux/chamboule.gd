@@ -68,3 +68,7 @@ func joue(dt: float) -> void:
 		fin_t += dt
 		if fin_t > 2.6:
 			fin_moi()
+# ---------- écran plat
+func plat() -> Dictionary: return {"m": "lance", "pitch": -.08, "fov": 52.0, "suit": .10}
+func fac() -> float: return gain() * 1.25
+func jet(p: Vector3, c: Vector3, f: float) -> Vector3: return tendu(p, c, 10.5, dec.gravite()) * f

@@ -33,12 +33,20 @@ func joue(dt: float) -> void:
 	if proch < 0 and reste > 1.5: proch = [1.7, 1.25, .8][o.vit] * randf_range(.7, 1.2); _lance()
 	var touches := 0; var pt := Vector3.ZERO
 	for k in lames.size():
-		var m: Main = app.mains[k]; lames[k].global_transform = m.global_transform; var a := m.global_transform * Vector3(0, 0, -.1); var b := m.global_transform * Vector3(0, .05, -LL); var av: Array = tr_av.get(k, [a, b]); tr_av[k] = [a, b]; var vit: float = (b - av[1]).length() / maxf(dt, .001)
+		var m: Main = app.mains[k]
+		lames[k].global_transform = m.global_transform
+		var a := m.global_transform * Vector3(0, 0, -.1)
+		var b := m.global_transform * Vector3(0, .05, -LL)
+		if app.plat:
+			a = app.cam.global_position
+			b = a + pointe * 2.6
+		var av: Array = tr_av.get(k, [a, b]); tr_av[k] = [a, b]; var vit: float = (b - av[1]).length() / maxf(dt, .001)
+		if app.plat and (not app.plat.tir_d or app.mains[k] != app.main_forte()): continue
 		if vit < 1.4 or gel > 0: continue
 		for q: Dictionary in fr.duplicate():
 			var p: Vector3 = q.n.position; var ok := false
-			for s in 4:
-				var u := s / 3.0
+			for s in (4 if not app.plat else 10):
+				var u := s / (3.0 if not app.plat else 9.0)
 				if Geometry3D.get_closest_point_to_segment(p, av[0].lerp(a, u), av[1].lerp(b, u)).distance_to(p) < q.r + .012:
 					ok = true
 					break
@@ -75,3 +83,15 @@ func maj(dt: float) -> void:
 		for q: Dictionary in fr:
 			q.n.queue_free()
 	if not cours: fr.clear()
+# ---------- écran plat
+var pointe := Vector3.FORWARD; var sil: Array = []
+func plat() -> Dictionary: return {"m": "plan", "cam": Vector3(0, 1.45, .75), "pitch": -.06, "fov": 52.0, "suit": .03, "croix": false}
+func main_plat(pl: Plat, dt: float) -> void:
+	var r := pl.rayon(); pointe = r[1]; var c: Transform3D = app.cam.global_transform; var o0 := c * Vector3(.10, -.42, -.28); pl.tient(app.main_forte(), o0, c.origin + pointe * 1.15 - o0); app.main_faible().gant.visible = false
+	if lames.size() == 2: lames[0 if app.main_faible().g else 1].visible = false
+	sil.append([pl.cur, pl.t, pl.tir_d])
+	while sil.size() and pl.t - sil[0][1] > .16: sil.pop_front()
+func dessine(h: Control, k: float) -> void:
+	for i in range(1, sil.size()):
+		if sil[i][2] and sil[i - 1][2]: var u := float(i) / sil.size(); h.draw_line(sil[i - 1][0], sil[i][0], Color(coul(moi).lightened(.35), u * .8), 16 * k * u, true); h.draw_line(sil[i - 1][0], sil[i][0], Color(1, 1, 1, u), 7 * k * u, true)
+	if sil.size() and not app.ui_ouverte: h.draw_circle(sil[-1][0], 7 * k, Color(1, 1, 1, .9))

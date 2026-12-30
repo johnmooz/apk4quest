@@ -111,3 +111,11 @@ func _pointe(q: Dictionary, pt: Vector3) -> void: var z := -(q.v as Vector3).nor
 func recu(de: int, ty: String, d: Variant) -> void:
 	if ty == "fl" and d is Array and d.size() == 3 and d[0] is Vector3 and d[1] is Vector3 and d[2] is Vector3: lache_fleche(d[0], d[1], false, d[2])
 	super(de, ty, d)
+# ---------- écran plat
+func plat() -> Dictionary: return {"m": "vise", "pitch": 0.0, "fov": 48.0, "feu": "Tirer", "lim": 1.0}
+func main_plat(pl: Plat, dt: float) -> void:
+	var g: Main = app.main_faible(); var d: Main = app.main_forte(); var c: Transform3D = app.cam.global_transform; var r := Vector3(.10, -.10, -.66)
+	pl.t_ch = pl.t_ch + dt * 1.1 if pl.tir_d and cours else 0.0; var te := minf(pl.t_ch, 1.0) * .62; pl.tient(g, c * r, -c.basis.z, -.12)
+	if pl.clicr: te = ten
+	pl.tient(d, c * (r + Vector3(0, 0, .19 + te)), -c.basis.z); d.gach = 1.0 if pl.tir_d else 0.0
+	if pl.tir_d and tire: pl.trace(c * r, -c.basis.z * (9 + ten * 46), dec.gravite(), -1, .30)

@@ -116,7 +116,7 @@ func maj(dt: float) -> void:
 	for k in 3:
 		arm[k].visible = k == arme and moi >= 0 and t_mort <= 0
 	arm[arme].global_transform = Transform3D(b, mf.global_position + b.z * recul * .025); mf.gant.global_transform = Transform3D(b, mf.global_position + b * Vector3(0, -.035, .035)); hud.global_transform = Transform3D(b * Forme.rot(-.5), mf.global_position + b * Vector3(-.06, .10, .05)); hud.text = "%d vie\n%s" % [ceili(vie), "Recharge…" if t_rech > 0 else "%d / %d" % [mun[arme], CH[arme]]]; hud.modulate = Color(.6, 1, .75) if vie > 60 else Color(1, .85, .35) if vie > 30 else Color(1, .4, .35)
-	tab.global_transform = Transform3D(g.vise.basis * Forme.rot(-1.0) * Basis.from_scale(Vector3.ONE * .22), g.global_position + g.vise.basis * Vector3(0, .12, -.04)); tab.visible = moi >= 0
+	tab.global_transform = Transform3D(g.vise.basis * Forme.rot(-1.0) * Basis.from_scale(Vector3.ONE * .22), g.global_position + g.vise.basis * Vector3(0, .12, -.04)); tab.visible = moi >= 0 and not app.plat; hud.visible = not app.plat
 	if not app.occupe and app.t_ann >= 0 and (ind > 0 or app.voile.visible) and lance: app.voile.visible = ind > .01; app.voile.material_override.albedo_color = Color(.75, .08, .05, ind * .45)
 	if not lance or fini: return
 	for q: Dictionary in soins:
@@ -284,3 +284,12 @@ func parti(i: int) -> void:
 		j[i].av.queue_free()
 		j[i].av = Avatar.new(j[i])
 		add_child(j[i].av)
+# ---------- écran plat
+func plat() -> Dictionary: return {"m": "vise", "marche": true, "pitch": 0.0, "fov": 66.0, "btn": [["a", "Charger"], ["b", "Arme"]]}
+func portee_vise() -> float: return clampf(_mur(app.cam.global_position, -app.cam.global_basis.z, 40), 3.0, 40.0)
+func dessine(h: Control, k: float) -> void:
+	if not lance or moi < 0: return
+	var x := 230.0 * k if app.plat.tactile else 0.0; var y := h.size.y - 84 * k; h.pave(Rect2(x + 20 * k, y, 300 * k, 60 * k), Color(.055, .231, .227, .86)); h.pave(Rect2(x + 70 * k, y + 18 * k, 236 * k, 24 * k), Color(0, 0, 0, .4), 12)
+	if vie > 1: h.pave(Rect2(x + 70 * k, y + 18 * k, maxf(236 * k * vie / 100, 20 * k), 24 * k), Color(.35, .86, .42) if vie > 50 else Color(.99, .76, .22) if vie > 25 else Color(1, .33, .2), 12)
+	h.draw_rect(Rect2(x + 38 * k, y + 25 * k, 22 * k, 9 * k), Color(1, .4, .35)); h.draw_rect(Rect2(x + 44.5 * k, y + 18.5 * k, 9 * k, 22 * k), Color(1, .4, .35)); var s := "Recharge…" if t_rech > 0 else "%s   %d sur %d" % [NOMA[arme], mun[arme], CH[arme]]
+	h.pave(Rect2(x + 330 * k, y, 330 * k, 60 * k), Color(.055, .231, .227, .86)); h.tx(Vector2(x + 330 * k, y + 14 * k), s, 25, Color(1, .957, .871), null, HORIZONTAL_ALIGNMENT_CENTER, 330 * k)

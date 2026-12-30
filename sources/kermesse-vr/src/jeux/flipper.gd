@@ -1,7 +1,7 @@
 extends JeuScore
 ## Plateau 2D (x en travers, y vers le fond) calculé à part, puis posé sur la table inclinée
 const LX := .27; const LY := 1.02; const RB := .0135; const HB := .86; const PENTE := .115
-var plat := Node3D.new(); var segs: Array = []; var bil: Array = []; var nb := 3; var restant := 3; var bump: Array = []; var cib: Array = []; var bat: Array = []; var g := 1.25; var mult := 1; var charge := 0.0; var tilt := 0; var t_sauve := 0.0; var couloirs: Array = []; var trou := Vector2(-.13, .80); var t_trou := 0.0; var pist: MeshInstance3D; var af: Label3D; var fin_t := 0.0; var pal: Array = []; var spin_a := 0.0; var spin_v := 0.0; var spn: MeshInstance3D; var fr := .0
+var plato := Node3D.new(); var segs: Array = []; var bil: Array = []; var nb := 3; var restant := 3; var bump: Array = []; var cib: Array = []; var bat: Array = []; var g := 1.25; var mult := 1; var charge := 0.0; var tilt := 0; var t_sauve := 0.0; var couloirs: Array = []; var trou := Vector2(-.13, .80); var t_trou := 0.0; var pist: MeshInstance3D; var af: Label3D; var fin_t := 0.0; var pal: Array = []; var spin_a := 0.0; var spin_v := 0.0; var spn: MeshInstance3D; var fr := .0
 func zone() -> Rect2: esp = 1.25; var w := maxf(4.0, n() * esp + 1.2); return Rect2(-w / 2, -3.4, w, 5.2)
 func place(i: int) -> Vector3: return Vector3(x_de(i), 0, .05)
 func pt(p: Vector2, h := 0.0) -> Vector3: return Vector3(p.x, h, -p.y)
@@ -32,7 +32,7 @@ func montre() -> void:
 	if af and moi >= 0 and sc.size():
 		af.text = "%d\nBILLE %d   x%d" % [sc[moi], mini(nb, nb - restant + 1), mult]
 func _machine(i: int) -> void:
-	var th: Array = [[Color(.75, .14, .16), Color(1, .82, .35), Color(.10, .42, .42), Color(1, .95, .85)], [Color(.10, .10, .32), Color(.40, .85, 1), Color(.55, .25, .75), Color(.95, .95, 1)], [Color(.04, .32, .46), Color(.35, .95, .80), Color(.95, .55, .35), Color(.92, 1, 1)], [Color(.22, .07, .07), Color(1, .50, .12), Color(.80, .16, .10), Color(1, .90, .70)]][perso(i, "theme")]; var nd := plat if i == moi else Node3D.new(); add_child(nd); nd.position = Vector3(x_de(i), HB, -.22); nd.rotation.x = PENTE; var f := Forme.new(); var bois := (th[0] as Color).darkened(.35); var w := LX + .012
+	var th: Array = [[Color(.75, .14, .16), Color(1, .82, .35), Color(.10, .42, .42), Color(1, .95, .85)], [Color(.10, .10, .32), Color(.40, .85, 1), Color(.55, .25, .75), Color(.95, .95, 1)], [Color(.04, .32, .46), Color(.35, .95, .80), Color(.95, .55, .35), Color(.92, 1, 1)], [Color(.22, .07, .07), Color(1, .50, .12), Color(.80, .16, .10), Color(1, .90, .70)]][perso(i, "theme")]; var nd := plato if i == moi else Node3D.new(); add_child(nd); nd.position = Vector3(x_de(i), HB, -.22); nd.rotation.x = PENTE; var f := Forme.new(); var bois := (th[0] as Color).darkened(.35); var w := LX + .012
 	f.boite(Vector3(0, -.006, -LY / 2), Vector3(w * 2, .012, LY + .02), (th[0] as Color).darkened(.1), "plastique")
 	f.image(Vector3(-w, .0008, -LY), Vector3(w, .0008, -LY), Vector3(w, .0008, 0), Vector3(-w, .0008, 0), "b_plateau%d" % perso(i, "theme"))
 	for s: float in [-1.0, 1.0]: f.bloc(Vector3(s * (w + .012), .02, -LY / 2), Vector3(.026, .11, LY + .07), bois, "vernis", .006); f.bloc(Vector3(s * (w + .012), .078, -LY / 2), Vector3(.030, .006, LY + .07), Color(.85, .85, .88), "chrome", .002); f.bloc(Vector3(s * (w + .02), -.09, -LY / 2), Vector3(.02, .16, LY + .07), th[2], "laque", .004)
@@ -113,7 +113,7 @@ func _machine(i: int) -> void:
 		spn = sp
 	if i == moi: af = Label3D.new(); af.font = app.f_gras; af.font_size = 64; af.outline_size = 0; af.pixel_size = .00065; af.modulate = Color(1, .55, .12); af.position = Vector3(0, .19, -LY - .009); nd.add_child(af)
 func demarre() -> void: super(); _nouvelle()
-func _bille(p: Vector2, v: Vector2) -> void: var f := Forme.new(); f.sphere(Vector3.ZERO, RB, Color(.88, .89, .92), "chrome", 16); var m := f.noeud(); plat.add_child(m); bil.append({"p": p, "v": v, "n": m, "w": 0.0})
+func _bille(p: Vector2, v: Vector2) -> void: var f := Forme.new(); f.sphere(Vector3.ZERO, RB, Color(.88, .89, .92), "chrome", 16); var m := f.noeud(); plato.add_child(m); bil.append({"p": p, "v": v, "n": m, "w": 0.0})
 func _nouvelle() -> void:
 	if moi >= 0:
 		_bille(Vector2(LX - .018, .035), Vector2.ZERO)
@@ -132,13 +132,13 @@ func joue(dt: float) -> void:
 		q.a = move_toward(q.a, but, dt * (20 if but > 0 else 10))
 		q.v = (q.a - av) / maxf(dt, .001)
 		if m.gp:
-			Son.ici("flip", plat.global_position, .7)
+			Son.ici("flip", plato.global_position, .7)
 			m.vibre(.4, .03)
 		(q.n as Node3D).rotation.y = (-.5 + q.a) if q.s > 0 else (PI + .5 - q.a)
 		if m.pp and not app.ui_ouverte:
 			tilt += 1
 			m.vibre(1, .1)
-			Son.ici("bande", plat.global_position, 1)
+			Son.ici("bande", plato.global_position, 1)
 			for b: Dictionary in bil:
 				b.v += Vector2((1 if k == 0 else -1) * .22, .18)
 			if tilt == 3: dit("TILT !", "Tu as trop secoué", 1.5); Son.joue("erreur")
@@ -150,7 +150,7 @@ func joue(dt: float) -> void:
 	elif charge > 0:
 		if not att.is_empty():
 			att.v = Vector2(0, (1.15 + charge * 1.0) * sqrt(g / .95))
-			Son.ici("corde", plat.global_position, .8)
+			Son.ici("corde", plato.global_position, .8)
 			vib()
 		charge = 0
 	pist.position = pt(Vector2(LX - .018, -charge * .045))
@@ -164,7 +164,7 @@ func joue(dt: float) -> void:
 	spin_a += spin_v * dt
 	if int(a0 / PI) != int(spin_a / PI):
 		_pts(10)
-		Son.ici("bip", plat.global_position, .15)
+		Son.ici("bip", plato.global_position, .15)
 	spn.rotation.x = spin_a
 	if bil.is_empty():
 		fin_t += dt
@@ -181,7 +181,7 @@ func _perdue() -> void:
 func _pas(b: Dictionary, h: float, ix: int) -> void:
 	if b.w > 0:
 		b.w -= h; b.v = Vector2.ZERO; b.p = trou
-		if b.w <= 0: b.v = Vector2(.25, -.55); b["ex"] = .5; Son.ici("corde", plat.global_position, .7)
+		if b.w <= 0: b.v = Vector2(.25, -.55); b["ex"] = .5; Son.ici("corde", plato.global_position, .7)
 		return
 	b["ex"] = b.get("ex", 0.0) - h; b.v.y -= g * h; b.v *= 1 - .10 * h; b.p += b.v * h; var p: Vector2 = b.p
 	for q: Dictionary in segs:
@@ -194,9 +194,9 @@ func _pas(b: Dictionary, h: float, ix: int) -> void:
 				if q.k == "fronde" and vn < -.12:
 					b.v += nn * .95
 					_pts(10)
-					Son.ici("bumper", plat.to_global(pt(p)), .7, 1.2)
+					Son.ici("bumper", plato.to_global(pt(p)), .7, 1.2)
 					vib()
-				elif vn < -.5: Son.ici("flip", plat.to_global(pt(p)), clampf(-vn * .25, .05, .4), 1.4)
+				elif vn < -.5: Son.ici("flip", plato.to_global(pt(p)), clampf(-vn * .25, .05, .4), 1.4)
 	for q: Dictionary in bump:
 		var d: Vector2 = p - q.p
 		if d.length() < q.r + RB:
@@ -207,7 +207,7 @@ func _pas(b: Dictionary, h: float, ix: int) -> void:
 			b.v += nn * 1.05
 			q.t = 1.0
 			_pts(50)
-			Son.ici("bumper", plat.to_global(pt(p)), 1.1)
+			Son.ici("bumper", plato.to_global(pt(p)), 1.1)
 			vib()
 	for q: Dictionary in cib:
 		if not q.on: continue
@@ -216,7 +216,7 @@ func _pas(b: Dictionary, h: float, ix: int) -> void:
 			b.v.x = absf(b.v.x) * .5
 			q.on = false
 			_pts(100)
-			Son.ici("cible", plat.to_global(pt(p)), 1)
+			Son.ici("cible", plato.to_global(pt(p)), 1)
 			if cib.all(func(x: Dictionary) -> bool: return not x.on):
 				_pts(1000)
 				mult = mini(mult + 1, 6)
@@ -228,7 +228,7 @@ func _pas(b: Dictionary, h: float, ix: int) -> void:
 			q.on = true
 			q.n.scale = Vector3.ONE * 1.1
 			_pts(50)
-			Son.ici("cible", plat.to_global(pt(p)), .8, 1.3)
+			Son.ici("cible", plato.to_global(pt(p)), .8, 1.3)
 			if couloirs.all(func(x: Dictionary) -> bool: return x.on):
 				_pts(500)
 				mult = mini(mult + 1, 6)
@@ -242,7 +242,7 @@ func _pas(b: Dictionary, h: float, ix: int) -> void:
 		b.w = 1.0
 		b.ex = 1.5
 		_pts(250)
-		Son.ici("poche", plat.to_global(pt(p)), 1)
+		Son.ici("poche", plato.to_global(pt(p)), 1)
 		if bil.size() < 2 and randf() < .5:
 			dit("Multibille !", "", 1.4)
 			Son.joue("gong", .6)
@@ -262,3 +262,16 @@ func _pas(b: Dictionary, h: float, ix: int) -> void:
 		if t_sauve > 0 and bil.is_empty(): dit("Bille sauvée", "", 1); _bille(Vector2(LX - .018, .035), Vector2.ZERO); t_sauve = 0
 
 func tri2(f: Forme, a: Vector3, b: Vector3, c: Vector3, k: Color, m: String) -> void: f.tri(a, b, c, k, m); f.tri(a, c, b, k, m)
+# ---------- écran plat
+func plat() -> Dictionary: return {"m": "plan", "cam": Vector3(0, 1.74, .22), "pitch": -.86, "fov": 44.0, "suit": 0.0, "croix": false, "btn": [["a", "Lancer"], ["b", "Secouer"]]}
+func main_plat(pl: Plat, _dt: float) -> void:
+	var gg := pl.touche_t(KEY_LEFT) or pl.touche_t(KEY_A) or pl.touche_t(KEY_SHIFT) or Input.is_joy_button_pressed(0, JOY_BUTTON_LEFT_SHOULDER) or Input.get_joy_axis(0, JOY_AXIS_TRIGGER_LEFT) > .4; var dd := pl.touche_t(KEY_RIGHT) or pl.touche_t(KEY_D) or Input.is_joy_button_pressed(0, JOY_BUTTON_RIGHT_SHOULDER) or Input.get_joy_axis(0, JOY_AXIS_TRIGGER_RIGHT) > .4
+	if pl.tactile:
+		for q: Vector2 in pl.hud_doigts():
+			if q.x < pl.taille.x * .5: gg = true
+			else: dd = true
+	else: gg = gg or pl.clic; dd = dd or pl.clic2
+	var c: Transform3D = app.cam.global_transform
+	for k in 2: var m: Main = app.mains[k]; pl.tient(m, plato.global_transform * Vector3((-1 if k == 0 else 1) * (LX + .10), .03, .10), -c.basis.z * Vector3(1, .3, 1)); m.gach = 1.0 if [gg, dd][k] else 0.0
+	app.mains[1].poig = 1.0 if pl.touche_t(KEY_E) or pl.bout.has("b") or Input.is_joy_button_pressed(0, JOY_BUTTON_Y) else 0.0
+	app.main_forte()._b(pl.touche_t(KEY_SPACE) or pl.touche_t(KEY_DOWN) or pl.touche_t(KEY_S) or pl.bout.has("a") or Input.is_joy_button_pressed(0, JOY_BUTTON_A), false, false); app.main_faible()._b(false, false, false)

@@ -5,7 +5,7 @@ var ui_ouverte := false; var main_ui := 1; var der_uv := Vector2(-1, -1); var ap
 var jeu: Jeu; var dec: Decor; var spec := {}
 var reseau := false; var salon: Array = []; var sel := {}; var vus := {}; var t_vie := 0.0; var t_hello := 0.0; var t_debut := 0.0; var t_pose := 0.0; var rot2 := 0; var perso_net := {}
 var voile: MeshInstance3D; var ann: Label3D; var ann2: Label3D; var t_ann := 0.0; var f_titre: Font; var f_gras: Font
-var xr: XRInterface; var occupe := false; var tourne_ok := true; var sim := false; var compte := 0.0; var hist_pos := Vector3.ZERO; var hist_yaw := 0.0; var tests: Node
+var xr: XRInterface; var occupe := false; var tourne_ok := true; var sim := false; var compte := 0.0; var hist_pos := Vector3.ZERO; var hist_yaw := 0.0; var tests: Node; var plat: Plat
 const LP := 2.2; const HP := 1.375
 
 func _ready() -> void:
@@ -19,7 +19,9 @@ func _ready() -> void:
 		xr.session_begun.connect(_debut_xr); xr.session_focussed.connect(func() -> void: AudioServer.set_bus_mute(0, false)); xr.session_visible.connect(func() -> void: AudioServer.set_bus_mute(0, true)); xr.pose_recentered.connect(func() -> void: _recentre())
 	elif not sim: sim = true
 	for m in mains: m.sim = sim and not (xr and xr.is_initialized())
-	_panneau(); _voile(); Son.volumes(Sauve.d.mus, Sauve.d.sfx); regle_gants(); regle()
+	_panneau()
+	if sim and (not "--sim" in OS.get_cmdline_user_args() or "--plat" in OS.get_cmdline_user_args()): plat = Plat.new(self); add_child(plat); pan.queue_free(); pan = MeshInstance3D.new(); laser.visible = false; pointe.visible = false
+	_voile(); Son.volumes(Sauve.d.mus, Sauve.d.sfx); regle_gants(); regle()
 	Net.recu.connect(_recu); Net.etat_change.connect(_etat_net)
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--serveur="): Net.serv = [[a.get_slice("=", 1), 18830, "ws://127.0.0.1:18831"]]
@@ -50,29 +52,48 @@ func fondu(a: float, d := .18) -> void:
 	voile.visible = true; var w := create_tween(); w.tween_property(voile.material_override, "albedo_color:a", a, d); await w.finished
 	if a == 0: voile.visible = false
 func regle() -> void:
+	if plat:
+		var q := int(Sauve.d.quali)
+		var vp := get_viewport()
+		vp.scaling_3d_scale = [.62, .85, 1.0][q] if OS.has_feature("mobile") else [.7, 1.0, 1.0][q]
+		vp.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][q]
+		if dec:
+			dec.regle_image()
+		if not OS.has_feature("mobile") and not "--sim" in OS.get_cmdline_user_args():
+			var plein := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+			if plein != bool(Sauve.d.ecran):
+				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if Sauve.d.ecran else DisplayServer.WINDOW_MODE_WINDOWED)
 	rig.position.y = .42 if Sauve.d.assis else 0.0
 	if dec: dec.soleil.shadow_enabled = Sauve.d.ombres and not dec.interieur or (dec.interieur and Sauve.d.ombres)
 	main_ui = 0 if Sauve.d.gaucher else 1
 func regle_gants() -> void:
 	for m in mains:
 		if m.gant: m.gant.queue_free()
-		m.gant = Main.fabrique_gant(Cat.coul(int(Sauve.d.coul)), m.g); m.add_child(m.gant); m.gant.top_level = true
+		m.gant = Main.fabrique_gant(Cat.coul(int(Sauve.d.coul)), m.g, plat != null); m.add_child(m.gant); m.gant.top_level = true
 func main_forte() -> Main: return mains[0 if Sauve.d.gaucher else 1]
 func main_faible() -> Main: return mains[1 if Sauve.d.gaucher else 0]
 func vibre(f := .4, d := .04) -> void: mains[main_ui].vibre(f, d)
-func pos_joueur() -> Vector3: var p := cam.global_position; return Vector3(p.x, 0, p.z)
+func pos_joueur() -> Vector3:
+	if plat: return Vector3(hist_pos.x, 0, hist_pos.z)
+	var p := cam.global_position; return Vector3(p.x, 0, p.z)
 func placer(p: Vector3, yaw := 0.0, doux := false) -> void:
 	if doux: voile.visible = true; voile.material_override.albedo_color.a = 1.0; fondu(0, .3)
-	hist_pos = p; hist_yaw = yaw; rig.rotation.y += yaw - _yaw(); var d := p - pos_joueur(); rig.position += Vector3(d.x, 0, d.z); rig.position.y = (.42 if Sauve.d.assis else 0.0) + p.y; rig.force_update_transform(); cam.force_update_transform()
-func _yaw() -> float: var z := cam.global_basis.z; return atan2(z.x, z.z)
+	hist_pos = p; hist_yaw = yaw
+	if plat: plat.replace(); return
+	rig.rotation.y += yaw - _yaw(); var d := p - pos_joueur(); rig.position += Vector3(d.x, 0, d.z); rig.position.y = (.42 if Sauve.d.assis else 0.0) + p.y; rig.force_update_transform(); cam.force_update_transform()
+func _yaw() -> float:
+	if plat: return hist_yaw + plat.look.x
+	var z := cam.global_basis.z; return atan2(z.x, z.z)
 func annonce(tx: String, sous := "", d := 2.0) -> void:
-	ann.text = tx; ann2.text = sous; ann2.width = 1100; ann2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; t_ann = d; ann.visible = true; ann2.visible = sous != ""; _place_ann(1); ann.scale = Vector3.ONE * .4; ann.modulate.a = 1; ann2.modulate.a = 1; var w := create_tween(); w.tween_property(ann, "scale", Vector3.ONE, .25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	ann.text = tx; ann2.text = sous; ann2.width = 1100; ann2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; t_ann = d; ann.visible = not plat; ann2.visible = sous != "" and not plat; _place_ann(1); ann.scale = Vector3.ONE * .4; ann.modulate.a = 1; ann2.modulate.a = 1; var w := create_tween(); w.tween_property(ann, "scale", Vector3.ONE, .25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 func _place_ann(u: float) -> void:
 	var f := -cam.global_basis.z; f.y = 0; f = f.normalized() if f.length() > .01 else Vector3.FORWARD; var p := cam.global_position + f * 2.7 + Vector3(0, .42, 0); ann.position = ann.position.lerp(p, u); ann2.position = ann.position - Vector3(0, .26, 0); var y := atan2(-f.x, -f.z); ann.rotation.y = lerp_angle(ann.rotation.y, y, u); ann2.rotation.y = ann.rotation.y
 # ------------------------------------------------ panneau
 func ouvre_ui() -> void:
+	if plat: ui_ouverte = true; ui.render_target_update_mode = SubViewport.UPDATE_ALWAYS; return
 	ui_ouverte = true; pan.visible = true; ui.render_target_update_mode = SubViewport.UPDATE_ALWAYS; var f := -cam.global_basis.z; f.y = 0; f = f.normalized() if f.length() > .01 else Vector3.FORWARD; pan.position = cam.global_position + f * 1.95 + Vector3(0, -.06, 0); pan.rotation = Vector3(0, atan2(-f.x, -f.z), 0); pan.scale = Vector3.ONE * .85; var w := create_tween(); w.tween_property(pan, "scale", Vector3.ONE, .18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-func ferme_ui() -> void: ui_ouverte = false; pan.visible = false; laser.visible = false; pointe.visible = false; ui.render_target_update_mode = SubViewport.UPDATE_DISABLED; get_tree().paused = false
+func ferme_ui() -> void:
+	ui_ouverte = false; pan.visible = false; laser.visible = false; pointe.visible = false; ui.render_target_update_mode = SubViewport.UPDATE_DISABLED; get_tree().paused = false
 func _maj_ui() -> void:
 	for k in 2:
 		if mains[k].gp and k != main_ui:
@@ -99,6 +120,7 @@ func _cadence(dt: float) -> void:
 		if cad_mal >= 2 and allege < 3: allege += 1; cad_mal = 0; dec.leger(allege)
 func _process(dt: float) -> void:
 	dt = minf(dt, .05)
+	if plat: plat.maj(dt)
 	for m in mains: m._maj(dt)
 	_cadence(dt)
 	if t_ann > 0:
@@ -109,26 +131,28 @@ func _process(dt: float) -> void:
 	if jeu and ui.page != "resultats":
 		var bt := mains[0].bp or mains[1].bp or mains[0].mp or mains[1].mp
 		if bt and not ui_ouverte:
-			ui.montre("pause")
-			ouvre_ui()
-			if not reseau:
-				get_tree().paused = true
+			demande_pause()
 		elif bt: ferme_ui()
 	if ui_ouverte:
-		_maj_ui()
+		if not plat: _maj_ui()
 		for m in mains: m.gp = false; m.pp = false; m.ap = false
 	if jeu and not get_tree().paused:
 		if not ui_ouverte or reseau: _marche(dt)
 		if compte > 0:
 			var a := ceili(compte); compte -= dt; var b := ceili(compte)
-			if b != a and b > 0: annonce(str(b), Cat.jeu(jeu.id).aide if b == 3 else ann2.text, 1.1); Son.joue("bip")
+			if b != a and b > 0: annonce(str(b), (Cat.jeu(jeu.id).aide if not plat else "") if b == 3 else ann2.text, 1.1); Son.joue("bip")
 			elif compte <= 0: annonce("C'est parti !", "", 1.0); Son.joue("bip2"); jeu.lance = true; jeu.demarre()
 		jeu.t += dt; jeu.maj(dt)
+func demande_pause() -> void:
+	ui.montre("pause"); ouvre_ui()
+	if not reseau: get_tree().paused = true
 func _marche(dt: float) -> void:
 	var g := mains[0].stick; var d := mains[1].stick; var p0 := pos_joueur()
 	if jeu.marche:
 		if g.length() > .15:
-			var y := _yaw(); var v := Basis(Vector3.UP, y) * Vector3(g.x, 0, -g.y) * (3.2 if jeu.id == "fps" else 2.0) * dt; var p := jeu.borne(p0 + v); rig.position += Vector3(p.x - p0.x, 0, p.z - p0.z)
+			var y := _yaw(); var v := Basis(Vector3.UP, y) * Vector3(g.x, 0, -g.y) * (3.2 if jeu.id == "fps" else 2.0) * dt; var p := jeu.borne(p0 + v)
+			if plat: hist_pos = Vector3(p.x, hist_pos.y, p.z); return
+			rig.position += Vector3(p.x - p0.x, 0, p.z - p0.z)
 		if absf(d.x) > .7 and tourne_ok: tourne_ok = false; var c := cam.global_position; rig.global_rotate(Vector3.UP, -signf(d.x) * PI / 6); rig.force_update_transform(); cam.force_update_transform(); var e := c - cam.global_position; rig.position += Vector3(e.x, 0, e.z)
 		elif absf(d.x) < .3: tourne_ok = true
 # ------------------------------------------------ parcours des menus
@@ -231,7 +255,7 @@ func lance_jeu(s: Dictionary) -> void:
 		if g.j[k].id == Net.id:
 			g.moi = k
 	dec = Decor.new(); g.dec = dec; dec.id = s.lieu; dec.i = Decor.L[s.lieu]; dec.interieur = dec.i.get("int", false); add_child(dec); dec.monte(s.lieu, g.zone(), g.couloir(), Sauve.d.ombres); PhysicsServer3D.area_set_param(get_viewport().world_3d.space, PhysicsServer3D.AREA_PARAM_GRAVITY, 9.81)
-	jeu = g; add_child(g); g.process_mode = Node.PROCESS_MODE_PAUSABLE; dec.process_mode = Node.PROCESS_MODE_PAUSABLE
+	jeu = g; g.plat_m = g.plat().get("m", "lance"); add_child(g); g.process_mode = Node.PROCESS_MODE_PAUSABLE; dec.process_mode = Node.PROCESS_MODE_PAUSABLE
 	for k in g.j.size():
 		if k == g.moi: continue
 		var a := Avatar.new(g.j[k]); add_child(a); g.j[k]["av"] = a
@@ -239,7 +263,7 @@ func lance_jeu(s: Dictionary) -> void:
 	for k in g.j.size():
 		if g.j[k].ordi:
 			_pose_repos(k)
-	placer(g.place(g.moi) if g.moi >= 0 else Vector3(g.zone().end.x + 1.5, 0, 0), g.angle(g.moi) if g.moi >= 0 else .6); Son.musique(s.lieu); Son.ambiance(dec.i.amb); await get_tree().process_frame; await get_tree().process_frame; occupe = false; compte = 3.001; annonce(Cat.jeu(s.jeu).nom, Cat.jeu(s.jeu).aide, 4); fondu(0, .4)
+	placer(g.place(g.moi) if g.moi >= 0 else Vector3(g.zone().end.x + 1.5, 0, 0), g.angle(g.moi) if g.moi >= 0 else .6); Son.musique(s.lieu); Son.ambiance(dec.i.amb); await get_tree().process_frame; await get_tree().process_frame; occupe = false; compte = 3.001; annonce(Cat.jeu(s.jeu).nom, Cat.jeu(s.jeu).aide if not plat else "", 4); fondu(0, .4)
 func _pose_repos(k: int) -> void: pose_bot(k, jeu.place(k), jeu.angle(k))
 func pose_bot(k: int, p: Vector3, yaw := 0.0, g := Vector3(-.24, 1.0, -.22), d := Vector3(.24, 1.0, -.22), h := 1.62) -> void:
 	if not jeu.j[k].has("av"): return
@@ -290,7 +314,7 @@ func _reseau(dt: float) -> void:
 		if dedans and t - vus.get("h", t) > 25: _coupe("La connexion avec l'hôte est perdue.")
 	if jeu and jeu.moi >= 0:
 		t_pose += dt
-		if t_pose > .083: t_pose = 0; Net.envoie("p", [cam.global_position, cam.global_basis.get_rotation_quaternion(), mains[0].global_position, mains[0].vise.basis.get_rotation_quaternion(), mains[1].global_position, mains[1].vise.basis.get_rotation_quaternion()])
+		if t_pose > .083: t_pose = 0; Net.envoie("p", [cam.global_position if not plat else hist_pos + Vector3(0, 1.62, 0), cam.global_basis.get_rotation_quaternion(), mains[0].global_position, mains[0].vise.basis.get_rotation_quaternion(), mains[1].global_position, mains[1].vise.basis.get_rotation_quaternion()])
 func _depart(id: int) -> void:
 	salon = salon.filter(func(q: Dictionary) -> bool: return q.id != id); Net.envoie("salon", salon); var k := _rang(id)
 	if k >= 0: annonce("%s est parti" % jeu.j[k].nom, "", 2); jeu.j[k].id = -99 - k; jeu.parti(k)

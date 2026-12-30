@@ -14,6 +14,8 @@ var hist: Array = []
 var gant: Node3D
 var sim := false
 var actif := false
+var jet := Vector3.INF # vitesse imposée (jeu à l'écran)
+var jet_w := Vector3.ZERO
 var tient := false # une chose est tenue : le gant se ferme
 func _maj(dt: float) -> void:
 	if not sim:
@@ -34,6 +36,7 @@ func lache() -> bool: return (gr and not pt) or (pr and not gt)
 func tenu() -> bool: return gt or pt
 ## Vitesse d'un point fixé à la main, par régression sur les derniers instants
 func elan(local := Vector3.ZERO, duree := .075) -> Vector3:
+	if jet != Vector3.INF: return jet
 	if hist.size() < 3: return Vector3.ZERO
 	var tf: float = hist[-1][0]; var n := 0; var st := 0.0; var sp := Vector3.ZERO; var stt := 0.0; var stp := Vector3.ZERO
 	for h: Array in hist:
@@ -43,6 +46,7 @@ func elan(local := Vector3.ZERO, duree := .075) -> Vector3:
 	var d := n * stt - st * st
 	return (stp * n - sp * st) / d if n > 2 and d > 1e-9 else Vector3.ZERO
 func rotation_elan() -> Vector3:
+	if jet != Vector3.INF: return jet_w
 	if hist.size() < 5: return Vector3.ZERO
 	var h0: Array = hist[-5]; var h1: Array = hist[-1]; var dt: float = h1[0] - h0[0]
 	if dt <= 0: return Vector3.ZERO
@@ -53,7 +57,7 @@ func rotation_elan() -> Vector3:
 	return q.get_axis() * an / dt if absf(an) > 1e-4 else Vector3.ZERO
 func vibre(force := .5, duree := .05) -> void:
 	if ctl and not sim: ctl.trigger_haptic_pulse("haptic", 0, force, duree, 0)
-static func fabrique_gant(c: Color, gauche: bool) -> Node3D:
+static func fabrique_gant(c: Color, gauche: bool, manche := false) -> Node3D:
 	var f := Forme.new(); var s := -1.0 if gauche else 1.0; var bl := Color(.97, .95, .91)
 	f.sphere(Vector3(0, 0, .015), .046, bl, "maille", 14, Vector3(.92, .62, 1.12))
 	for k in 4:
@@ -62,4 +66,5 @@ static func fabrique_gant(c: Color, gauche: bool) -> Node3D:
 	var t0 := Vector3(-.036 * s, .002, .012); var t1 := t0 + Vector3(-.016 * s, .008, -.026); var t2 := t1 + Vector3(-.001 * s, .003, -.022); f.baton(t0, t1, .0135, bl, "maille", 9, .012); f.sphere(t1, .0122, bl, "maille", 9); f.baton(t1, t2, .0118, bl, "maille", 9, .010); f.sphere(t2, .0102, bl, "maille", 9)
 	f.tour([Vector2(.034, 0), Vector2(.037, .012), Vector2(.038, .035), Vector2(.035, .038), Vector2(.031, .036), Vector2(.0, .02)], Vector3(0, 0, .055), [c, c, c, c.darkened(.2), Color(.1, .09, .09), Color(.05, .05, .05)], "maille", 16, Forme.rot(PI / 2)); f.anneau(Vector3(0, 0, .062), .038, .006, c.lightened(.3), "maille", Forme.rot(PI / 2), 18, 6)
 	for k in 3: f.baton(Vector3((-.018 + k * .018) * s, .029, -.004), Vector3((-.015 + k * .015) * s, .028, .024), .0022, Color(.3, .28, .26), "mat", 5)
+	if manche: f.tour([Vector2(0, .06), Vector2(.030, .06), Vector2(.034, .10), Vector2(.040, .22), Vector2(.050, .42), Vector2(.052, .6)], Vector3.ZERO, c.darkened(.08), "maille", 16, Forme.rot(PI / 2)); f.anneau(Vector3(0, 0, .105), .035, .006, c.lightened(.35), "maille", Forme.rot(PI / 2), 18, 6)
 	var n := Node3D.new(); n.add_child(f.noeud()); return n

@@ -2,6 +2,55 @@ class_name Cat
 ## Catalogue : couleurs, jeux, options (p = choix de chaque joueur, c = choix de couleur)
 const COUL := [["Rouge", Color(.86, .17, .14)], ["Orange", Color(.95, .48, .10)], ["Jaune", Color(.97, .78, .15)], ["Vert", Color(.20, .60, .27)], ["Turquoise", Color(.10, .62, .62)], ["Bleu", Color(.14, .36, .78)], ["Violet", Color(.45, .24, .68)], ["Rose", Color(.94, .42, .62)], ["Noir", Color(.12, .12, .14)], ["Blanc", Color(.95, .95, .93)], ["Argent", Color(.72, .74, .78)], ["Or", Color(.92, .72, .26)]]
 const NOMS := ["Marcel", "Ginette", "Lulu", "Fanny", "Bébert", "Zoé", "Gaston", "Nono", "Suzon", "Momo", "Paulette", "Riton", "Clara", "Tonio", "Jojo", "Mireille"]
+const AP := {
+	"petanque": ["Vise le sol, garde le clic appuyé et relâche dans la zone verte."],
+	"molkky": ["Vise une quille, garde le clic appuyé et relâche dans la zone verte."],
+	"palet": ["Vise la planche, garde le clic appuyé et relâche dans la zone verte."],
+	"arc": ["Bouge la souris pour viser. Garde le clic appuyé pour bander l'arc, relâche pour tirer.", "Glisse le doigt pour viser. Garde Tirer appuyé, puis relâche."],
+	"bord": ["Vise l'endroit où le palet doit s'arrêter, puis relâche dans la zone verte."],
+	"bowling": ["Vise les quilles, garde le clic appuyé et relâche dans la zone verte."],
+	"billard": ["Vise avec la souris, garde le clic appuyé pour la force. Q et D : tourner autour.", "Touche là où tu veux viser, garde appuyé pour la force et relâche."],
+	"sniper": ["Clic droit : lunette. Clic gauche : tirer. Z et S : zoom. R : recharger.", "Glisse pour viser. Zoom : lunette. Tir : tirer."],
+	"fps": ["ZQSD : avancer. Souris : viser. Clic : tirer. R : recharger. E ou molette : changer d'arme.", "À gauche : avancer. À droite : viser. Tir : tirer."],
+	"foot": ["Tireur : vise le but et relâche dans la zone verte. Gardien : suis le ballon avec la souris."],
+	"basket": ["Vise le panier, garde le clic appuyé et relâche dans la zone verte."],
+	"hockey": ["Ta raquette suit la souris. Frappe le palet."],
+	"flipper": ["Flèches gauche et droite : les batteurs. Garde Espace puis relâche : lancer la bille. E : secouer.", "Touche à gauche ou à droite : les batteurs. Garde Lancer appuyé puis relâche : la bille part."],
+	"chamboule": ["Vise les boîtes, garde le clic appuyé et relâche dans la zone verte."],
+	"haches": ["Vise le centre, garde le clic appuyé et relâche dans la zone verte."],
+	"fruits": ["Clic maintenu, passe la souris sur les fruits pour les trancher. Pas les bombes !"],
+	"taupes": ["Clique sur les taupes. Laisse le hérisson tranquille."],
+	"ping": ["Ta raquette suit la souris et frappe seule. Bouge vite pour placer la balle. Clic : servir et smasher.", "Ta raquette suit le doigt et frappe seule. Bouge vite pour placer la balle. Touche pour servir."],
+	"balltrap": ["Bouge la souris pour viser un peu devant le plateau. Clic : tirer.", "Glisse pour viser un peu devant le plateau. Tir : tirer."],
+	"flechettes": ["Vise la cible, garde le clic appuyé et relâche dans la zone verte."],
+	"anneaux": ["Vise un goulot, garde le clic appuyé et relâche dans la zone verte."],
+	"lancepierre": ["Bouge la souris pour viser. Garde le clic appuyé pour tendre, relâche pour tirer.", "Glisse pour viser. Garde Tirer appuyé, puis relâche."],
+	"ricochets": ["Vise l'eau, garde le clic appuyé et relâche dans la zone verte."],
+	"frisbee": ["Vise un cerceau, garde le clic appuyé et relâche dans la zone verte."],
+	"neige": ["Vise un bonhomme, garde le clic appuyé et relâche. Q et D : esquiver.", "Vise un bonhomme, garde le doigt posé et relâche. Gauche et Droite : esquiver."],
+	"catapulte": ["Vise le château, garde le clic appuyé et relâche dans la zone verte."],
+	"stand": ["Bouge la souris pour viser. Clic : tirer.", "Glisse pour viser. Tir : tirer."],
+	"skeeball": ["Vise un trou, garde le clic appuyé et relâche dans la zone verte."],
+	"course": ["Vise un trou, garde le clic appuyé et relâche dans la zone verte."],
+	"pieces": ["Choisis l'endroit avec la souris et clique pour lâcher une pièce."],
+	"pince": ["La pince suit la souris. Clique pour la faire descendre."],
+	"canards": ["Place le crochet au-dessus d'un anneau, puis clic maintenu pour le descendre."],
+	"marteau": ["Clique quand la barre est tout en haut."],
+	"bulles": ["Clic maintenu, passe la souris sur les bulles. Laisse les noires."],
+	"attrape": ["Le panier suit la souris. Laisse tomber les bombes."],
+	"rythme": ["Touches D, F, J et K, une par cercle. Appuie quand le cube arrive.", "Touche les cercles quand les cubes arrivent."],
+	"simon": ["Regarde la suite, puis clique dans le même ordre."],
+	"paires": ["Clique sur deux cartes pour les retourner."],
+	"puissance4": ["Clique au-dessus d'une colonne pour lâcher ton jeton."],
+	"tour": ["Clique, ou appuie sur Espace, quand le bloc est au-dessus de la tour.", "Touche l'écran quand le bloc est au-dessus de la tour."],
+	"labyrinthe": ["Éloigne la souris du centre pour incliner le plateau. Les flèches marchent aussi.", "Pose le doigt loin du centre pour incliner le plateau."],
+	"fil": ["Clique sur le départ vert, puis suis le fil avec la souris sans le toucher.", "Pose le doigt sur le départ vert, puis suis le fil sans le toucher."],
+	"baseball": ["Clique quand le cercle jaune se referme sur la balle."],
+	"curling": ["Vise l'arrivée, relâche dans la zone verte, puis secoue la souris pour balayer.", "Vise l'arrivée, relâche dans la zone verte, puis frotte l'écran pour balayer."],
+	"luge": ["Souris ou flèches : tourner. Ramasse les pièces, évite les obstacles.", "Gauche et Droite : tourner. Ramasse les pièces, évite les obstacles."],
+}
+const GENRES := [["Tous", []], ["Adresse", ["petanque", "molkky", "palet", "bord", "flechettes", "anneaux", "haches", "chamboule", "ricochets", "frisbee", "curling", "catapulte"]], ["Sport", ["bowling", "billard", "foot", "basket", "ping", "hockey", "baseball", "luge", "neige", "arc"]], ["Tir", ["sniper", "fps", "balltrap", "stand", "lancepierre", "arc"]], ["Fête foraine", ["flipper", "taupes", "skeeball", "course", "pieces", "pince", "canards", "marteau", "chamboule", "anneaux"]], ["Réflexes", ["fruits", "bulles", "attrape", "rythme", "tour", "fil", "labyrinthe", "taupes"]], ["Tête", ["simon", "paires", "puissance4", "labyrinthe", "billard"]]]
+const NEUFS := ["flechettes", "anneaux", "lancepierre", "ricochets", "frisbee", "neige", "catapulte", "stand", "skeeball", "course", "pieces", "pince", "canards", "marteau", "bulles", "attrape", "rythme", "simon", "paires", "puissance4", "tour", "labyrinthe", "fil", "baseball", "curling", "luge"]
 static func O(id: String, nom: String, val: Array, def := 0, p := false) -> Dictionary: return {"id": id, "nom": nom, "val": val, "def": def, "p": p, "c": false}
 static func C(id: String, nom: String, def := 0) -> Dictionary: return {"id": id, "nom": nom, "val": COUL.map(func(x: Array) -> String: return x[0]), "def": def, "p": true, "c": true}
 static var _j: Array = []
@@ -28,12 +77,39 @@ static func jeux() -> Array:
 			{"id": "taupes", "nom": "Tape-taupes", "max": 6, "bots": 0, "desc": "Tape les taupes dès qu'elles sortent. Laisse le hérisson tranquille.", "aide": "Un marteau dans chaque main. Taupe dorée : 5 points. Hérisson : tu perds 3 points.", "opts": [O("t", "Durée", ["45 s", "60 s", "90 s"], 1), O("vit", "Rythme", ["Calme", "Normal", "Fou"], 1), C("coul", "Couleur des marteaux", 0)]},
 			{"id": "ping", "nom": "Ping-pong", "max": 2, "bots": 1, "desc": "Un contre un, avec de vrais effets de raquette.", "aide": "La raquette suit ta main. Au service, serre la gâchette de l'autre main pour prendre la balle.", "opts": [O("pts", "Partie en", ["5 points", "7 points", "11 points"], 1), O("vit", "Vitesse", ["Lente", "Normale", "Rapide"], 0), O("niv", "Ordinateur", niv, 0), C("coul", "Couleur de la raquette", 0)]},
 			{"id": "balltrap", "nom": "Ball-trap", "max": 6, "bots": 0, "desc": "Casse les plateaux d'argile en plein vol.", "aide": "Vise un peu devant le plateau. Deux cartouches par série, rechargées toutes seules.", "opts": [O("nb", "Plateaux", ["10", "20", "30"], 1), O("vit", "Vitesse", ["Lente", "Normale", "Rapide"], 1), O("dbl", "Doublés", ["Parfois", "Jamais", "Souvent"], 0), C("coul", "Couleur du fusil", 0)]},
+			{"id": "flechettes", "nom": "Fléchettes", "max": 6, "bots": 0, "desc": "La vraie cible, avec doubles, triples et le mille.", "aide": "Gâchette : prendre la fléchette. Lance d'un petit geste du poignet et lâche.", "opts": [O("nb", "Fléchettes", ["9", "15", "21"], 1), O("dist", "Distance", ["2 m", "2,40 m", "3 m"], 1), O("taille", "Cible", ["Géante", "Moyenne", "Réelle"], 1), C("coul", "Couleur des ailettes", 0)]},
+			{"id": "anneaux", "nom": "Jeu d'anneaux", "max": 6, "bots": 0, "desc": "Enfile tes anneaux autour du goulot. Les bouteilles dorées valent plus.", "aide": "Gâchette : prendre un anneau. Lance-le bien à plat, tout doucement.", "opts": [O("nb", "Anneaux", ["10", "15", "20"], 1), O("dist", "Distance", ["Près", "Moyenne", "Loin"], 1), C("coul", "Couleur des anneaux", 5)]},
+			{"id": "lancepierre", "nom": "Lance-pierre", "max": 6, "bots": 0, "desc": "Crève les ballons qui montent, sans toucher les noirs.", "aide": "Une main tient le lance-pierre. Avec l'autre, serre la gâchette près de l'élastique, tire en arrière et lâche.", "opts": [O("t", "Durée", ["45 s", "60 s", "90 s"], 1), O("vit", "Rythme", ["Calme", "Normal", "Fou"], 1), O("dist", "Distance", ["Près", "Moyenne", "Loin"], 1), C("coul", "Couleur du manche", 3)]},
+			{"id": "ricochets", "nom": "Ricochets", "max": 6, "bots": 0, "desc": "Fais rebondir ton galet sur l'eau, et passe par les bouées.", "aide": "Gâchette : prendre un galet. Lance-le bas, vite et bien à plat.", "opts": [O("nb", "Galets", ["5", "8", "12"], 1), O("vagues", "Eau", ["Calme", "Petites vagues", "Houle"], 0), C("coul", "Couleur du galet", 10)]},
+			{"id": "frisbee", "nom": "Disques volants", "max": 6, "bots": 0, "desc": "Fais passer ton disque dans les cerceaux. Deux d'un coup, ça compte double.", "aide": "Gâchette : prendre le disque. Lance d'un coup de poignet, bien à plat.", "opts": [O("nb", "Disques", ["8", "12", "16"], 1), O("mob", "Cerceaux", ["Fixes", "Mobiles"], 0), C("coul", "Couleur du disque", 2)]},
+			{"id": "neige", "nom": "Boules de neige", "max": 6, "bots": 0, "desc": "Bombarde les bonshommes de neige et esquive leurs boules.", "aide": "Gâchette : ramasser une boule. Lance, et penche-toi pour esquiver.", "opts": [O("t", "Durée", ["60 s", "90 s", "2 min"], 0), O("vit", "Rythme", ["Calme", "Normal", "Fou"], 1), C("coul", "Ta couleur", 0)]},
+			{"id": "catapulte", "nom": "Catapulte", "max": 4, "bots": 0, "desc": "Démolis le château et fais tomber les gardes.", "aide": "Attrape la cuillère avec la gâchette, tire-la vers toi, décale-la pour viser, puis lâche.", "opts": [O("fort", "Cible", ["Tour", "Château", "Forteresse"], 1), O("nb", "Boulets", ["4", "6", "9"], 1), C("coul", "Couleur des toits", 5)]},
+			{"id": "stand", "nom": "Stand de tir", "max": 5, "bots": 0, "desc": "Canards, lapins, étoiles : tire sur tout ce qui défile.", "aide": "Gâchette : tirer. Serre l'autre main sous le canon pour mieux viser.", "opts": [O("t", "Durée", ["45 s", "60 s", "90 s"], 1), O("vit", "Rythme", ["Calme", "Normal", "Fou"], 1), C("coul", "Couleur", 0)]},
+			{"id": "skeeball", "nom": "Roule-boule", "max": 6, "bots": 0, "desc": "Fais rouler la boule sur le tremplin et vise les petits trous.", "aide": "Gâchette : prendre une boule. Fais-la rouler sur la piste.", "opts": [O("nb", "Boules", ["9", "12", "18"], 0), C("coul", "Couleur", 0)]},
+			{"id": "course", "nom": "Course de chevaux", "max": 6, "bots": 2, "desc": "Chaque boule dans un trou fait avancer ton cheval. Premier au bout !", "aide": "Gâchette : prendre une boule. Fais-la rouler dans les trous 1, 2 ou 3.", "opts": [O("bots", "Adversaires", ["0", "1", "2", "3", "5"], 3), O("niv", "Leur niveau", niv, 1), C("coul", "Couleur du jockey", 0)]},
+			{"id": "pieces", "nom": "Cascade de pièces", "max": 6, "bots": 0, "desc": "Lâche tes pièces au bon moment pour faire tomber les autres.", "aide": "Déplace ta main au-dessus de la fente et serre la gâchette.", "opts": [O("nb", "Pièces", ["15", "25", "40"], 1), C("coul", "Couleur", 6)]},
+			{"id": "pince", "nom": "Machine à pince", "max": 6, "bots": 0, "desc": "Attrape les peluches et le cadeau à 10 points.", "aide": "Joystick : déplacer la pince. Gâchette : descendre.", "opts": [O("nb", "Essais", ["5", "8", "12"], 1), O("dur", "Pince", ["Ferme", "Normale", "Molle"], 1), C("coul", "Couleur", 7)]},
+			{"id": "canards", "nom": "Pêche aux canards", "max": 6, "bots": 0, "desc": "Accroche les canards par leur anneau. Évite les noirs.", "aide": "La canne suit ta main. Passe le crochet dans l'anneau et relève.", "opts": [O("t", "Durée", ["45 s", "60 s", "90 s"], 1), O("vit", "Courant", ["Calme", "Normal", "Fou"], 0), C("coul", "Couleur du bassin", 5)]},
+			{"id": "marteau", "nom": "Coup de marteau", "max": 6, "bots": 0, "desc": "Frappe de toutes tes forces pour faire sonner la cloche.", "aide": "Lève le marteau et frappe fort au centre du socle.", "opts": [O("nb", "Coups", ["3", "5", "8"], 1), O("dif", "Force demandée", ["Enfant", "Costaud", "Champion"], 1), C("coul", "Couleur du marteau", 0)]},
+			{"id": "bulles", "nom": "Bulles", "max": 6, "bots": 0, "desc": "Éclate les bulles. Même couleur à la suite : ça monte vite.", "aide": "Touche les bulles avec tes mains. Laisse passer les noires.", "opts": [O("t", "Durée", ["45 s", "60 s", "90 s"], 1), O("vit", "Rythme", ["Calme", "Normal", "Fou"], 1), C("coul", "Ta couleur", 4)]},
+			{"id": "attrape", "nom": "Panier garni", "max": 6, "bots": 0, "desc": "Attrape les fruits et les étoiles, laisse tomber les bombes.", "aide": "Tiens le panier à une ou deux mains et place-le sous les fruits.", "opts": [O("t", "Durée", ["45 s", "60 s", "90 s"], 1), O("vit", "Rythme", ["Calme", "Normal", "Fou"], 1), C("coul", "Couleur du panier", 3)]},
+			{"id": "rythme", "nom": "Poings en rythme", "max": 6, "bots": 0, "desc": "Frappe les cubes en musique, chaque main sa couleur.", "aide": "Rouge : main gauche. Bleu : main droite. Doré : les deux vont. Évite les boules à piques.", "opts": [O("t", "Durée", ["45 s", "60 s", "90 s"], 1), O("dif", "Niveau", ["Facile", "Moyen", "Expert"], 0), C("coul", "Couleur de la piste", 7)]},
+			{"id": "simon", "nom": "Mémoire des sons", "max": 6, "bots": 0, "desc": "Retiens la suite de lumières et refais-la, une note de plus à chaque tour.", "aide": "Regarde la suite, puis touche les boutons dans le même ordre.", "opts": [O("nb", "Boutons", ["4", "5", "6"], 0), O("vies", "Vies", ["1", "3"], 1), O("vit", "Vitesse", ["Lente", "Normale", "Rapide"], 1), C("coul", "Couleur du socle", 6)]},
+			{"id": "paires", "nom": "Paires cachées", "max": 4, "bots": 1, "desc": "Retourne deux cartes et retrouve toutes les paires.", "aide": "Pointe une carte et serre la gâchette pour la retourner.", "opts": [O("nb", "Cartes", ["12", "20", "30"], 1), O("niv", "Ordinateur", nivs, 3), C("coul", "Couleur du dos", 0)]},
+			{"id": "puissance4", "nom": "Aligne-4", "max": 2, "bots": 1, "desc": "Aligne quatre jetons avant ton adversaire.", "aide": "Pointe une colonne et serre la gâchette pour lâcher ton jeton.", "opts": [O("man", "Manches gagnantes", ["1", "2", "3"], 1), O("niv", "Ordinateur", niv, 1), C("coul", "Couleur des jetons", 0)]},
+			{"id": "tour", "nom": "La tour", "max": 6, "bots": 0, "desc": "Empile les blocs qui passent. Ce qui dépasse tombe.", "aide": "Serre une gâchette pile quand le bloc est au-dessus de la tour.", "opts": [O("vit", "Vitesse", ["Lente", "Normale", "Rapide"], 1), C("coul", "Couleur du socle", 4)]},
+			{"id": "labyrinthe", "nom": "Bille en folie", "max": 6, "bots": 0, "desc": "Incline le plateau et guide la bille jusqu'à l'étoile, sans tomber dans les trous.", "aide": "Incline ta main : le plateau suit. Gâchette : remettre à plat.", "opts": [O("t", "Durée", ["90 s", "2 min", "3 min"], 1), O("niv0", "Premier plateau", ["Débutant", "Moyen", "Expert"], 0), C("coul", "Couleur du cadre", 3)]},
+			{"id": "fil", "nom": "Fil électrique", "max": 6, "bots": 0, "desc": "Suis le fil avec la boucle, sans jamais le toucher.", "aide": "Passe la boucle au départ vert, puis suis le fil jusqu'au bout doré.", "opts": [O("fil", "Fil", ["Vague", "Serpent", "Diabolique"], 0), O("boucle", "Boucle", ["Large", "Moyenne", "Serrée"], 1), C("coul", "Couleur du socle", 5)]},
+			{"id": "baseball", "nom": "Coup de batte", "max": 6, "bots": 0, "desc": "Frappe les balles de la machine et envoie-les le plus loin possible.", "aide": "La batte suit ta main. Frappe quand la balle passe au-dessus de la base.", "opts": [O("nb", "Balles", ["10", "15", "20"], 0), O("vit", "Vitesse", ["Lente", "Normale", "Rapide"], 0), C("coul", "Couleur", 5)]},
+			{"id": "curling", "nom": "Curling", "max": 6, "bots": 1, "desc": "Fais glisser tes pierres dans la maison, et balaie pour aller plus loin.", "aide": "Gâchette : prendre la pierre. Pousse et lâche. Ensuite, frotte vite avec la main pour balayer.", "opts": [O("long", "Longueur", ["9 m", "13 m", "17 m"], 0), O("man", "Manches", ["2", "3", "5"], 0), O("niv", "Ordinateur", nivs, 1), C("coul", "Couleur des poignées", 0)]},
+			{"id": "luge", "nom": "Grande luge", "max": 6, "bots": 2, "desc": "Une descente à toute vitesse : ramasse les pièces, évite les obstacles.", "aide": "Penche la tête ou pousse le joystick pour tourner.", "opts": [O("piste", "Piste", ["Verte", "Bleue", "Noire"], 0), O("obst", "Obstacles", ["Peu", "Moyen", "Beaucoup"], 1), O("bots", "Adversaires", ["0", "1", "2", "3", "5"], 3), O("niv", "Leur niveau", niv, 1), C("coul", "Couleur de la luge", 0)]},
 		]
+		for q: Dictionary in _j: q["ap"] = AP[q.id][0]; q["ap2"] = AP[q.id][1] if AP[q.id].size() > 1 else (AP[q.id][0] as String).replace("garde le clic appuyé", "garde le doigt posé").replace("clic maintenu", "doigt posé").replace("Clic maintenu", "Doigt posé").replace("Clique", "Touche").replace("clique", "touche").replace("la souris", "le doigt").replace("clic", "toucher")
 	return _j
 static func jeu(id: String) -> Dictionary:
 	for j: Dictionary in jeux():
 		if j.id == id: return j
 	return {}
 static func lieux(id: String) -> Array:
-	return Decor.DEHORS if id in ["sniper", "fps", "balltrap"] else Decor.ORDRE
+	return Decor.DEHORS if id in ["sniper", "fps", "balltrap", "ricochets", "frisbee", "neige", "catapulte", "baseball", "luge"] else Decor.ORDRE
 static func coul(k: int) -> Color: return COUL[posmod(k, COUL.size())][1]
