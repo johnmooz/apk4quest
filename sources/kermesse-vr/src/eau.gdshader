@@ -10,5 +10,5 @@ void fragment(){
  vec3 N=normalize(vec3(n.x*.42*loin,1.,n.y*.42*loin));NORMAL=normalize((VIEW_MATRIX*vec4(N,0.)).xyz);
  float f=pow(1.-clamp(dot(NORMAL,VIEW),0.,1.),5.);
  float cr=clamp((n.x+n.y)*.5,0.,1.);
- ALBEDO=mix(teinte.rgb*(.75+.5*cr),ciel.rgb*.42,f*.7);ROUGHNESS=.10;METALLIC=0.;SPECULAR=.6;
+ ALBEDO=mix(teinte.rgb*(.75+.5*cr),ciel.rgb*.42,f*.7);ROUGHNESS=.05;METALLIC=0.;SPECULAR=.85;
 }

@@ -2,6 +2,20 @@ class_name Forme
 ## Petit fabricant de maillages : on ajoute des volumes colorés, il sort un seul objet par matière.
 const FIBRE := {"bois": 1, "fil": 1, "vernis": 1}
 var S := {}
+## Halos des parties lumineuses, dessinés avec l'objet (un seul appel de dessin en plus)
+var H := [PackedVector3Array(), PackedColorArray(), PackedVector2Array(), PackedFloat32Array(), PackedInt32Array()]
+static func quatre(l: Array, c: Vector3, s: Vector3, r: float, coul: Color, bas := false) -> void:
+	var b: int = l[0].size()
+	for k in 4:
+		l[0].append(c); l[1].append(coul); l[2].append(Vector2(-1 if k == 0 or k == 3 else 1, (0.0 if bas else -1.0) if k < 2 else 1.0))
+		for x: float in [s.x, s.y, s.z, r]: l[3].append(x)
+	for k: int in [0, 1, 2, 0, 2, 3]: l[4].append(b + k)
+static func lumineux(l: Array, m: ArrayMesh, mat: Material) -> void:
+	if l[0].is_empty(): return
+	var a := []; a.resize(Mesh.ARRAY_MAX); a[Mesh.ARRAY_VERTEX] = l[0]; a[Mesh.ARRAY_COLOR] = l[1]; a[Mesh.ARRAY_TEX_UV] = l[2]; a[Mesh.ARRAY_CUSTOM0] = l[3]; a[Mesh.ARRAY_INDEX] = l[4]
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT); m.surface_set_material(m.get_surface_count() - 1, mat)
+func halo(c: Vector3, r: float, coul: Color, demi := Vector3.ZERO) -> void:
+	var e := T.basis.get_scale().x; quatre(H, T * c, T.basis * demi, (r * 2.6 + .05) * e, coul)
 var T := Transform3D.IDENTITY
 var pile: Array[Transform3D] = []
 
@@ -48,6 +62,9 @@ func tri(a: Vector3, b: Vector3, c: Vector3, coul: Color, mat := "uni") -> void:
 		s[0].append(p); s[1].append(n); s[2].append(coul); s[3].append(_uv(p, n)); s[4].append(s[0].size() - 1)
 
 func boite(c: Vector3, t: Vector3, coul: Color, mat := "uni", b := Basis.IDENTITY, uv := 1.0, faces := 63) -> void:
+	if mat == "lum":
+		var g := maxf(t.x, maxf(t.y, t.z)); var m := t.x + t.y + t.z - g - minf(t.x, minf(t.y, t.z))
+		if m > .012 and m < .35: halo(c, m * .5 + .02, coul, b * (Vector3.RIGHT if g == t.x else Vector3.UP if g == t.y else Vector3.BACK) * (g - m) * .5)
 	pousse(Transform3D(b, c)); var h := t * .5
 	var p := [Vector3(-h.x, -h.y, h.z), Vector3(h.x, -h.y, h.z), Vector3(h.x, h.y, h.z), Vector3(-h.x, h.y, h.z), Vector3(-h.x, -h.y, -h.z), Vector3(h.x, -h.y, -h.z), Vector3(h.x, h.y, -h.z), Vector3(-h.x, h.y, -h.z)]
 	if faces & 1: quad(p[3], p[2], p[1], p[0], coul, mat, uv)
@@ -113,6 +130,7 @@ func cyl(c: Vector3, rb: float, rh: float, h: float, coul: Color, mat := "uni", 
 	if bouts: p = [Vector2(0, -h * .5)] + p + [Vector2(0, h * .5)]
 	tour(p, c, coul, mat, seg, b, 1.0, bouts)
 func baton(a: Vector3, z: Vector3, r: float, coul: Color, mat := "uni", seg := 8, r2 := -1.0) -> void:
+	if mat == "lum" and r >= .012: halo((a + z) * .5, r + .03, coul, (z - a) * .5)
 	var d := z - a
 	var l := d.length()
 	if l < 1e-5:
@@ -122,6 +140,7 @@ static func vers(y: Vector3) -> Basis:
 	var x := y.cross(Vector3.BACK if absf(y.z) < .9 else Vector3.RIGHT).normalized()
 	return Basis(x, y, x.cross(y))
 func sphere(c: Vector3, r: float, coul: Color, mat := "uni", seg := 14, ech := Vector3.ONE, b := Basis.IDENTITY, bosse := 0.0, graine := 0.0) -> void:
+	if mat == "lum" and r >= .022: halo(c, r, coul)
 	pousse(Transform3D(b * Basis.from_scale(ech), c)); var s := _s(mat); var base: int = s[0].size(); var an := maxi(4, seg / 2)
 	var inv := T.basis.inverse().transposed()
 	for j in an + 1:
@@ -154,6 +173,8 @@ func rondelle(c: Vector3, r: float, mat: String, uv: Rect2, seg := 28) -> void:
 	s[0].append(T * c); s[1].append(bn * Vector3.UP); s[2].append(Color(1, 1, 1)); s[3].append(uv.get_center())
 	for k in seg: s[4].append(b + seg + 1); s[4].append(b + k); s[4].append(b + k + 1)
 func anneau(c: Vector3, R: float, r: float, coul: Color, mat := "uni", b := Basis.IDENTITY, seg := 24, sr := 8, arc := TAU) -> void:
+	if mat == "lum" and r >= .010:
+		for k in 8: var a0 := arc * k / 8; var a1 := arc * (k + 1) / 8; var p0 := c + b * Vector3(cos(a0), 0, sin(a0)) * R; var p1 := c + b * Vector3(cos(a1), 0, sin(a1)) * R; halo((p0 + p1) * .5, r + .02, coul, (p1 - p0) * .5)
 	pousse(Transform3D(b, c)); var s := _s(mat); var base: int = s[0].size(); var bn := T.basis.orthonormalized()
 	for i in seg + 1:
 		var a := arc * i / seg; var e := Vector3(cos(a), 0, sin(a))
@@ -165,6 +186,7 @@ func anneau(c: Vector3, R: float, r: float, coul: Color, mat := "uni", b := Basi
 				for z: int in [k, k + sr + 2, k + 1, k, k + sr + 1, k + sr + 2]: s[4].append(z)
 	retire()
 func disque(c: Vector3, r: float, coul: Color, mat := "uni", b := Basis.IDENTITY, seg := 28, r0 := 0.0) -> void:
+	if mat == "lum" and r0 == 0.0 and r >= .1: halo(c, r * .6, coul)
 	tour([Vector2(r, 0), Vector2(r0, 0)], c, coul, mat, seg, b, 1.0, true)
 ## Carte de feuillage : rameau photographié posé sur deux facettes légèrement pliées. centre = cœur du houppier (pour un éclairage doux)
 func carte(p: Vector3, axe: Vector3, w: Vector3, l: float, larg: float, mat: String, uv: Rect2, c: Color, centre: Vector3, pli := .18, souplesse := .5) -> void:
@@ -198,6 +220,7 @@ func maillage() -> ArrayMesh:
 		if Mat.relief(k):
 			var st := SurfaceTool.new(); st.create_from_arrays(a); st.generate_tangents(); a = st.commit_to_arrays()
 		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a); m.surface_set_material(m.get_surface_count() - 1, Mat.de(k))
+	lumineux(H, m, Mat.halo())
 	for q: Array in greffes: Mod.greffe(m, q[0], T0 * q[1], q[2])
 	return m
 ## Volume sculpté du personnage : masques U et V de l'image servent à mélanger trois couleurs

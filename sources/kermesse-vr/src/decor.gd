@@ -30,7 +30,8 @@ var f: Forme
 
 func monte(nom: String, z: Rect2, cl := 0.0, ombres := true) -> void:
 	id = nom; i = L[nom]; zone = z; couloir = cl; R.seed = hash(nom) + 5; interieur = i.get("int", false)
-	env = Environment.new(); env.background_mode = Environment.BG_SKY; var sk := Sky.new(); var pm := PanoramaSkyMaterial.new(); pm.panorama = Mat.texture("ciel_" + nom); sk.sky_material = pm; sk.radiance_size = Sky.RADIANCE_SIZE_128; env.sky = sk; env.sky_rotation = Vector3(0, PI - deg_to_rad(i.get("rot", 0.0)), 0)
+	env = Environment.new(); env.background_mode = Environment.BG_SKY; var sk := Sky.new(); var pm := PanoramaSkyMaterial.new(); pm.panorama = Mat.texture(("refl_" if interieur and not rd() else "ciel_") + nom); pm.energy_multiplier = 1.25 if interieur and not rd() else 1.0; sk.sky_material = pm; sk.radiance_size = Sky.RADIANCE_SIZE_128; env.sky = sk; env.sky_rotation = Vector3(0, PI - deg_to_rad(i.get("rot", 0.0)), 0)
+	if interieur and not rd(): env.sky_rotation = Vector3.ZERO
 	if interieur: env.background_mode = Environment.BG_COLOR; env.background_color = i.horizon
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY; env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY; env.ambient_light_sky_contribution = {"foire": .25, "lune": .1, "bar": .2, "neon": .35}.get(nom, .72); env.ambient_light_color = i.ambi; env.ambient_light_energy = {"foire": .8, "lune": .5, "bar": .85, "neon": 1.1}.get(nom, .72)
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC; env.tonemap_white = 3.0; env.tonemap_exposure = EXPO.get(nom, 1.0)
@@ -45,20 +46,129 @@ func monte(nom: String, z: Rect2, cl := 0.0, ombres := true) -> void:
 	var n := f.noeud()
 	add_child(n)
 	f = null
-	if riche():
-		regle_image()
+	regroupe(); _lumieres(); regle_image()
 ## Écran plat : couleurs vives, halo doux, contacts ombrés. Le casque garde l'image simple, pour rester fluide.
-static func riche() -> bool: return Engine.get_main_loop().root.use_xr == false and not OS.has_feature("quest")
+static var casque := false
+static func riche() -> bool: return not casque
 static func rd() -> bool: return RenderingServer.get_current_rendering_method() == "forward_plus"
+static func quali() -> int: return clampi(int(Sauve.d.quali), 0, 2)
 func _belle_image() -> void:
 	if not riche(): return
-	env.adjustment_enabled = true; env.adjustment_saturation = 1.10; env.adjustment_contrast = 1.05; env.adjustment_brightness = 1.02
-	env.glow_enabled = rd(); env.glow_intensity = .55; env.glow_strength = .95; env.glow_bloom = .02; env.glow_hdr_threshold = 1.0; env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT if not rd() else Environment.GLOW_BLEND_MODE_SCREEN
+	env.adjustment_color_correction = lut(id)
+	env.adjustment_enabled = true; env.adjustment_saturation = 1.06; env.adjustment_contrast = 1.02; env.adjustment_brightness = 1.02
+	env.glow_intensity = .55; env.glow_strength = .95; env.glow_bloom = .02; env.glow_hdr_threshold = 1.0; env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN
 	if rd():
 		env.ssao_enabled = true; env.ssao_radius = .7; env.ssao_intensity = 2.2; env.ssao_power = 1.4; env.ssao_light_affect = .15; env.ssil_enabled = true; env.ssil_intensity = .7; env.ssil_radius = 3.0; env.ambient_light_energy *= 1.35
+		env.volumetric_fog_density = {"foire": .018, "bar": .016, "neon": .022, "camping": .010, "japon": .008, "lune": 0.0}.get(id, .004); env.volumetric_fog_albedo = Color(.9, .92, 1); env.volumetric_fog_length = 48; env.volumetric_fog_anisotropy = .5; env.volumetric_fog_ambient_inject = .25; env.volumetric_fog_sky_affect = 0.0
+var sans_post := false # le casque peine : on garde les halos, on retire la passe plein écran
 func regle_image() -> void: ## selon le réglage « Image »
-	if not rd() or not env: return
-	var q := int(Sauve.d.quali); env.ssao_enabled = q > 0; env.ssil_enabled = q > 1; env.glow_enabled = q > 0; soleil.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if q > 1 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	if not env: return
+	var q := quali(); var nuit: float = {"foire": 1.0, "neon": .85, "bar": .7, "lune": .6, "camping": .55}.get(id, .28)
+	Mat.halo().set_shader_parameter("force", nuit if q > 0 else 0.0); Mat.rai().set_shader_parameter("force", (1.0 if not rd() else .6) if q > 0 else 0.0)
+	for n: Node3D in effets: n.visible = q > 0
+	if riche():
+		if rd(): env.ssao_enabled = q > 0; env.ssil_enabled = q > 1; env.glow_enabled = q > 0; env.volumetric_fog_enabled = q > 1 and id != "lune"; soleil.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if q > 1 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+		return
+	# casque : jamais de passe finale (en stéréo elle sort une image noire) ; l'étalonnage est un voile, le bloom vient des halos
+	for n in voiles: n.visible = q > 0 and not sans_post and (n.get_meta("rang") == 0 or q > 1)
+	Mat.halo().set_shader_parameter("ample", 1.45 if q > 1 and not sans_post else 1.0); Mat.halo().set_shader_parameter("force", nuit * (1.25 if q > 1 else 1.0) if q > 0 else 0.0)
+var voiles: Array[MeshInstance3D] = []
+func _filmique(x: float) -> float: return (x * (.88 * x + .06) + .002) / (x * (.88 * x + .6) + .06) - .01 / .30
+func _avant(y: float) -> float: ## couleur à donner au voile pour obtenir y après la courbe filmique
+	var l := pow(y, 2.2) if y > .04 else y / 12.92; var a := 0.0; var b := 1.0; var w := _filmique(3.0 * 2.0)
+	for k in 24:
+		var m := (a + b) * .5
+		if _filmique(m * 6.0) / w < l: a = m
+		else: b = m
+	return a * 3.0 / env.tonemap_exposure
+func _voiles() -> void:
+	var g: Array = GRADE.get(id, GRADE.jardin); var h: Color = g[1]; var mx := maxf(h.r, maxf(h.g, h.b))
+	for k in 2:
+		var c: Color = Color(h.r / mx, h.g / mx, h.b / mx) if k == 0 else g[0] * .8
+		var s := ShaderMaterial.new(); s.shader = load("res://src/%s.gdshader" % ["teinte", "ombre"][k]); s.render_priority = 126 + k; s.set_shader_parameter("gain", Vector3(_avant(c.r), _avant(c.g), _avant(c.b)))
+		var n := MeshInstance3D.new(); var q := QuadMesh.new(); n.mesh = q; n.material_override = s; n.custom_aabb = AABB(Vector3(-900, -900, -900), Vector3(1800, 1800, 1800)); n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; n.set_meta("rang", k); add_child(n); voiles.append(n)
+# ---------- instancing : les objets identiques partent ensemble à la carte graphique
+var seuls: Array[MeshInstance3D] = []
+func regroupe() -> void:
+	var g := {}
+	for n in seuls:
+		var k := "%d_%d" % [n.mesh.get_instance_id(), n.cast_shadow]
+		if not g.has(k): g[k] = []
+		g[k].append(n)
+	for k: String in g:
+		if g[k].size() < 2: continue
+		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = g[k][0].mesh; mm.instance_count = g[k].size()
+		for z in g[k].size(): mm.set_instance_transform(z, g[k][z].transform)
+		var m := MultiMeshInstance3D.new(); m.multimesh = mm; m.cast_shadow = g[k][0].cast_shadow; add_child(m)
+		for n: Node in g[k]: n.queue_free()
+	seuls.clear()
+# ---------- étalonnage : une table de couleurs par lieu, comme au cinéma
+## ombres (teinte ajoutée en bas), lumières (gain en haut), saturation, contraste
+const GRADE := {"jardin": [Color(0, .010, .030), Color(1.03, 1.01, .96), 1.10, .10], "plage": [Color(0, .018, .035), Color(1.04, 1.01, .96), 1.12, .10], "camping": [Color(.012, 0, .045), Color(1.035, 1.005, .955), 1.12, .14], "paris": [Color(.012, .006, .030), Color(1.03, 1.0, .96), 1.08, .12], "bretagne": [Color(0, .014, .030), Color(1.01, 1.01, .99), 1.10, .12], "montagne": [Color(0, .010, .045), Color(1.02, 1.01, 1.0), 1.08, .10], "egypte": [Color(.018, .004, .022), Color(1.035, 1.005, .955), 1.10, .12], "japon": [Color(.016, .0, .035), Color(1.05, .99, .94), 1.12, .12], "foire": [Color(.0, .004, .050), Color(1.05, 1.0, .95), 1.18, .18], "lune": [Color(0, .004, .016), Color(1.01, 1.0, .98), .96, .18], "bar": [Color(.018, .004, .010), Color(1.035, 1.005, .955), 1.10, .16], "neon": [Color(.010, 0, .050), Color(1.03, .99, 1.04), 1.20, .16]}
+static var tables := {}
+static func lut(n: String) -> Texture3D:
+	if tables.has(n): return tables[n]
+	var g: Array = GRADE.get(n, GRADE.jardin); var N := 17; var im: Array[Image] = []; var o: Color = g[0]; var h: Color = g[1]
+	for b in N:
+		var d := PackedByteArray(); d.resize(N * N * 3); var k := 0
+		for v in N:
+			for u in N:
+				var c := Vector3(u, v, b) / (N - 1.0); var l := c.dot(Vector3(.299, .587, .114)); c = Vector3.ONE * l + (c - Vector3.ONE * l) * float(g[2])
+				for z in 3:
+					var x := clampf(c[z], 0, 1); x = lerpf(x, x * x * (3 - 2 * x), g[3]); x = x * lerpf(1.0, h[z], smoothstep(.2, .9, l)) + o[z] * (1 - l) * (1 - l); d[k] = clampi(roundi(x * 255), 0, 255); k += 1
+		im.append(Image.create_from_data(N, N, false, Image.FORMAT_RGB8, d))
+	var t3 := ImageTexture3D.new(); t3.create(Image.FORMAT_RGB8, N, N, N, false, im); tables[n] = t3; return t3
+# ---------- reflets, rayons et poussières
+var effets: Array[Node3D] = []; var RL: Array = []
+func rayon(a: Vector3, b: Vector3, r: float, c: Color) -> void: Forme.quatre(RL, a, b - a, r, Color(c.r, c.g, c.b, fposmod(a.x * .37 + a.z * .71 + b.x * .13, 1.0)), true)
+func _vide() -> Array: return [PackedVector3Array(), PackedColorArray(), PackedVector2Array(), PackedFloat32Array(), PackedInt32Array()]
+func _pose_rayons(par: Node3D = null) -> MeshInstance3D:
+	var m := ArrayMesh.new(); Forme.lumineux(RL, m, Mat.rai()); var n := MeshInstance3D.new(); n.mesh = m; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; n.extra_cull_margin = 3; (par if par else self).add_child(n); effets.append(n); RL = _vide(); return n
+func _lumieres() -> void:
+	var c := _c(); var H0 := 4.6 if id == "bar" else 5.0
+	# sonde : chromes, laques, boules et sols vernis reflètent vraiment le lieu
+	# hors Windows la sonde grésille : le ciel, ou l'image à 360° de la pièce, fait les reflets
+	if casque: _voiles()
+	var so := ReflectionProbe.new(); so.update_mode = ReflectionProbe.UPDATE_ONCE; so.ambient_mode = ReflectionProbe.AMBIENT_DISABLED; so.enable_shadows = false; so.mesh_lod_threshold = 4; so.intensity = 1.0
+	if interieur: so.size = Vector3(piece.size.x, H0, piece.size.y); so.position = Vector3(piece.get_center().x, H0 / 2, piece.get_center().y); so.origin_offset = Vector3(0, 1.5 - H0 / 2, 0); so.box_projection = true; so.interior = true
+	else: so.size = Vector3(maxf(zone.size.x + 24, 40), 24, zone.size.y + 24); so.position = Vector3(c.x, 8, c.y); so.origin_offset = Vector3(0, -6.2, 0); so.max_distance = 120
+	so.cull_mask = 1
+	if not rd(): so.free()
+	else: add_child(so)
+	RL = _vide(); var cs := Color(i.soleil); var ds := soleil.basis.z
+	match id:
+		"jardin", "camping", "paris", "japon", "montagne", "bretagne", "plage", "egypte":
+			var fo: float = {"camping": .34, "japon": .28, "jardin": .15, "paris": .17}.get(id, .055); var nb: int = {"jardin": 11, "camping": 12, "japon": 12, "paris": 9}.get(id, 6)
+			for k in nb:
+				var a := TAU * (k + R.randf() * .6) / nb; var p := _bord(a, R.randf_range(1.5, 7.0)); var lg := R.randf_range(9, 14); var dv := (ds + Vector3(R.randf_range(-.05, .05), 0, R.randf_range(-.05, .05))).normalized()
+				if dv.y < .35: dv = Vector3(dv.x, .35, dv.z).normalized()
+				rayon(p + dv * lg, p - dv * .5, R.randf_range(.35, .95), cs * fo * R.randf_range(.6, 1.1))
+			_pose_rayons()
+		"foire":
+			for s: float in [-1.0, 1.0]:
+				for z: float in [zone.position.y - 1.5, zone.end.y + 1]:
+					rayon(Vector3(s * (_bord(0, 0).x + 1.8), 3.9, z), Vector3(s * (_bord(0, 0).x + .6), 0, z + .6), 1.3, Color(1, .74, .42) * .16)
+			_pose_rayons(); var cl := [Color(.55, .7, 1), Color(1, .55, .8), Color(.6, 1, .85), Color(1, .85, .5)]
+			for k in 4: # projecteurs qui balaient le ciel
+				var pv := Node3D.new(); add_child(pv); pv.position = Vector3([-34, 30, -12, 46][k], .5, zone.position.y - [34, 42, 60, 20][k]); rayon(Vector3.ZERO, Vector3(0, 46, 0), 2.6, cl[k] * .30); _pose_rayons(pv)
+				anim.append(func(tt: float, _d: float) -> void: pv.rotation = Vector3(.35 * sin(tt * .31 + k * 2), 0, .45 * sin(tt * .23 + k * 1.3)))
+		"bar":
+			var nb := maxi(2, int(piece.size.y / 6))
+			for k in nb: var p := Vector3(piece.get_center().x, H0 - 1.25, piece.position.y + (k + .5) * piece.size.y / nb); rayon(p, p - Vector3(0, 3.3, 0), 1.15, Color(1, .78, .48) * .20)
+			_pose_rayons()
+		"neon":
+			var cl := [Color(1, .22, .62), Color(.15, .85, 1), Color(.6, .35, 1), Color(1, .75, .25)]
+			for k in 6: # lyres de discothèque
+				var pv := Node3D.new(); add_child(pv); pv.position = Vector3(piece.get_center().x + (1 if k % 2 else -1) * piece.size.x * .28, H0 - .15, piece.position.y + (k / 2 + .5) * piece.size.y / 3); rayon(Vector3.ZERO, Vector3(0, -6.0, 0), .85, cl[k % 4] * .42); _pose_rayons(pv)
+				anim.append(func(tt: float, _d: float) -> void: pv.rotation = Vector3(.5 * sin(tt * .6 + k * 1.1), 0, .5 * sin(tt * .47 + k * 2.3)))
+		"lune":
+			for k in 3: var p := _bord(.8 + k * 1.5, 6); rayon(p + Vector3(0, 4.2, 0), p + (Vector3(c.x, 0, c.y) - p) * .35, 1.0, Color(.7, .82, 1) * .07)
+			_pose_rayons()
+	var co: Dictionary = {"jardin": Color(1, .95, .7) * .55, "camping": Color(1, .75, .4) * .8, "japon": Color(1, .8, .75) * .75, "foire": Color(1, .8, .5) * .55, "bar": Color(1, .82, .55) * .6, "neon": Color(.8, .6, 1) * .55, "egypte": Color(1, .88, .6) * .6, "paris": Color(1, .9, .7) * .4}
+	if co.has(id):
+		var l := _vide(); var z := zone.grow(1.5)
+		for k in 110: var q: Color = co[id]; q.a = R.randf(); Forme.quatre(l, Vector3(R.randf_range(z.position.x, z.end.x), R.randf() * 3, R.randf_range(maxf(z.position.y, -11), z.end.y)), Vector3.ZERO, R.randf_range(.004, .009), q)
+		var m := ArrayMesh.new(); Forme.lumineux(l, m, Mat.poussiere()); var n := MeshInstance3D.new(); n.mesh = m; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; n.extra_cull_margin = 3; add_child(n); effets.append(n)
 func _belle_ombre() -> void:
 	if not riche(): return
 	if rd(): soleil.light_energy *= 2.15; soleil.shadow_blur = 1.4; soleil.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS; soleil.directional_shadow_max_distance = 70; soleil.shadow_opacity = .95
@@ -82,11 +192,11 @@ func tapis(mat: String, c: Color, r: float, p := Vector3.ZERO, loin := Color(0, 
 	var n := MeshInstance3D.new()
 	if taille == Vector2.ZERO: var d := CylinderMesh.new(); d.top_radius = r; d.bottom_radius = r; d.height = .02; d.radial_segments = 40; d.rings = 0; d.cap_bottom = false; n.mesh = d; n.position = p - Vector3(0, .01, 0)
 	else: var q := PlaneMesh.new(); q.size = taille; n.mesh = q; n.position = p
-	var s := ShaderMaterial.new(); s.shader = load("res://src/sol.gdshader"); var d: Array = Mat.D[mat]; s.set_shader_parameter("image", Mat.texture(d[0])); s.set_shader_parameter("relief", Mat.texture(d[0] + "_n")); s.set_shader_parameter("teinte", c); s.set_shader_parameter("loin", loin if loin.a > 0 else c); s.set_shader_parameter("rep", d[1]); s.set_shader_parameter("bosse", d[4]); s.set_shader_parameter("rug", d[2])
+	var s := ShaderMaterial.new(); s.shader = load("res://src/sol.gdshader"); var d: Array = Mat.D[mat]; s.set_shader_parameter("image", Mat.texture(d[0])); s.set_shader_parameter("relief", Mat.texture(d[0] + "_n")); s.set_shader_parameter("matiere", Mat.texture(d[0] + "_r")); s.set_shader_parameter("teinte", c); s.set_shader_parameter("loin", loin if loin.a > 0 else c); s.set_shader_parameter("rep", d[1]); s.set_shader_parameter("bosse", d[4]); s.set_shader_parameter("rug", d[2])
 	if loin.a == 0: s.set_shader_parameter("d0", 900.0); s.set_shader_parameter("d1", 1000.0)
 	n.material_override = s; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; return n
 func pose(nom: String, p: Vector3, yaw := 0.0, ech := 1.0, ombre := true) -> MeshInstance3D:
-	var n := Mod.noeud(nom, ombre); n.transform = Forme.pl(p, yaw, ech); add_child(n); return n
+	var n := Mod.noeud(nom, ombre); n.transform = Forme.pl(p, yaw, ech); add_child(n); seuls.append(n); return n
 func poses(nom: String, l: Array, ombre := true) -> void: # l : [position, angle, échelle]
 	var tr: Array[Transform3D] = []
 	for q: Array in l: tr.append(Forme.pl(q[0], q[1], q[2] if q.size() > 2 else 1.0))
@@ -95,7 +205,8 @@ func poses(nom: String, l: Array, ombre := true) -> void: # l : [position, angle
 # ---------- objets
 var herbier: Array = [] # tout ce qui est semé, pour alléger si le casque peine
 ## 0 : tout, 1 : moins d'herbe, 2 : beaucoup moins, 3 : sans ombres
-func leger(niv: int) -> void:
+func leger(n0: int) -> void: ## d'abord la passe plein écran, puis l'herbe, puis les ombres
+	sans_post = n0 > 0; regle_image(); var niv := maxi(n0 - 1, 0)
 	for q: Array in herbier: (q[0] as MultiMeshInstance3D).multimesh.visible_instance_count = -1 if niv == 0 else int(q[1] * ([1.0, .5, .25, .15][niv] if not q[2] else [1.0, 1.0, .75, .55][niv]))
 	if niv >= 3 and soleil: soleil.shadow_enabled = false
 func semer(m: Mesh, n: int, r0: float, r1: float, e0 := .8, e1 := 1.25, marge := 1.5, filtre := Callable(), ombre := true) -> void:
@@ -555,7 +666,7 @@ func _foire() -> void:
 		for s: float in [-1.75, 1.75]: f.boite(Vector3(s, 1.35, 1.2), Vector3(.1, 2.7, .1), Color(1, .95, .85), "bois"); f.boite(Vector3(s, 1.35, 0), Vector3(.06, 2.7, 2.4), c1.darkened(.35), "bois")
 		for q in 8: var x := -2 + q * .5; f.quad(Vector3(x, 3.3, -1.3), Vector3(x + .5, 3.3, -1.3), Vector3(x + .5, 2.7, 1.7), Vector3(x, 2.7, 1.7), c1 if q % 2 else Color(1, .95, .85), "toile"); f.quad(Vector3(x, 2.7, 1.7), Vector3(x + .5, 2.7, 1.7), Vector3(x + .5, 2.35, 1.72), Vector3(x, 2.35, 1.72), c1 if q % 2 else Color(1, .95, .85), "toile"); f.sphere(Vector3(x + .25, 2.32, 1.74), .055, cols[q % 5], "lum", 6)
 		for q in 5:
-			var lo := Mod.noeud("canard" if (q + k) % 2 else "nain"); lo.transform = Forme.pl(p, atan2(_c().x - p.x, _c().y - p.z)) * Forme.pl(Vector3(-1.3 + q * .65, 1.62, -.9), 0.0, 1.4 if (q + k) % 2 else .72); add_child(lo)
+			var lo := Mod.noeud("canard" if (q + k) % 2 else "nain"); lo.transform = Forme.pl(p, atan2(_c().x - p.x, _c().y - p.z)) * Forme.pl(Vector3(-1.3 + q * .65, 1.62, -.9), 0.0, 1.4 if (q + k) % 2 else .72); add_child(lo); seuls.append(lo)
 		f.bloc(Vector3(0, 1.58, -.9), Vector3(3.4, .06, .5), Color(.85, .68, .48), "bois")
 		f.retire()
 	for s: float in [-1.0, 1.0]:

@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode specular_schlick_ggx;
 uniform sampler2D image : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D relief : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D matiere : hint_default_white, filter_linear_mipmap, repeat_enable;
 uniform vec4 teinte : source_color;
 uniform vec4 loin : source_color;
 uniform float rep = .5;
@@ -23,5 +24,8 @@ void fragment() {
 	ALBEDO = mix(c * teinte.rgb, loin.rgb, smoothstep(d0, d1, d));
 	NORMAL_MAP = texture(relief, u).rgb;
 	NORMAL_MAP_DEPTH = bosse * clamp(1.3 - d / 16., 0., 1.);
-	ROUGHNESS = rug; SPECULAR = .25 * clamp(1.2 - d / 60., 0., 1.);
+	vec3 mt = texture(matiere, u).rgb;
+	float pr = clamp(1.5 - d / 14., 0., 1.);
+	ALBEDO *= mix(1., mt.r, pr * .55); AO = mix(1., mt.r, pr);
+	ROUGHNESS = clamp(rug * mix(1., mt.g / .7, pr), .05, 1.); SPECULAR = .32 * clamp(1.2 - d / 60., 0., 1.);
 }

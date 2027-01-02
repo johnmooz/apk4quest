@@ -8,10 +8,10 @@ const D := {
 	"uni": ["", 1.0, .62, 0.0, 0.0], "mat": ["", 1.0, .95, 0.0, 0.0], "laque": ["", 1.0, .18, 0.0, 0.0], "vitre": ["", 1.0, .04, .55, 0.0], "plastique": ["", 1.0, .35, 0.0, 0.0],
 	"chrome": ["", 1.0, .10, .92, 0.0], "acier": ["", 1.0, .32, .85, 0.0], "fonte": ["uni", 3.0, .5, .6, .7], "or": ["", 1.0, .24, .9, 0.0],
 	"herbe": ["herbe", .5, .95, 0.0, .9], "pre": ["pre", .4, .95, 0.0, .9], "sable": ["sable", .45, .97, 0.0, 1.0], "greve": ["greve", .4, .97, 0.0, 1.0], "gravier": ["gravier", .7, .95, 0.0, 1.0], "neige": ["neige", .3, .6, 0.0, 1.8],
-	"bois": ["bois", 1.1, .62, 0.0, .9], "fil": ["fil", 1.2, .5, 0.0, .6], "vernis": ["fil", 1.2, .16, 0.0, .15], "parquet": ["parquet", .42, .22, 0.0, .35], "planches": ["planches", .5, .75, 0.0, 1.0], "planche2": ["planche2", .5, .8, 0.0, 1.0],
+	"bois": ["bois", 1.1, .62, 0.0, .9], "fil": ["fil", 1.2, .5, 0.0, .6], "vernis": ["fil", 1.2, .16, 0.0, .15], "parquet": ["parquet", .42, .17, 0.0, .35], "planches": ["planches", .5, .75, 0.0, 1.0], "planche2": ["planche2", .5, .8, 0.0, 1.0],
 	"pierre": ["pierre", .5, .9, 0.0, 1.0], "moellon": ["moellon", .4, .9, 0.0, 1.0], "gres": ["gres", .35, .92, 0.0, 1.0], "pave": ["pave", .42, .7, 0.0, 1.0], "tuile": ["tuile", .4, .85, 0.0, 1.0], "ardoise": ["ardoise", .3, .6, 0.0, 1.0],
-	"brique": ["brique", .42, .9, 0.0, 1.0], "feutre": ["feutre", 3.0, 1.0, 0.0, .7], "lune": ["lune", .12, 1.0, 0.0, .7], "damier": ["damier", .5, .25, 0.0, .4],
-	"ecorce": ["ecorce", .8, .95, 0.0, 1.0], "palme": ["palme", .6, .95, 0.0, 1.0], "tissu": ["tissu", 3.0, .95, 0.0, .8], "crepi": ["uni", .45, .95, 0.0, 1.0], "caoutchouc": ["caoutchouc", 4.0, .8, 0.0, .8], "moquette": ["moquette", 1.0, 1.0, 0.0, 1.0], "lattes": ["lattes", .42, .26, 0.0, .25],
+	"brique": ["brique", .42, .9, 0.0, 1.0], "feutre": ["feutre", 3.0, 1.0, 0.0, .7], "lune": ["lune", .12, 1.0, 0.0, .7], "damier": ["damier", .5, .15, 0.0, .4],
+	"ecorce": ["ecorce", .8, .95, 0.0, 1.0], "palme": ["palme", .6, .95, 0.0, 1.0], "tissu": ["tissu", 3.0, .95, 0.0, .8], "crepi": ["uni", .45, .95, 0.0, 1.0], "caoutchouc": ["caoutchouc", 4.0, .8, 0.0, .8], "moquette": ["moquette", 1.0, 1.0, 0.0, 1.0], "lattes": ["lattes", .42, .16, 0.0, .25],
 	"peau": ["", 1.0, .55, 0.0, 0.0], "oeil": ["", 1.0, .06, 0.0, 0.0], "cheveux": ["", 1.0, .55, 0.0, 0.0], "maille": ["tissu", 5.0, .92, 0.0, .55], "cuir": ["", 1.0, .5, 0.0, 0.0],
 	"b_foot": ["t_foot", 1.0, .38, 0.0, 1.0], "b_basket": ["t_basket", 1.0, .75, 0.0, 1.0], "b_marbre": ["t_marbre", 1.0, .06, 0.0, 0.0], "b_fruits": ["t_fruits", 1.0, .30, 0.0, 1.0], "b_panneau": ["t_panneau", 1.0, .9, 0.0, 0.0],
 	"b_plateau0": ["t_plateau0", 1.0, .12, 0.0, 0.0], "b_plateau1": ["t_plateau1", 1.0, .12, 0.0, 0.0], "b_plateau2": ["t_plateau2", 1.0, .12, 0.0, 0.0], "b_plateau3": ["t_plateau3", 1.0, .12, 0.0, 0.0]}
@@ -21,6 +21,13 @@ static func texture(n: String) -> Texture2D:
 	if tex.has(n): return tex[n]
 	var t: Texture2D = load("res://tex/" + n + (".png" if n.begins_with("f_") else ".jpg"))
 	tex[n] = t; return t
+static var _effets := {}
+static func _effet(n: String) -> ShaderMaterial:
+	if not _effets.has(n): var m := ShaderMaterial.new(); m.shader = load("res://src/%s.gdshader" % n); m.render_priority = 2; _effets[n] = m
+	return _effets[n]
+static func halo() -> ShaderMaterial: return _effet("halo")
+static func rai() -> ShaderMaterial: return _effet("rai")
+static func poussiere() -> ShaderMaterial: return _effet("poussiere")
 static func relief(k: String) -> bool:
 	return D.has(k) and D[k][0] != "" and D[k][4] > 0
 static func de(k: String) -> Material:
@@ -45,6 +52,7 @@ static func de(k: String) -> Material:
 		if d[0] != "":
 			m.albedo_texture = texture(d[0]); m.uv1_scale = Vector3.ONE * d[1]; m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 			if d[4] > 0: m.normal_enabled = true; m.normal_texture = texture(d[0] + "_n"); m.normal_scale = d[4]
+			if ResourceLoader.exists("res://tex/" + d[0] + "_r.jpg"): var ru := texture(d[0] + "_r"); m.roughness = d[2] / .7; m.roughness_texture = ru; m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN; m.ao_enabled = true; m.ao_texture = ru; m.ao_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_RED; m.ao_light_affect = .35
 	cache[k] = m; return m
 static func couleur(c: Color, k := "uni", lum := 0.0) -> StandardMaterial3D:
 	var cle := k + c.to_html() + str(lum)

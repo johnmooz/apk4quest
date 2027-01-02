@@ -196,8 +196,8 @@ func p_reglages(d: Variant) -> void:
 		for k in 6: var v := k / 5.0; var s := roundi(float(Sauve.d[q[0]]) * 5) == k; pos(bouton(["Coupé", "20 %", "40 %", "60 %", "80 %", "100 %"][k], func() -> void: Sauve.d[q[0]] = v; Sauve.garde(); Son.volumes(Sauve.d.mus, Sauve.d.sfx); montre("reglages", ret), TU if s else Color(.90, .85, .75), CR if s else EN, 23, Vector2(136, 62)), 380 + k * 144, y, 136, 62)
 		y += 86
 	var l := [["force", "Force des lancers" if not plat else "Aide à la visée", ["Réelle", "Aidée", "Très aidée"] if not plat else ["Sans", "Un peu", "Beaucoup"]]]
-	if plat: l.append(["quali", "Image", ["Fluide", "Équilibrée", "Belle"]])
-	else: l.append(["gaucher", "Main principale", ["Droite", "Gauche"]]); l.append(["assis", "Position", ["Debout", "Assis (te rehausse)"]])
+	l.append(["quali", "Image", ["Fluide", "Équilibrée", "Belle"]])
+	if not plat: l.append(["gaucher", "Main principale", ["Droite", "Gauche"]]); l.append(["assis", "Position", ["Debout", "Assis (te rehausse)"]])
 	if plat and not mobile: l.append(["ecran", "Affichage", ["Fenêtre", "Plein écran"]])
 	l.append(["ombres", "Ombres", ["Sans (plus fluide)", "Avec"]])
 	for q: Array in l:

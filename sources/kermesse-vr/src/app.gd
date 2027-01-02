@@ -21,6 +21,11 @@ func _ready() -> void:
 	for m in mains: m.sim = sim and not (xr and xr.is_initialized())
 	_panneau()
 	if sim and (not "--sim" in OS.get_cmdline_user_args() or "--plat" in OS.get_cmdline_user_args()): plat = Plat.new(self); add_child(plat); pan.queue_free(); pan = MeshInstance3D.new(); laser.visible = false; pointe.visible = false
+	Decor.casque = plat == null
+	if sim:
+		for q in OS.get_cmdline_user_args():
+			if q.begins_with("--quali="):
+				Sauve.d.quali = int(q.substr(8))
 	_voile(); Son.volumes(Sauve.d.mus, Sauve.d.sfx); regle_gants(); regle()
 	Net.recu.connect(_recu); Net.etat_change.connect(_etat_net)
 	for a: String in OS.get_cmdline_user_args():
@@ -52,6 +57,9 @@ func fondu(a: float, d := .18) -> void:
 	voile.visible = true; var w := create_tween(); w.tween_property(voile.material_override, "albedo_color:a", a, d); await w.finished
 	if a == 0: voile.visible = false
 func regle() -> void:
+	if not plat and dec:
+		if int(Sauve.d.quali) != q_av: q_av = int(Sauve.d.quali); allege = 0; cad_dec = null
+		dec.regle_image()
 	if plat:
 		var q := int(Sauve.d.quali)
 		var vp := get_viewport()
@@ -108,7 +116,7 @@ func clic_ui(p: Vector2, presse: bool, relache: bool) -> void:
 	if p != der_uv: var e := InputEventMouseMotion.new(); e.position = p; e.global_position = p; e.relative = p - der_uv; e.button_mask = MOUSE_BUTTON_MASK_LEFT if appui else 0; der_uv = p; ui.push_input(e, true)
 	if presse or relache: var e := InputEventMouseButton.new(); e.button_index = MOUSE_BUTTON_LEFT; e.pressed = presse; e.position = p; e.global_position = p; appui = presse; ui.push_input(e, true)
 # ------------------------------------------------ boucle
-var cad_t := 0.0; var cad_n := 0; var cad_mal := 0; var allege := 0; var cad_dec: Node
+var cad_t := 0.0; var cad_n := 0; var cad_mal := 0; var allege := 0; var q_av := -1; var cad_dec: Node
 ## Si le casque n'arrive pas à suivre, on enlève petit à petit de l'herbe, des arbres lointains, puis les ombres
 func _cadence(dt: float) -> void:
 	if sim or not (xr and xr.is_initialized()) or not is_instance_valid(dec): return
@@ -117,7 +125,7 @@ func _cadence(dt: float) -> void:
 	if cad_t < 0: cad_n = 0
 	if cad_t >= 2.0:
 		var hz := maxf((xr as OpenXRInterface).display_refresh_rate, 60.0); cad_mal = cad_mal + 1 if cad_n / cad_t < hz * .88 else 0; cad_t = 0; cad_n = 0
-		if cad_mal >= 2 and allege < 3: allege += 1; cad_mal = 0; dec.leger(allege)
+		if cad_mal >= 2 and allege < 4: allege += 1; cad_mal = 0; dec.leger(allege)
 func _process(dt: float) -> void:
 	dt = minf(dt, .05)
 	if plat: plat.maj(dt)

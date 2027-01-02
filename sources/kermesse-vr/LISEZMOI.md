@@ -1,4 +1,4 @@
-# Kermesse VR — sources (version 2.0, 45 mini-jeux)
+# Kermesse VR — sources (version 2.1, 45 mini-jeux)
 
 Jeu fait avec Godot 4.7.2 (GDScript). Ouvre ce dossier dans Godot pour le modifier.
 
@@ -6,6 +6,8 @@ Jeu fait avec Godot 4.7.2 (GDScript). Ouvre ce dossier dans Godot pour le modifi
 - `src/plat.gd` : jeu sur écran plat (souris, clavier, manette, doigt) pour Windows et Android
 - `src/cat.gd` : liste des jeux et de leurs options
 - `src/decor.gd` : les 12 lieux
+- `src/halo.gdshader`, `rai`, `poussiere`, `teinte`, `ombre` : bloom, rayons de lumière et étalonnage sans passe plein écran (elle sort une image noire en stéréo)
+- `tests/sonde.gd` : fabrique les images de reflets du bar et de la salle néon
 - `src/jeux/` : un fichier par mini-jeu
 - `src/mod.gd` et `mod/` : objets photoscannés et personnages
 - `outils/son.py` : fabrique les musiques et les bruitages

@@ -1,7 +1,7 @@
 config_version=5
 [application]
 config/name="Kermesse VR"
-config/version="2.0"
+config/version="2.1"
 config/quit_on_go_back=false
 config/name.plat="Kermesse"
 run/main_scene="res://main.tscn"
